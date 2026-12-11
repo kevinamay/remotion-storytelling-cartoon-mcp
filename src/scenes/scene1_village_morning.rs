@@ -4,31 +4,31 @@ use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::f64::consts::PI;
 use std::fmt::Write;
 
-/// Act 1 (local 0..1139): 3 distinct cinematic shots synced to every story beat:
-/// - Shot 01 (0..246): Maret 2006 — Peaceful Porong, Sidoarjo morning + distant drilling tower starting up
-/// - Shot 02 (246..748): Sumur Banjar Panji-1 cutaway — 8.500 kaki casing warning ignored -> drilled to 9.297 kaki
-/// - Shot 03 (748..1139): Night May 29, 2006 — Gas well kick & violent hot mud blowout 150 m from the well!
+/// Act 1 (local 0..1038): 3 distinct cinematic shots synced to every story beat:
+/// - Shot 01 (0..213): Maret 2006 — Peaceful Porong, Sidoarjo morning
+/// - Shot 02 (213..668): Sumur Banjar Panji-1 cutaway — 8.500 kaki casing warning ignored -> 9.297 kaki
+/// - Shot 03 (668..1038): Night May 29, 2006 — Gas well kick & violent hot mud blowout 150 m from well!
 pub fn build_scene(frame: f64, fps: f64) -> SceneFrame {
-    if frame < 246.0 {
+    if frame < 213.0 {
         build_shot01_porong_morning(frame, fps)
-    } else if frame < 748.0 {
-        build_shot02_drilling_cutaway(frame - 246.0, fps)
+    } else if frame < 668.0 {
+        build_shot02_drilling_cutaway(frame - 213.0, fps)
     } else {
-        build_shot03_night_blowout(frame - 748.0, fps)
+        build_shot03_night_blowout(frame - 668.0, fps)
     }
 }
 
-/// Shot 01 (local 0..246, 8.2s): "Maret 2006. Di Porong, Sidoarjo, pengeboran gas Sumur Banjar Panji Satu dimulai."
+/// Shot 01 (local 0..213, 7.1s): "Maret 2006. Di Porong, Sidoarjo, pengeboran gas Sumur Banjar Panji Satu dimulai."
 fn build_shot01_porong_morning(sf: f64, fps: f64) -> SceneFrame {
-    let cam_zoom = interpolate(sf, &[0.0, 246.0], &[1.02, 1.09]);
-    let cam_pan_x = interpolate(sf, &[0.0, 246.0], &[14.0, -14.0]);
-    let cam_pan_y = interpolate(sf, &[0.0, 246.0], &[10.0, -10.0]);
+    let cam_zoom = interpolate(sf, &[0.0, 213.0], &[1.02, 1.09]);
+    let cam_pan_x = interpolate(sf, &[0.0, 213.0], &[14.0, -14.0]);
+    let cam_pan_y = interpolate(sf, &[0.0, 213.0], &[10.0, -10.0]);
 
     let badge_pop = spring((sf - 6.0).max(0.0), fps, 13.0, 190.0, 1.0);
 
     // Male Farmer Cat & Female Villager Cat walking peacefully together along the dry dirt village path!
-    let male_x = interpolate(sf, &[0.0, 246.0], &[105.0, 265.0]);
-    let female_x = interpolate(sf, &[0.0, 246.0], &[255.0, 415.0]);
+    let male_x = interpolate(sf, &[0.0, 213.0], &[105.0, 265.0]);
+    let female_x = interpolate(sf, &[0.0, 213.0], &[255.0, 415.0]);
     let male_cat = render_cat(&CatSpec {
         x: male_x,
         y: 1690.0,
@@ -141,31 +141,31 @@ fn build_shot01_porong_morning(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 02 (local 0..502, 16.7s): Casing warning at 8.500 kaki ignored -> drilled to 9.297 kaki without casing!
+/// Shot 02 (local 0..455, 15.2s): Casing warning at 8.500 kaki ignored -> drilled to 9.297 kaki without casing!
 fn build_shot02_drilling_cutaway(sf: f64, fps: f64) -> SceneFrame {
     // Key local frames inside Shot 02:
-    // 109..169: casing / 8.500 kaki
-    // 248: Tapi peringatan itu diabaikan
-    // 402..465: menembus >9.200 kaki tanpa pelindung
+    // 98..158: casing / 8.500 kaki
+    // 222: Tapi peringatan itu diabaikan
+    // 363..419: menembus >9.200 kaki tanpa pelindung
     let drill_depth_y = interpolate(
         sf,
-        &[0.0, 150.0, 260.0, 415.0, 502.0],
+        &[0.0, 140.0, 235.0, 375.0, 455.0],
         &[760.0, 1140.0, 1160.0, 1345.0, 1375.0],
     );
-    let warn_8500_pop = spring((sf - 95.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let danger_9297_pop = spring((sf - 365.0).max(0.0), fps, 12.0, 210.0, 1.0);
+    let warn_8500_pop = spring((sf - 88.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let danger_9297_pop = spring((sf - 340.0).max(0.0), fps, 12.0, 210.0, 1.0);
 
-    let cam_zoom = interpolate(sf, &[0.0, 250.0, 502.0], &[1.02, 1.06, 1.10]);
-    let cam_pan_y = interpolate(sf, &[0.0, 250.0, 502.0], &[22.0, -8.0, -28.0]);
-    let shake_amp = if sf < 385.0 {
+    let cam_zoom = interpolate(sf, &[0.0, 228.0, 455.0], &[1.02, 1.06, 1.10]);
+    let cam_pan_y = interpolate(sf, &[0.0, 228.0, 455.0], &[22.0, -8.0, -28.0]);
+    let shake_amp = if sf < 350.0 {
         0.0
     } else {
-        interpolate(sf, &[385.0, 502.0], &[0.5, 4.2])
+        interpolate(sf, &[350.0, 455.0], &[0.5, 4.2])
     };
     let shake_x = (sf * 2.8).sin() * shake_amp;
     let shake_y = (sf * 3.1).cos() * shake_amp * 0.7;
 
-    let cavern_glow = 0.35 + 0.35 * ((sf * 0.25).sin().abs()) + interpolate(sf, &[350.0, 502.0], &[0.0, 0.30]);
+    let cavern_glow = 0.35 + 0.35 * ((sf * 0.25).sin().abs()) + interpolate(sf, &[320.0, 455.0], &[0.0, 0.30]);
     let beacon_op = 0.35 + 0.65 * ((sf * 0.32).sin().abs());
 
     // Male Rig-Worker Cat frantically warning near rig; Female Villager Cat worried near houses
@@ -176,7 +176,7 @@ fn build_shot02_drilling_cutaway(sf: f64, fps: f64) -> SceneFrame {
         flip_x: false,
         back_view: false,
         gender: CatGender::Male,
-        emotion: if sf >= 380.0 {
+        emotion: if sf >= 350.0 {
             CatEmotion::Shocked
         } else {
             CatEmotion::Worried
@@ -270,8 +270,8 @@ fn build_shot02_drilling_cutaway(sf: f64, fps: f64) -> SceneFrame {
 "##
     );
 
-    if (95.0..375.0).contains(&sf) {
-        let op = interpolate(sf, &[345.0, 375.0], &[1.0, 0.0]);
+    if (88.0..350.0).contains(&sf) {
+        let op = interpolate(sf, &[320.0, 350.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(104,925) scale({warn_8500_pop:.4})" opacity="{op:.3}">
@@ -284,7 +284,7 @@ fn build_shot02_drilling_cutaway(sf: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    if sf >= 365.0 {
+    if sf >= 340.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(104,925) scale({danger_9297_pop:.4})">
@@ -314,25 +314,25 @@ fn build_shot02_drilling_cutaway(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 03 (local 0..391, 13.0s): Night May 29, 2006 — Well kick & violent hot mud eruption 150 m from well!
+/// Shot 03 (local 0..370, 12.3s): Night May 29, 2006 — Well kick & violent hot mud eruption 150 m from well!
 fn build_shot03_night_blowout(sf: f64, fps: f64) -> SceneFrame {
     // Key local frames inside Shot 03:
-    // 57: letupan gas bawah tanah
-    // 178: malam 29 Mei 2006
-    // 235: lumpur panas menyembur -> 306: 150 meter dari sumur
-    let cam_zoom = interpolate(sf, &[0.0, 210.0, 391.0], &[1.02, 1.07, 1.14]);
-    let cam_pan_y = interpolate(sf, &[0.0, 391.0], &[16.0, -18.0]);
-    let shake_amp = interpolate(sf, &[0.0, 55.0, 225.0, 391.0], &[1.5, 9.5, 14.5, 10.5]);
+    // 63: letupan gas bawah tanah
+    // 172: malam 29 Mei 2006
+    // 224: lumpur panas menyembur -> 275: hanya 150 meter dari sumur
+    let cam_zoom = interpolate(sf, &[0.0, 200.0, 370.0], &[1.02, 1.07, 1.14]);
+    let cam_pan_y = interpolate(sf, &[0.0, 370.0], &[16.0, -18.0]);
+    let shake_amp = interpolate(sf, &[0.0, 60.0, 220.0, 370.0], &[1.5, 9.5, 14.5, 10.5]);
     let shake_x = (sf * 2.9).sin() * shake_amp;
     let shake_y = (sf * 3.3).cos() * shake_amp * 0.75;
 
-    let geyser_power = interpolate(sf, &[35.0, 235.0], &[0.35, 1.0]);
-    let date_pop = spring((sf - 170.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let flash_op = interpolate(sf, &[48.0, 62.0, 95.0], &[0.0, 0.45, 0.0]);
+    let geyser_power = interpolate(sf, &[40.0, 224.0], &[0.35, 1.0]);
+    let date_pop = spring((sf - 162.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let flash_op = interpolate(sf, &[52.0, 66.0, 98.0], &[0.0, 0.45, 0.0]);
 
     // Both Mochi Cats running away in shock along the foreground levee path!
-    let worker_x = interpolate(sf, &[0.0, 391.0], &[360.0, 145.0]);
-    let villager_x = interpolate(sf, &[0.0, 391.0], &[720.0, 915.0]);
+    let worker_x = interpolate(sf, &[0.0, 370.0], &[360.0, 145.0]);
+    let villager_x = interpolate(sf, &[0.0, 370.0], &[720.0, 915.0]);
     let worker_cat = render_cat(&CatSpec {
         x: worker_x,
         y: 1685.0,
@@ -458,7 +458,7 @@ fn build_shot03_night_blowout(sf: f64, fps: f64) -> SceneFrame {
 "##
         );
     }
-    if sf >= 170.0 {
+    if sf >= 162.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,210) scale({date_pop:.4})">

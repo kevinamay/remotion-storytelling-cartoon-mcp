@@ -4,30 +4,30 @@ use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::f64::consts::PI;
 use std::fmt::Write;
 
-/// Act 2 (local 0..811): 3 distinct cinematic shots synced to every story beat:
-/// - Shot 04 (0..221): "Awalnya dikira kecil. Ternyata semburannya memutus Tol Surabaya Gempol."
-/// - Shot 05 (221..411): "Perlahan, tiga kecamatan tenggelam. Porong, Tanggulangin, dan Jabon."
-/// - Shot 06 (411..811): "Rumah, pabrik, tempat ibadah, 23 sekolah... 60.000+ warga mengungsi & >20 korban jiwa."
+/// Act 2 (local 0..783): 3 distinct cinematic shots synced to every story beat:
+/// - Shot 04 (0..217): "Awalnya dikira kecil. Ternyata semburannya memutus Tol Surabaya Gempol."
+/// - Shot 05 (217..383): "Perlahan, tiga kecamatan tenggelam. Porong, Tanggulangin, dan Jabon."
+/// - Shot 06 (383..783): "Rumah, pabrik, tempat ibadah, 23 sekolah... 60.000+ warga mengungsi & >20 korban jiwa."
 pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
-    if local_frame < 221.0 {
+    if local_frame < 217.0 {
         build_shot04_broken_toll(local_frame, fps)
-    } else if local_frame < 411.0 {
-        build_shot05_mud_volcano(local_frame - 221.0, fps)
+    } else if local_frame < 383.0 {
+        build_shot05_mud_volcano(local_frame - 217.0, fps)
     } else {
-        build_shot06_flooded_evacuation(local_frame - 411.0, fps)
+        build_shot06_flooded_evacuation(local_frame - 383.0, fps)
     }
 }
 
-/// Shot 04 (local 0..221, 7.4s): Broken Submerged Tol Surabaya-Gempol
+/// Shot 04 (local 0..217, 7.2s): Broken Submerged Tol Surabaya-Gempol
 fn build_shot04_broken_toll(sf: f64, fps: f64) -> SceneFrame {
-    let cam_zoom = interpolate(sf, &[0.0, 221.0], &[1.02, 1.12]);
-    let cam_pan_x = interpolate(sf, &[0.0, 221.0], &[12.0, -16.0]);
-    let cam_pan_y = interpolate(sf, &[0.0, 221.0], &[12.0, -12.0]);
-    let shake_amp = interpolate(sf, &[0.0, 110.0, 221.0], &[1.0, 3.5, 5.5]);
+    let cam_zoom = interpolate(sf, &[0.0, 217.0], &[1.02, 1.12]);
+    let cam_pan_x = interpolate(sf, &[0.0, 217.0], &[12.0, -16.0]);
+    let cam_pan_y = interpolate(sf, &[0.0, 217.0], &[12.0, -12.0]);
+    let shake_amp = interpolate(sf, &[0.0, 110.0, 217.0], &[1.0, 3.5, 5.5]);
     let shake_x = (sf * 2.1).sin() * shake_amp;
     let shake_y = (sf * 2.6).cos() * shake_amp * 0.6;
 
-    let tol_pop = spring((sf - 140.0).max(0.0), fps, 12.0, 210.0, 1.0);
+    let tol_pop = spring((sf - 155.0).max(0.0), fps, 12.0, 210.0, 1.0);
     let ripple_shift = (sf * 0.09).sin() * 20.0;
 
     // Shocked Mochi Cats watching the toll highway collapse into the mud
@@ -97,7 +97,7 @@ fn build_shot04_broken_toll(sf: f64, fps: f64) -> SceneFrame {
 
     let mut hud = String::with_capacity(1024);
     hud.push_str("<g>");
-    if sf >= 140.0 {
+    if sf >= 155.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,245) rotate(-1.2) scale({tol_pop:.4})">
@@ -126,16 +126,16 @@ fn build_shot04_broken_toll(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 05 (local 0..190, 6.3s): Boiling Mud Volcano Swallowing 3 Districts (Porong, Tanggulangin, Jabon)
+/// Shot 05 (local 0..166, 5.5s): Boiling Mud Volcano Swallowing 3 Districts (Porong, Tanggulangin, Jabon)
 fn build_shot05_mud_volcano(sf: f64, fps: f64) -> SceneFrame {
-    let cam_zoom = interpolate(sf, &[0.0, 190.0], &[1.02, 1.14]);
-    let cam_pan_y = interpolate(sf, &[0.0, 190.0], &[14.0, -22.0]);
-    let shake_amp = interpolate(sf, &[0.0, 190.0], &[3.5, 8.5]);
+    let cam_zoom = interpolate(sf, &[0.0, 166.0], &[1.02, 1.14]);
+    let cam_pan_y = interpolate(sf, &[0.0, 166.0], &[14.0, -22.0]);
+    let shake_amp = interpolate(sf, &[0.0, 166.0], &[3.5, 8.5]);
     let shake_x = (sf * 2.1).sin() * shake_amp;
     let shake_y = (sf * 2.5).cos() * shake_amp * 0.7;
 
-    let kec_pop = spring((sf - 32.0).max(0.0), fps, 12.0, 210.0, 1.0);
-    let heat_glow = interpolate(sf, &[0.0, 190.0], &[0.32, 0.72]);
+    let kec_pop = spring((sf - 18.0).max(0.0), fps, 12.0, 210.0, 1.0);
+    let heat_glow = interpolate(sf, &[0.0, 166.0], &[0.32, 0.72]);
 
     let male_cat = render_cat(&CatSpec {
         x: 205.0,
@@ -273,10 +273,10 @@ fn build_shot05_mud_volcano(sf: f64, fps: f64) -> SceneFrame {
 
     let mut hud = String::with_capacity(1200);
     hud.push_str("<g>");
-    if sf >= 32.0 {
-        let p1 = if sf >= 95.0 { YELLOW } else { "#FFFFFF" };
-        let p2 = if sf >= 122.0 { YELLOW } else { "#FFFFFF" };
-        let p3 = if sf >= 150.0 { YELLOW } else { "#FFFFFF" };
+    if sf >= 18.0 {
+        let p1 = if sf >= 82.0 { YELLOW } else { "#FFFFFF" };
+        let p2 = if sf >= 106.0 { YELLOW } else { "#FFFFFF" };
+        let p3 = if sf >= 132.0 { YELLOW } else { "#FFFFFF" };
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,265) scale({kec_pop:.4})">
@@ -316,8 +316,8 @@ fn build_shot06_flooded_evacuation(sf: f64, fps: f64) -> SceneFrame {
     let cam_pan_x = interpolate(sf, &[0.0, 400.0], &[18.0, -18.0]);
     let cam_pan_y = interpolate(sf, &[0.0, 400.0], &[8.0, -14.0]);
 
-    let sek_pop = spring((sf - 108.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let warga_pop = spring((sf - 208.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let sek_pop = spring((sf - 112.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let warga_pop = spring((sf - 192.0).max(0.0), fps, 12.0, 200.0, 1.0);
 
     // Mochi Cat Family (Dad + Kitten + Mom) actively walking/evacuating left-to-right along the muddy road embankment!
     let base_walk_x = interpolate(sf, &[0.0, 400.0], &[140.0, 620.0]);
@@ -404,8 +404,8 @@ fn build_shot06_flooded_evacuation(sf: f64, fps: f64) -> SceneFrame {
 
     let mut hud = String::with_capacity(2048);
     hud.push_str("<g>");
-    if (108.0..235.0).contains(&sf) {
-        let op = interpolate(sf, &[200.0, 235.0], &[1.0, 0.0]);
+    if (112.0..210.0).contains(&sf) {
+        let op = interpolate(sf, &[180.0, 210.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,245) scale({sek_pop:.4})" opacity="{op:.3}">
@@ -417,7 +417,7 @@ fn build_shot06_flooded_evacuation(sf: f64, fps: f64) -> SceneFrame {
 "##
         );
     }
-    if sf >= 208.0 {
+    if sf >= 192.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,255) scale({warga_pop:.4})">
