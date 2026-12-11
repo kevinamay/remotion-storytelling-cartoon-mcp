@@ -19,22 +19,22 @@ const STORY_SCENES: [(&str, &str, &str); 4] = [
     (
         "drilling_bjp1",
         "Sumur Banjar Panji-1 (Maret–29 Mei 2006)",
-        "Maret dua ribu enam. Di Porong, Sidoarjo, pengeboran gas Sumur Banjar Panji Satu dimulai. Padahal, sudah ada peringatan keras. Di kedalaman delapan ribu lima ratus kaki, pipa pengaman casing wajib dipasang. Tapi, peringatan itu diabaikan. Pengeboran tetap dipaksa menembus lebih dari sembilan ribu dua ratus kaki, tanpa pelindung. Sampai akhirnya, terjadi letupan gas dari bawah tanah. Dan tepat pada malam dua puluh sembilan Mei dua ribu enam, lumpur panas pun menyembur. Hanya seratus lima puluh meter, dari lokasi sumur.",
+        "Maret dua ribu enam. Di Porong, Sidoarjo, pengeboran gas Sumur Banjar Panji Satu dimulai. Padahal, sudah ada peringatan keras agar pipa pengaman casing segera dipasang di kedalaman delapan ribu lima ratus kaki. Tapi peringatan itu diabaikan. Pengeboran tetap dipaksa menembus lebih dari sembilan ribu dua ratus kaki, tanpa pelindung. Sampai akhirnya terjadi letupan gas dari bawah tanah. Dan tepat pada malam dua puluh sembilan Mei dua ribu enam, lumpur panas pun menyembur, hanya seratus lima puluh meter dari lokasi sumur.",
     ),
     (
         "submerged_districts",
         "3 Kecamatan & 60.000+ Warga Tenggelam (2006–2007)",
-        "Awalnya, dikira cuma semburan kecil. Ternyata, semburannya makin tak terkendali, hingga memutus Tol Surabaya Gempol. Perlahan, tiga kecamatan tenggelam. Porong, Tanggulangin, dan Jabon. Rumah, pabrik, tempat ibadah, sampai dua puluh tiga sekolah, hilang ditelan lumpur. Lebih dari enam puluh ribu warga kehilangan rumah. Dan lebih dari dua puluh nyawa, ikut melayang.",
+        "Awalnya dikira kecil. Ternyata, semburannya makin tak terkendali hingga memutus Tol Surabaya Gempol. Perlahan, tiga kecamatan tenggelam. Porong, Tanggulangin, dan Jabon. Rumah, pabrik, tempat ibadah, sampai dua puluh tiga sekolah hilang ditelan lumpur. Lebih dari enam puluh ribu warga terpaksa kehilangan tempat tinggal, dan lebih dari dua puluh nyawa ikut melayang.",
     ),
     (
         "law_and_bailout",
         "Fakta Ilmiah, SP3 & Utang Negara (2007–2019)",
-        "Pihak Lapindo sempat mengklaim, pemicunya adalah gempa Yogyakarta. Tapi mayoritas ahli geologi dunia, dan jurnal Nature Geoscience, menyimpulkan sebaliknya. Ini dipicu kesalahan teknis pengeboran. Ironisnya, pada Agustus dua ribu sembilan, kasus pidananya dihentikan lewat SP3. Sementara itu, ganti rugi warga terus tersendat. Negara akhirnya menalangi tujuh ratus tujuh puluh tiga miliar rupiah. Utang itu terus membengkak, menembus dua triliun rupiah, dan bertahun-tahun belum juga dilunasi.",
+        "Pihak Lapindo sempat mengklaim pemicunya adalah gempa Yogyakarta. Tapi mayoritas ahli geologi dunia dan jurnal Nature Geoscience justru menyimpulkan sebaliknya: ini dipicu kesalahan teknis pengeboran. Ironisnya, pada Agustus dua ribu sembilan, kasus pidananya dihentikan lewat SP3. Sementara ganti rugi warga terus tersendat, sampai negara menalangi tujuh ratus tujuh puluh tiga miliar rupiah. Utang yang membengkak menembus dua triliun rupiah, dan bertahun-tahun belum juga dilunasi.",
     ),
     (
         "two_decades_2026",
         "20 Tahun Berlalu: Luka Sidoarjo (29 Mei 2026)",
-        "Tepat dua puluh sembilan Mei dua ribu dua puluh enam, tragedi ini genap dua puluh tahun. Lumpur, masih terus mengalir. Tanggul masih rawan rembes. Air sumur warga masih tercemar. Dan sebagian korban, masih menunggu hak ganti rugi. Di balik endapannya, riset memang menemukan potensi litium, dan logam tanah jarang. Tapi bagi warga Sidoarjo, keadilan dan luka dua dekade ini, hingga hari ini, tak pernah benar-benar selesai.",
+        "Tepat dua puluh sembilan Mei dua ribu dua puluh enam, tragedi ini genap dua puluh tahun. Lumpur masih mengalir. Tanggul masih rawan rembes, air sumur warga masih tercemar, dan sebagian korban masih menunggu hak ganti rugi. Di balik endapannya, riset memang menemukan potensi litium dan logam tanah jarang. Tapi bagi warga Sidoarjo, keadilan dan luka dua dekade ini, hingga hari ini, tak pernah benar-benar selesai.",
     ),
 ];
 
@@ -86,15 +86,13 @@ pub fn generate_all_lapindo_audio(
         .collect::<Vec<_>>()
         .join(" ");
 
-    // Exact 0b2202e warm, soft, slow, intimate storytelling prompt (anti-newsreader, deep gentle tone!)
+    // Exact golden conversational storytelling prompt (anti-newsreader, warm, intimate, expressive!)
     let prompt = format!(
-        "Bacakan kisah dokumenter pendek berikut dengan suara narator perempuan Indonesia yang sangat hangat, \
-         lembut, pelan, tenang, ekspresif, dan penuh penghayatan—seperti pencerita kisah nyata yang akrab di malam hari \
-         atau dokumenter sains pendek yang memikat. \
-         Jangan terdengar seperti iklan, robot, atau pembaca berita yang kaku maupun terburu-buru. \
-         Jaga tempo bicara tetap santai dan bernapas alami dengan jeda dramatis yang tenang di setiap titik dan koma, \
-         artikulasi bahasa Indonesia asli yang sangat halus, jernih, dan tegas pada setiap angka (terutama 'tiga', 'dua', 'delapan', 'sembilan'), \
-         sedikit menegangkan di bagian semburan dan tekanan bumi, lalu melambat hangat dan menyentuh di bagian akhir:\n\n{full_narration}"
+        "Bacakan kisah dokumenter pendek berikut dengan suara narator perempuan Indonesia yang hangat, \
+         tenang, ekspresif, dan penuh penghayatan—seperti pencerita kisah nyata atau dokumenter sains pendek yang memikat. \
+         Jangan terdengar seperti iklan, robot, atau pembaca berita yang kaku. \
+         Gunakan artikulasi bahasa Indonesia asli yang sangat halus dan jernih, jeda dramatis yang terasa alami di setiap titik dan koma, \
+         sedikit menegangkan di bagian pengeboran dan semburan, lalu melambat hangat dan menyentuh di bagian akhir:\n\n{full_narration}"
     );
 
     let url = format!(
@@ -167,14 +165,8 @@ pub fn generate_all_lapindo_audio(
         .map(|c| i16::from_le_bytes([c[0], c[1]]))
         .collect();
 
-    // Lossless trim of dead air + 0b2202e's exact 450ms warm lead-in & 1.4s poignant outro tail
-    let trimmed = trim_clean_edges(&pcm_i16, 24_000);
-    let mut padded = Vec::with_capacity(trimmed.len() + 24_000 * 2);
-    padded.resize(24_000 * 45 / 100, 0_i16); // 450ms lead-in
-    padded.extend_from_slice(&trimmed);
-    padded.resize(padded.len() + 24_000 * 14 / 10, 0_i16); // 1.4s outro breathing tail
-    pcm_i16 = padded;
-
+    // Lossless trim of leading/trailing dead air only (NEVER apply tanh/EQ to Gemini output)
+    pcm_i16 = trim_clean_edges(&pcm_i16, 24_000);
     let duration_sec = pcm_i16.len() as f64 / 24_000.0;
     let fps: u32 = 30;
     let duration_in_frames = (duration_sec * fps as f64).ceil() as u32;
@@ -182,21 +174,17 @@ pub fn generate_all_lapindo_audio(
     let tmp_vo_wav = public_dir.join("_vo_raw_tmp.wav");
     write_wav_i16(&tmp_vo_wav, 24_000, 1, &pcm_i16)?;
 
-    // Exact 0b2202e warm stereo mastering: 44.1kHz, 2-channel stereo, loudnorm LRA=9, 192k MP3!
+    // Encode crisp 44.1kHz normalized MP3 via FFmpeg loudnorm
     let vo_mp3 = public_dir.join("lapindo-vo.mp3");
     let status = Command::new(&ffmpeg)
         .args([
             "-y",
-            "-v",
-            "error",
             "-i",
             tmp_vo_wav.to_str().unwrap_or(""),
-            "-af",
-            "loudnorm=I=-15:TP=-1.5:LRA=9",
             "-ar",
             "44100",
-            "-ac",
-            "2",
+            "-af",
+            "loudnorm=I=-15:TP=-1.5:LRA=11",
             "-c:a",
             "libmp3lame",
             "-b:a",
@@ -358,7 +346,7 @@ fn synth_bgm_and_sfx(
 }
 
 fn trim_clean_edges(samples: &[i16], sr: usize) -> Vec<i16> {
-    let thresh: i32 = 200;
+    let thresh: i32 = 220;
     let first = samples
         .iter()
         .position(|&s| (s as i32).abs() > thresh)
@@ -367,18 +355,10 @@ fn trim_clean_edges(samples: &[i16], sr: usize) -> Vec<i16> {
         .iter()
         .rposition(|&s| (s as i32).abs() > thresh)
         .unwrap_or(samples.len().saturating_sub(1));
-    let pad = (sr * 35 / 1000).min(first);
-    let start = first.saturating_sub(pad);
-    let end = (last + sr * 35 / 1000).min(samples.len());
-    let mut out = samples[start..end].to_vec();
-    let fade = (sr * 8 / 1000).min(out.len() / 4);
-    for i in 0..fade {
-        let g = i as f64 / fade as f64;
-        out[i] = (out[i] as f64 * g).round() as i16;
-        let ri = out.len() - 1 - i;
-        out[ri] = (out[ri] as f64 * g).round() as i16;
-    }
-    out
+    let pad_start = (sr / 4).min(first);
+    let start = first.saturating_sub(pad_start);
+    let end = (last + sr / 2).min(samples.len());
+    samples[start..end].to_vec()
 }
 
 fn detect_speech_islands(samples: &[i16], sr: usize) -> Vec<(f64, f64)> {
@@ -605,8 +585,8 @@ fn build_aligned_cues(
                 }
             }
 
-            // Transition 3: 1 multi-word clause -> 2 islands (dramatic mid-clause breath pause)
-            if j + 1 < m_len && cl.words.len() >= 2 {
+            // Transition 3: 1 long clause -> 2 islands (mid-clause breath pause)
+            if j + 1 < m_len && cl.words.len() >= 5 {
                 let mid_gap = (islands[j + 1].0 - islands[j].1).max(0.0);
                 let d_act = (islands[j].1 - islands[j].0) + (islands[j + 1].1 - islands[j + 1].0);
                 let split_pen = if mid_gap > 0.55 { 5.0 } else { 0.55 };
