@@ -197,47 +197,12 @@ pub fn generate_all_lapindo_audio(
         return Err(anyhow!("FFmpeg loudnorm failed on lapindo-vo.mp3"));
     }
 
-    // Align 1-word cues against real waveform speech islands
+    // Align 1-word cues against real 10ms waveform speech islands using DP clause alignment
     let islands = detect_speech_islands(&pcm_i16, 24_000);
     let (scenes, words) = build_aligned_cues(&islands, duration_sec, fps);
 
-    // Synthesize Multi-Mood Cinematic Piano & Suspense BGM in pure Rust
-    let bgm_wav = public_dir.join("_bgm_tmp.wav");
-    let bgm_samples = synth_multi_mood_bgm(duration_sec, &scenes, 44_100);
-    write_wav_i16(&bgm_wav, 44_100, 2, &bgm_samples)?;
-    let bgm_mp3 = public_dir.join("lapindo-bgm.mp3");
-    Command::new(&ffmpeg)
-        .args([
-            "-y",
-            "-i",
-            bgm_wav.to_str().unwrap_or(""),
-            "-c:a",
-            "libmp3lame",
-            "-b:a",
-            "160k",
-            bgm_mp3.to_str().unwrap_or(""),
-        ])
-        .status()?;
-    let _ = fs::remove_file(&bgm_wav);
-
-    // Synthesize Synced Foley SFX in pure Rust
-    let sfx_wav = public_dir.join("_sfx_tmp.wav");
-    let sfx_samples = synth_foley_sfx(duration_sec, &scenes, 44_100);
-    write_wav_i16(&sfx_wav, 44_100, 2, &sfx_samples)?;
-    let sfx_mp3 = public_dir.join("lapindo-sfx.mp3");
-    Command::new(&ffmpeg)
-        .args([
-            "-y",
-            "-i",
-            sfx_wav.to_str().unwrap_or(""),
-            "-c:a",
-            "libmp3lame",
-            "-b:a",
-            "160k",
-            sfx_mp3.to_str().unwrap_or(""),
-        ])
-        .status()?;
-    let _ = fs::remove_file(&sfx_wav);
+    // Synthesize Multi-Mood Cinematic Piano & Suspense BGM + Synced Foley SFX in pure Rust
+    synth_bgm_and_sfx(&ffmpeg, public_dir, duration_sec, &scenes)?;
 
     let cues = StoryCues {
         voice: format!("gemini:{GEMINI_VOICE}"),
@@ -253,6 +218,131 @@ pub fn generate_all_lapindo_audio(
     };
     cues.save(cues_path)?;
     Ok(cues)
+}
+
+/// Re-aligns `data/lapindo-cues.json` (and re-synthesizes BGM & SFX scene transitions) directly
+/// from the existing `public/lapindo-vo.mp3` waveform without re-calling Gemini TTS.
+pub fn realign_existing_lapindo_audio(public_dir: &Path, cues_path: &Path) -> Result<StoryCues> {
+    let ffmpeg = find_binary("ffmpeg")?;
+    let vo_mp3 = public_dir.join("lapindo-vo.mp3");
+    if !vo_mp3.is_file() {
+        return Err(anyhow!("Voiceover MP3 not found: {}", vo_mp3.display()));
+    }
+
+    // Decode existing lapindo-vo.mp3 to 16kHz mono s16le WAV in memory for 10ms RMS speech detection
+    let sr: usize = 16_000;
+    let out = Command::new(&ffmpeg)
+        .args([
+            "-v",
+            "error",
+            "-i",
+            vo_mp3.to_str().unwrap_or(""),
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-f",
+            "wav",
+            "-",
+        ])
+        .output()
+        .context("Failed to decode lapindo-vo.mp3 via FFmpeg")?;
+    if !out.status.success() {
+        return Err(anyhow!(
+            "FFmpeg decode failed: {}",
+            String::from_utf8_lossy(&out.stderr)
+        ));
+    }
+
+    let raw = &out.stdout;
+    let data_pos = raw
+        .windows(4)
+        .position(|w| w == b"data")
+        .ok_or_else(|| anyhow!("Missing WAV data chunk when decoding lapindo-vo.mp3"))?;
+    let pcm_bytes = &raw[data_pos + 8..];
+    let pcm_i16: Vec<i16> = pcm_bytes
+        .chunks_exact(2)
+        .map(|c| i16::from_le_bytes([c[0], c[1]]))
+        .collect();
+
+    let duration_sec = pcm_i16.len() as f64 / sr as f64;
+    let fps: u32 = 30;
+    let duration_in_frames = (duration_sec * fps as f64).ceil() as u32;
+
+    let islands = detect_speech_islands(&pcm_i16, sr);
+    let (scenes, words) = build_aligned_cues(&islands, duration_sec, fps);
+
+    // Keep BGM chord changes & foley SFX locked to the exact real scene boundaries!
+    synth_bgm_and_sfx(&ffmpeg, public_dir, duration_sec, &scenes)?;
+
+    let cues = StoryCues {
+        voice: format!("gemini:{GEMINI_VOICE}"),
+        fps,
+        duration_sec: (duration_sec * 1000.0).round() / 1000.0,
+        duration_in_frames,
+        audio_file: "lapindo-vo.mp3".to_string(),
+        bgm_file: "lapindo-bgm.mp3".to_string(),
+        sfx_file: "lapindo-sfx.mp3".to_string(),
+        speech_islands_count: islands.len(),
+        scenes,
+        words,
+    };
+    cues.save(cues_path)?;
+    Ok(cues)
+}
+
+fn synth_bgm_and_sfx(
+    ffmpeg: &Path,
+    public_dir: &Path,
+    duration_sec: f64,
+    scenes: &[SceneCue],
+) -> Result<()> {
+    let bgm_wav = public_dir.join("_bgm_tmp.wav");
+    let bgm_samples = synth_multi_mood_bgm(duration_sec, scenes, 44_100);
+    write_wav_i16(&bgm_wav, 44_100, 2, &bgm_samples)?;
+    let bgm_mp3 = public_dir.join("lapindo-bgm.mp3");
+    let st_bgm = Command::new(ffmpeg)
+        .args([
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            bgm_wav.to_str().unwrap_or(""),
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "160k",
+            bgm_mp3.to_str().unwrap_or(""),
+        ])
+        .status()?;
+    let _ = fs::remove_file(&bgm_wav);
+    if !st_bgm.success() {
+        return Err(anyhow!("FFmpeg failed encoding lapindo-bgm.mp3"));
+    }
+
+    let sfx_wav = public_dir.join("_sfx_tmp.wav");
+    let sfx_samples = synth_foley_sfx(duration_sec, scenes, 44_100);
+    write_wav_i16(&sfx_wav, 44_100, 2, &sfx_samples)?;
+    let sfx_mp3 = public_dir.join("lapindo-sfx.mp3");
+    let st_sfx = Command::new(ffmpeg)
+        .args([
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            sfx_wav.to_str().unwrap_or(""),
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "160k",
+            sfx_mp3.to_str().unwrap_or(""),
+        ])
+        .status()?;
+    let _ = fs::remove_file(&sfx_wav);
+    if !st_sfx.success() {
+        return Err(anyhow!("FFmpeg failed encoding lapindo-sfx.mp3"));
+    }
+    Ok(())
 }
 
 fn trim_clean_edges(samples: &[i16], sr: usize) -> Vec<i16> {
@@ -272,8 +362,9 @@ fn trim_clean_edges(samples: &[i16], sr: usize) -> Vec<i16> {
 }
 
 fn detect_speech_islands(samples: &[i16], sr: usize) -> Vec<(f64, f64)> {
-    let win = sr / 50; // 20ms windows
-    let mut active = Vec::new();
+    let win = (sr / 100).max(1); // 10ms high-precision RMS windows
+    let step_sec = win as f64 / sr as f64;
+    let mut active = Vec::with_capacity(samples.len() / win + 1);
     for chunk in samples.chunks(win) {
         let sum_sq: f64 = chunk.iter().map(|&s| (s as f64) * (s as f64)).sum();
         let rms = (sum_sq / chunk.len().max(1) as f64).sqrt();
@@ -288,28 +379,95 @@ fn detect_speech_islands(samples: &[i16], sr: usize) -> Vec<(f64, f64)> {
             start_idx = i;
         } else if !on && in_seg {
             in_seg = false;
-            islands.push((start_idx as f64 * 0.02, i as f64 * 0.02));
+            islands.push((start_idx as f64 * step_sec, i as f64 * step_sec));
         }
     }
     if in_seg {
-        islands.push((start_idx as f64 * 0.02, active.len() as f64 * 0.02));
+        islands.push((start_idx as f64 * step_sec, active.len() as f64 * step_sec));
     }
-    // Merge very short gaps (< 140ms)
+    // Merge micro-gaps inside words/plosive stops (< 180ms), preserving natural comma & sentence pauses
     let mut merged: Vec<(f64, f64)> = Vec::new();
     for (s, e) in islands {
         if let Some(last) = merged.last_mut() {
-            if s - last.1 < 0.14 {
+            if s - last.1 < 0.18 {
                 last.1 = e;
                 continue;
             }
         }
-        if e - s >= 0.08 {
+        if e - s >= 0.06 {
             merged.push((s, e));
         }
     }
     merged
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ClauseBreak {
+    Comma,
+    Sentence,
+    SceneEnd,
+}
+
+struct ScriptClause {
+    scene_index: usize,
+    words: Vec<(String, f64)>,
+    weight: f64,
+    brk: ClauseBreak,
+}
+
+fn word_syllable_weight(clean: &str) -> f64 {
+    let vowels = clean
+        .to_lowercase()
+        .chars()
+        .filter(|c| matches!(c, 'a' | 'i' | 'u' | 'e' | 'o'))
+        .count() as f64;
+    // Acronyms like SP3 are spelled out ("es-pe-tiga")
+    let extra = if clean.eq_ignore_ascii_case("sp3") {
+        3.2
+    } else {
+        0.0
+    };
+    (vowels * 1.15 + clean.chars().count() as f64 * 0.32 + extra).max(1.35)
+}
+
+fn extract_clauses() -> Vec<ScriptClause> {
+    let mut clauses = Vec::new();
+    for (scene_idx, (_, _, text)) in STORY_SCENES.iter().enumerate() {
+        let mut cur_words: Vec<(String, f64)> = Vec::new();
+        let tokens: Vec<&str> = text.split_whitespace().collect();
+        for (ti, raw) in tokens.iter().enumerate() {
+            let clean = raw.trim_matches(|c: char| matches!(c, '.' | ',' | '!' | '?' | ':'));
+            if !clean.is_empty() {
+                cur_words.push((clean.to_string(), word_syllable_weight(clean)));
+            }
+            let is_last = ti + 1 == tokens.len();
+            let ends_major = raw.ends_with(['.', '!', '?']);
+            let ends_comma = raw.ends_with([',', ':']);
+            if is_last || ends_major || ends_comma {
+                if !cur_words.is_empty() {
+                    let weight = cur_words.iter().map(|(_, w)| *w).sum();
+                    let brk = if is_last {
+                        ClauseBreak::SceneEnd
+                    } else if ends_major {
+                        ClauseBreak::Sentence
+                    } else {
+                        ClauseBreak::Comma
+                    };
+                    clauses.push(ScriptClause {
+                        scene_index: scene_idx,
+                        words: std::mem::take(&mut cur_words),
+                        weight,
+                        brk,
+                    });
+                }
+            }
+        }
+    }
+    clauses
+}
+
+/// Aligns script clauses to real waveform speech islands via Dynamic Programming so captions stay
+/// locked to the narrator's exact voice onset and pauses across the entire video (zero drift!).
 fn build_aligned_cues(
     islands: &[(f64, f64)],
     duration_sec: f64,
@@ -326,79 +484,243 @@ fn build_aligned_cues(
     .into_iter()
     .collect();
 
-    let mut all_tokens: Vec<(usize, String, f64)> = Vec::new();
-    for (scene_idx, (_, _, text)) in STORY_SCENES.iter().enumerate() {
-        for raw in text.split_whitespace() {
-            let clean = raw.trim_matches(|c: char| matches!(c, '.' | ',' | '!' | '?' | ':'));
-            if !clean.is_empty() {
-                let vowels = clean
-                    .to_lowercase()
-                    .chars()
-                    .filter(|c| matches!(c, 'a' | 'i' | 'u' | 'e' | 'o'))
-                    .count() as f64;
-                let mut w = (vowels * 1.15 + clean.chars().count() as f64 * 0.35).max(1.4);
-                if raw.ends_with(['.', '!', '?']) {
-                    w += 0.6;
-                } else if raw.ends_with([',', ':']) {
-                    w += 0.3;
+    let clauses = extract_clauses();
+    let c_len = clauses.len();
+    let m_len = islands.len();
+
+    let total_weight: f64 = clauses.iter().map(|c| c.weight).sum::<f64>().max(1.0);
+    let active_total: f64 = islands.iter().map(|(s, e)| e - s).sum::<f64>().max(1.0);
+    let sec_per_weight = active_total / total_weight;
+
+    // Helper: silence gap right AFTER island index `last_m`
+    let gap_after = |last_m: usize| -> f64 {
+        if last_m + 1 < m_len {
+            (islands[last_m + 1].0 - islands[last_m].1).max(0.0)
+        } else {
+            1.2 // end of narration
+        }
+    };
+
+    let boundary_cost = |brk: ClauseBreak, gap: f64, is_final: bool| -> f64 {
+        if is_final {
+            return 0.0;
+        }
+        match brk {
+            ClauseBreak::SceneEnd => {
+                if gap >= 0.85 {
+                    -1.2
+                } else if gap >= 0.60 {
+                    0.0
+                } else {
+                    4.5
                 }
-                all_tokens.push((scene_idx, clean.to_string(), w));
+            }
+            ClauseBreak::Sentence => {
+                if gap >= 0.70 {
+                    -0.7
+                } else if gap >= 0.28 {
+                    0.1
+                } else {
+                    2.5
+                }
+            }
+            ClauseBreak::Comma => {
+                if gap >= 0.85 {
+                    2.8 // commas should not steal a big full-sentence breath pause
+                } else if gap >= 0.18 {
+                    -0.25
+                } else {
+                    0.4
+                }
+            }
+        }
+    };
+
+    let dur_cost = |weight: f64, actual_dur: f64| -> f64 {
+        let exp = (weight * sec_per_weight).max(0.28);
+        let rel = (actual_dur - exp) / exp.max(0.40);
+        rel * rel * 2.4 + (actual_dur - exp).abs() * 1.4
+    };
+
+    // DP table: dp[i][j] = min cost to align clauses[0..i] with islands[0..j]
+    let inf = 1e12_f64;
+    let mut dp = vec![vec![inf; m_len + 1]; c_len + 1];
+    let mut back: Vec<Vec<Option<(usize, usize)>>> = vec![vec![None; m_len + 1]; c_len + 1];
+    dp[0][0] = 0.0;
+
+    for i in 0..c_len {
+        for j in 0..m_len {
+            let cur = dp[i][j];
+            if cur >= inf * 0.5 {
+                continue;
+            }
+            let cl = &clauses[i];
+
+            // Transition 1: 1 clause -> 1 island
+            {
+                let d_act = islands[j].1 - islands[j].0;
+                let cost = cur
+                    + dur_cost(cl.weight, d_act)
+                    + boundary_cost(cl.brk, gap_after(j), i + 1 == c_len);
+                if cost < dp[i + 1][j + 1] {
+                    dp[i + 1][j + 1] = cost;
+                    back[i + 1][j + 1] = Some((1, 1));
+                }
+            }
+
+            // Transition 2: 2 clauses -> 1 island (only when speaker didn't pause at a comma)
+            if i + 1 < c_len
+                && cl.brk == ClauseBreak::Comma
+                && cl.scene_index == clauses[i + 1].scene_index
+            {
+                let cl2 = &clauses[i + 1];
+                let d_act = islands[j].1 - islands[j].0;
+                let cost = cur
+                    + 0.35
+                    + dur_cost(cl.weight + cl2.weight, d_act)
+                    + boundary_cost(cl2.brk, gap_after(j), i + 2 == c_len);
+                if cost < dp[i + 2][j + 1] {
+                    dp[i + 2][j + 1] = cost;
+                    back[i + 2][j + 1] = Some((2, 1));
+                }
+            }
+
+            // Transition 3: 1 long clause -> 2 islands (mid-clause breath pause)
+            if j + 1 < m_len && cl.words.len() >= 5 {
+                let mid_gap = (islands[j + 1].0 - islands[j].1).max(0.0);
+                let d_act = (islands[j].1 - islands[j].0) + (islands[j + 1].1 - islands[j + 1].0);
+                let split_pen = if mid_gap > 0.55 { 5.0 } else { 0.55 };
+                let cost = cur
+                    + split_pen
+                    + dur_cost(cl.weight, d_act)
+                    + boundary_cost(cl.brk, gap_after(j + 1), i + 1 == c_len);
+                if cost < dp[i + 1][j + 2] {
+                    dp[i + 1][j + 2] = cost;
+                    back[i + 1][j + 2] = Some((1, 2));
+                }
             }
         }
     }
 
-    let total_weight: f64 = all_tokens.iter().map(|(_, _, w)| *w).sum();
-    let active_total: f64 = islands.iter().map(|(s, e)| e - s).sum::<f64>().max(1.0);
-    let speech_start = islands.first().map(|(s, _)| *s).unwrap_or(0.3);
+    // Reconstruct optimal clause-to-island spans (fallback to global proportional if DP unreachable)
+    let mut words: Vec<WordCue> = Vec::new();
+    if dp[c_len][m_len] < inf * 0.5 {
+        let mut steps: Vec<(usize, usize, usize, usize)> = Vec::new();
+        let (mut ci, mut mi) = (c_len, m_len);
+        while ci > 0 && mi > 0 {
+            if let Some((dc, dm)) = back[ci][mi] {
+                steps.push((ci - dc, ci, mi - dm, mi));
+                ci -= dc;
+                mi -= dm;
+            } else {
+                break;
+            }
+        }
+        steps.reverse();
 
-    // Map each word proportionally across active speech time using Indonesian vowel-syllable weight
-    let mut words = Vec::with_capacity(all_tokens.len());
-    let mut acc_speech = 0.0_f64;
-    for (scene_idx, word, weight) in &all_tokens {
-        let dur = (*weight / total_weight) * active_total;
-        let start_sec = map_speech_time(islands, acc_speech, speech_start, duration_sec);
-        acc_speech += dur;
-        let end_sec = map_speech_time(islands, acc_speech, speech_start, duration_sec);
-        let hl = highlight_words.contains(word.to_lowercase().as_str());
-        words.push(WordCue {
-            word: word.clone(),
-            scene_index: *scene_idx,
-            start_sec: (start_sec * 1000.0).round() / 1000.0,
-            end_sec: (end_sec * 1000.0).round() / 1000.0,
-            start_frame: (start_sec * fps as f64).round() as u32,
-            end_frame: (end_sec * fps as f64).round() as u32,
-            highlight: hl,
-        });
+        for (c0, c1, m0, m1) in steps {
+            let span_islands = &islands[m0..m1];
+            let span_active: f64 = span_islands.iter().map(|(s, e)| e - s).sum::<f64>().max(0.05);
+            let span_start = span_islands[0].0;
+            let span_end = span_islands[span_islands.len() - 1].1;
+            let span_weight: f64 = clauses[c0..c1].iter().map(|c| c.weight).sum::<f64>().max(0.1);
+
+            let mut acc = 0.0_f64;
+            let mut span_word_indices: Vec<usize> = Vec::new();
+            for cl in &clauses[c0..c1] {
+                for (w_txt, w_wt) in &cl.words {
+                    let dur = (*w_wt / span_weight) * span_active;
+                    let start_sec = map_speech_time(span_islands, acc, span_start, span_end);
+                    acc += dur;
+                    let end_sec = map_speech_time(span_islands, acc, span_start, span_end);
+                    let hl = highlight_words.contains(w_txt.to_lowercase().as_str());
+                    span_word_indices.push(words.len());
+                    words.push(WordCue {
+                        word: w_txt.clone(),
+                        scene_index: cl.scene_index,
+                        start_sec: (start_sec * 1000.0).round() / 1000.0,
+                        end_sec: (end_sec * 1000.0).round() / 1000.0,
+                        start_frame: (start_sec * fps as f64).round() as u32,
+                        end_frame: (end_sec * fps as f64).round() as u32,
+                        highlight: hl,
+                    });
+                }
+            }
+            // Close tiny micro-gaps inside the same spoken phrase for smooth flow
+            for pair in span_word_indices.windows(2) {
+                let a = pair[0];
+                let b = pair[1];
+                if words[b].start_sec - words[a].end_sec < 0.22 {
+                    words[a].end_sec = words[b].start_sec;
+                    words[a].end_frame = words[b].start_frame;
+                }
+            }
+        }
+    } else {
+        // Safe fallback if islands count differs dramatically
+        let speech_start = islands.first().map(|(s, _)| *s).unwrap_or(0.3);
+        let mut acc = 0.0_f64;
+        for cl in &clauses {
+            for (w_txt, w_wt) in &cl.words {
+                let dur = (*w_wt / total_weight) * active_total;
+                let start_sec = map_speech_time(islands, acc, speech_start, duration_sec);
+                acc += dur;
+                let end_sec = map_speech_time(islands, acc, speech_start, duration_sec);
+                let hl = highlight_words.contains(w_txt.to_lowercase().as_str());
+                words.push(WordCue {
+                    word: w_txt.clone(),
+                    scene_index: cl.scene_index,
+                    start_sec: (start_sec * 1000.0).round() / 1000.0,
+                    end_sec: (end_sec * 1000.0).round() / 1000.0,
+                    start_frame: (start_sec * fps as f64).round() as u32,
+                    end_frame: (end_sec * fps as f64).round() as u32,
+                    highlight: hl,
+                });
+            }
+        }
     }
 
-    // Close tiny gaps between consecutive words for steady captions
+    // Between spoken phrases separated by a real breath pause: gently linger the last spoken word
+    // for up to 140ms, then stay blank during the pause so the NEXT word never enters early!
     for i in 0..words.len().saturating_sub(1) {
-        let next_s = words[i + 1].start_sec;
-        let next_f = words[i + 1].start_frame;
-        words[i].end_sec = next_s;
-        words[i].end_frame = next_f;
+        let gap = words[i + 1].start_sec - words[i].end_sec;
+        if gap <= 0.22 {
+            words[i].end_sec = words[i + 1].start_sec;
+            words[i].end_frame = words[i + 1].start_frame;
+        } else {
+            let linger = (words[i].end_sec + 0.14).min(words[i + 1].start_sec - 0.06);
+            words[i].end_sec = (linger * 1000.0).round() / 1000.0;
+            words[i].end_frame = (linger * fps as f64).round() as u32;
+        }
+    }
+    if let Some(last) = words.last_mut() {
+        let linger = (last.end_sec + 0.25).min(duration_sec);
+        last.end_sec = (linger * 1000.0).round() / 1000.0;
+        last.end_frame = (linger * fps as f64).round() as u32;
     }
 
+    // Place scene cuts right in the calm breath pause just before the first word of each new Act!
     let mut scenes = Vec::new();
+    let mut boundaries = [0.0_f64; 5];
+    boundaries[0] = 0.0;
+    boundaries[4] = duration_sec;
+    for idx in 1..4 {
+        let first_w = words.iter().find(|w| w.scene_index == idx).map(|w| w.start_sec);
+        let prev_w_end = words
+            .iter()
+            .rev()
+            .find(|w| w.scene_index == idx - 1)
+            .map(|w| w.end_sec);
+        boundaries[idx] = match (prev_w_end, first_w) {
+            (Some(pe), Some(fs)) if fs > pe => pe + (fs - pe) * 0.55,
+            (_, Some(fs)) => fs,
+            _ => duration_sec * (idx as f64 / 4.0),
+        };
+    }
+
     for (idx, (id, title, _)) in STORY_SCENES.iter().enumerate() {
-        let start_sec = if idx == 0 {
-            0.0
-        } else {
-            words
-                .iter()
-                .find(|w| w.scene_index == idx)
-                .map(|w| w.start_sec)
-                .unwrap_or(duration_sec * (idx as f64 / 4.0))
-        };
-        let end_sec = if idx == 3 {
-            duration_sec
-        } else {
-            words
-                .iter()
-                .find(|w| w.scene_index == idx + 1)
-                .map(|w| w.start_sec)
-                .unwrap_or(duration_sec * ((idx + 1) as f64 / 4.0))
-        };
+        let start_sec = boundaries[idx];
+        let end_sec = boundaries[idx + 1];
         scenes.push(SceneCue {
             index: idx,
             id: (*id).to_string(),

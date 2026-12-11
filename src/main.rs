@@ -52,6 +52,8 @@ enum Commands {
     },
     /// Generate Gemini 2.5 Flash Aoede voiceover + multi-mood BGM + synced foley SFX + word cues JSON
     GenerateAudio,
+    /// Re-align word & scene cues (plus BGM/SFX timing) directly from existing public/lapindo-vo.mp3
+    RealignCues,
     /// Start the native Rust MCP Server over stdio (JSON-RPC 2.0)
     Mcp,
 }
@@ -137,6 +139,27 @@ fn main() -> Result<()> {
                 cues.duration_in_frames,
                 cues.words.len()
             );
+        }
+        Commands::RealignCues => {
+            let cues = audio::realign_existing_lapindo_audio(&public_dir, &cues_path)?;
+            println!(
+                "Realigned cues from existing lapindo-vo.mp3 ({:.2}s, {} frames, {} words, {} speech islands)",
+                cues.duration_sec,
+                cues.duration_in_frames,
+                cues.words.len(),
+                cues.speech_islands_count
+            );
+            for s in &cues.scenes {
+                println!(
+                    "  Scene {}: {} ({}..{}, {:.2}s..{:.2}s)",
+                    s.index + 1,
+                    s.title,
+                    s.start_frame,
+                    s.end_frame,
+                    s.start_sec,
+                    s.end_sec
+                );
+            }
         }
         Commands::Mcp => {
             mcp::run_mcp_stdio(&root)?;

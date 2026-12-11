@@ -3,35 +3,35 @@ use crate::cats::{render_cat, CatAccessory, CatEmotion, CatGender, CatSpec};
 use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::fmt::Write;
 
-/// Act 1 (local 0..1080): Pengeboran Sumur Banjar Panji-1 (Maret–29 Mei 2006)
+/// Act 1 (local 0..1139): Pengeboran Sumur Banjar Panji-1 (Maret–29 Mei 2006)
 /// Casing warning at 8.500 kaki ignored -> drilled to 9.297 kaki -> well kick -> 29 Mei 2006 blowout (150 m from well)
 pub fn build_scene(frame: f64, fps: f64) -> SceneFrame {
-    // Key spoken local frames inside Act 1:
-    // 8: Maret 2006 / Banjar Panji-1
-    // 325..382: peringatan casing di 8.500 kaki
-    // 614: dipaksa menembus >9.200 / 9.297 kaki tanpa pelindung
-    // 766: letupan gas bawah tanah (well kick)
-    // 888..994: malam 29 Mei 2006, menyembur 150 meter dari lokasi sumur
+    // Key spoken local frames inside Act 1 (DP-aligned to real waveform):
+    // 8: Maret 2006 / 126: pengeboran Banjar Panji-1
+    // 355..415: peringatan casing di 8.500 kaki
+    // 648..711: dipaksa menembus >9.200 / 9.297 kaki tanpa pelindung
+    // 805: letupan gas bawah tanah (well kick)
+    // 926..1054: malam 29 Mei 2006, lumpur panas menyembur 150 meter dari lokasi sumur
 
     let drill_depth_y = interpolate(
         frame,
-        &[0.0, 160.0, 385.0, 625.0, 760.0],
+        &[0.0, 160.0, 415.0, 665.0, 795.0],
         &[610.0, 820.0, 1140.0, 1345.0, 1365.0],
     );
-    let warn_8500_pop = spring((frame - 320.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let danger_9297_pop = spring((frame - 600.0).max(0.0), fps, 12.0, 210.0, 1.0);
-    let date_pop = spring((frame - 875.0).max(0.0), fps, 13.0, 190.0, 1.0);
+    let warn_8500_pop = spring((frame - 350.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let danger_9297_pop = spring((frame - 635.0).max(0.0), fps, 12.0, 210.0, 1.0);
+    let date_pop = spring((frame - 915.0).max(0.0), fps, 13.0, 190.0, 1.0);
 
-    let surge_progress = interpolate(frame, &[755.0, 895.0], &[0.0, 1.0]);
-    let blowout_progress = interpolate(frame, &[875.0, 995.0], &[0.0, 1.0]);
+    let surge_progress = interpolate(frame, &[795.0, 930.0], &[0.0, 1.0]);
+    let blowout_progress = interpolate(frame, &[915.0, 1055.0], &[0.0, 1.0]);
 
     // Smooth camera pan following the drill down to 9.297 kaki, then violent shake on well kick & blowout!
-    let cam_zoom = interpolate(frame, &[0.0, 500.0, 760.0, 1080.0], &[1.02, 1.05, 1.08, 1.11]);
-    let cam_pan_y = interpolate(frame, &[0.0, 450.0, 745.0, 920.0, 1080.0], &[28.0, -8.0, -24.0, 12.0, 22.0]);
-    let shake_amp = if frame < 755.0 {
+    let cam_zoom = interpolate(frame, &[0.0, 520.0, 800.0, 1139.0], &[1.02, 1.05, 1.08, 1.11]);
+    let cam_pan_y = interpolate(frame, &[0.0, 470.0, 785.0, 960.0, 1139.0], &[28.0, -8.0, -24.0, 12.0, 22.0]);
+    let shake_amp = if frame < 795.0 {
         0.0
     } else {
-        interpolate(frame, &[755.0, 895.0, 1080.0], &[3.0, 13.5, 9.0])
+        interpolate(frame, &[795.0, 935.0, 1139.0], &[3.0, 13.5, 9.0])
     };
     let shake_x = (frame * 2.9).sin() * shake_amp;
     let shake_y = (frame * 3.1).cos() * shake_amp * 0.7;
@@ -47,7 +47,7 @@ pub fn build_scene(frame: f64, fps: f64) -> SceneFrame {
         flip_x: false,
         back_view: false,
         gender: CatGender::Male,
-        emotion: if frame >= 755.0 {
+        emotion: if frame >= 795.0 {
             CatEmotion::Shocked
         } else {
             CatEmotion::Worried
@@ -67,7 +67,7 @@ pub fn build_scene(frame: f64, fps: f64) -> SceneFrame {
         flip_x: true,
         back_view: false,
         gender: CatGender::Female,
-        emotion: if frame >= 875.0 {
+        emotion: if frame >= 915.0 {
             CatEmotion::Shocked
         } else {
             CatEmotion::Worried
@@ -248,9 +248,9 @@ pub fn build_scene(frame: f64, fps: f64) -> SceneFrame {
 "##
     );
 
-    // Callout 1: 8.500 KAKI (local 320..615) -> replaced smoothly by 9.297 KAKI TANPA CASING (local 600..885)
-    if (320.0..615.0).contains(&frame) {
-        let op = interpolate(frame, &[585.0, 615.0], &[1.0, 0.0]);
+    // Callout 1: 8.500 KAKI (local 350..650) -> replaced smoothly by 9.297 KAKI TANPA CASING (local 635..925)
+    if (350.0..650.0).contains(&frame) {
+        let op = interpolate(frame, &[620.0, 650.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(104,925) scale({warn_8500_pop:.4})" opacity="{op:.3}">
@@ -263,8 +263,8 @@ pub fn build_scene(frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    if (600.0..885.0).contains(&frame) {
-        let op = interpolate(frame, &[855.0, 885.0], &[1.0, 0.0]);
+    if (635.0..925.0).contains(&frame) {
+        let op = interpolate(frame, &[895.0, 925.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(104,925) scale({danger_9297_pop:.4})" opacity="{op:.3}">
@@ -277,7 +277,7 @@ pub fn build_scene(frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    if frame >= 875.0 {
+    if frame >= 915.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(104,925) scale({date_pop:.4})">

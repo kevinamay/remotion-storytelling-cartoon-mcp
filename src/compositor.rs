@@ -73,12 +73,12 @@ pub fn build_frame_layers(cues: &StoryCues, frame: u32) -> FrameLayers {
     );
     hud_svg_doc.push_str(&scene.hud_svg);
 
-    // 1-Word Viral Pop Caption (positioned cleanly in Reels safe zone without colliding with cats)
-    // Act 1 (drilling cutaway): y=1515; Act 2 & 3 (cats on lower bank y~1645): y=1455; Act 4 (cats on y~1350): y=1525
+    // 1-Word Viral Pop Caption (positioned cleanly in Reels safe zone without colliding with cats or GAS/H2O orbs)
+    // Act 1 (drilling cutaway): y=1635 (below GAS/H2O orbs!); Act 2 & 3 (cats on y~1645): y=1455; Act 4 (cats on y~1350): y=1525
     let caption_base_y = match scene.bg_index {
         1 | 2 => 1455.0,
         3 => 1525.0,
-        _ => 1515.0,
+        _ => 1635.0,
     };
     if let Some(word) = cues.active_word(frame) {
         let age = (frame - word.start_frame) as f64;

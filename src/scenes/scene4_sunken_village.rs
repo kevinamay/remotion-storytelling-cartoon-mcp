@@ -4,22 +4,22 @@ use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::f64::consts::PI;
 use std::fmt::Write;
 
-/// Act 4 (local 0..825): Genap 20 Tahun Berlalu (29 Mei 2006 – 29 Mei 2026)
+/// Act 4 (local 0..788): Genap 20 Tahun Berlalu (29 Mei 2006 – 29 Mei 2026)
 /// Tanggul rembes, krisis air bersih, ganti rugi belum tuntas, riset Litium & LTJ + Mochi Cat Family at Sunset
 pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
-    // Key spoken local frames inside Act 4:
-    // 57..149: 29 Mei 2026 -> genap 20 tahun
-    // 284: tanggul rawan rembes, air sumur tercemar, menuntut hak ganti rugi
-    // 556: potensi litium dan logam tanah jarang
-    // 670..825: keadilan dan luka dua dekade warga Sidoarjo tak pernah selesai
+    // Key spoken local frames inside Act 4 (DP-aligned to real waveform):
+    // 11..113: 29 Mei 2026 -> genap 20 tahun
+    // 217..249: tanggul masih rawan rembes, air sumur tercemar, menunggu hak ganti rugi
+    // 525: potensi litium dan logam tanah jarang
+    // 648..771: keadilan dan luka dua dekade warga Sidoarjo tak pernah selesai
 
-    let camera_scale = interpolate(local_frame, &[0.0, 825.0], &[1.13, 1.01]);
-    let pan_y = interpolate(local_frame, &[0.0, 825.0], &[-16.0, 12.0]);
+    let camera_scale = interpolate(local_frame, &[0.0, 788.0], &[1.13, 1.01]);
+    let pan_y = interpolate(local_frame, &[0.0, 788.0], &[-16.0, 12.0]);
 
-    let years_pop = spring((local_frame - 45.0).max(0.0), fps, 13.0, 185.0, 1.0);
-    let crisis_pop = spring((local_frame - 275.0).max(0.0), fps, 13.0, 190.0, 1.0);
-    let lithium_pop = spring((local_frame - 545.0).max(0.0), fps, 13.0, 190.0, 1.0);
-    let closing_opacity = interpolate(local_frame, &[675.0, 725.0], &[0.0, 1.0]);
+    let years_pop = spring((local_frame - 35.0).max(0.0), fps, 13.0, 185.0, 1.0);
+    let crisis_pop = spring((local_frame - 220.0).max(0.0), fps, 13.0, 190.0, 1.0);
+    let lithium_pop = spring((local_frame - 510.0).max(0.0), fps, 13.0, 190.0, 1.0);
+    let closing_opacity = interpolate(local_frame, &[640.0, 690.0], &[0.0, 1.0]);
 
     let horizon_steam: [(f64, f64, f64); 3] = [(425.0, 0.0, 1.0), (885.0, 48.0, 0.85), (610.0, 96.0, 0.9)];
     let fireflies: [(f64, f64, f64); 9] = [
@@ -156,9 +156,9 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
     let mut hud = String::with_capacity(3200);
     hud.push_str("<g>");
 
-    // 1. Genap 20 Tahun (local 45..285)
-    if (45.0..285.0).contains(&local_frame) {
-        let op = interpolate(local_frame, &[255.0, 285.0], &[1.0, 0.0]);
+    // 1. Genap 20 Tahun (local 35..235)
+    if (35.0..235.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[205.0, 235.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(58,285) scale({years_pop:.4})" opacity="{op:.3}">
@@ -171,9 +171,9 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // 2. Krisis Air, Tanggul Rembes & Ganti Rugi Belum Tuntas (local 275..555)
-    if (275.0..555.0).contains(&local_frame) {
-        let op = interpolate(local_frame, &[520.0, 555.0], &[1.0, 0.0]);
+    // 2. Krisis Air, Tanggul Rembes & Ganti Rugi Belum Tuntas (local 220..520)
+    if (220.0..520.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[485.0, 520.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(1022,285) scale({crisis_pop:.4})" opacity="{op:.3}">
@@ -186,9 +186,9 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // 3. Potensi Litium & Logam Tanah Jarang (local 545..685)
-    if (545.0..685.0).contains(&local_frame) {
-        let op = interpolate(local_frame, &[655.0, 685.0], &[1.0, 0.0]);
+    // 3. Potensi Litium & Logam Tanah Jarang (local 510..650)
+    if (510.0..650.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[620.0, 650.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,265) scale({lithium_pop:.4})" opacity="{op:.3}">
@@ -200,8 +200,8 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // 4. Closing Documentary Title Card (local 675..825)
-    if local_frame >= 675.0 {
+    // 4. Closing Documentary Title Card (local 640..788)
+    if local_frame >= 640.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,255)" opacity="{closing_opacity:.3}">
