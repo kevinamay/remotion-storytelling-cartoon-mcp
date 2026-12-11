@@ -1,0 +1,297 @@
+use crate::anim::interpolate;
+use crate::compositor::{build_frame_svg, HEIGHT, WIDTH};
+use crate::cues::StoryCues;
+use crate::ffmpeg_util::find_binary;
+use anyhow::{anyhow, Context, Result};
+use rayon::prelude::*;
+use resvg::tiny_skia::{Pixmap, Transform};
+use resvg::usvg::{Options, Tree};
+use std::fs;
+use std::io::Write as IoWrite;
+use std::path::Path;
+use std::process::{Command, Stdio};
+
+pub struct RenderEngine {
+    usvg_opts: Options<'static>,
+}
+
+impl RenderEngine {
+    pub fn new() -> Self {
+        let mut opts = Options::default();
+        opts.fontdb_mut().load_system_fonts();
+        Self { usvg_opts: opts }
+    }
+
+    pub fn render_frame_pixmap(&self, cues: &StoryCues, frame: u32, scale: f32) -> Result<Pixmap> {
+        let svg_str = build_frame_svg(cues, frame);
+        let tree = Tree::from_str(&svg_str, &self.usvg_opts)
+            .with_context(|| format!("Failed to parse SVG at frame {frame}"))?;
+        let out_w = ((WIDTH as f32) * scale).round().max(1.0) as u32;
+        let out_h = ((HEIGHT as f32) * scale).round().max(1.0) as u32;
+        let mut pixmap =
+            Pixmap::new(out_w, out_h).ok_or_else(|| anyhow!("Failed to allocate pixmap"))?;
+        resvg::render(&tree, Transform::from_scale(scale, scale), &mut pixmap.as_mut());
+        Ok(pixmap)
+    }
+
+    pub fn render_still_png(
+        &self,
+        cues: &StoryCues,
+        frame: u32,
+        scale: f32,
+        out_path: &Path,
+    ) -> Result<Vec<u8>> {
+        let pixmap = self.render_frame_pixmap(cues, frame, scale)?;
+        let png_bytes = pixmap.encode_png()?;
+        if let Some(parent) = out_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::write(out_path, &png_bytes)?;
+        Ok(png_bytes)
+    }
+
+    /// Renders all frames in parallel batches with Rayon and pipes raw RGBA frames + mixed 3-layer audio to FFmpeg.
+    pub fn render_video_mp4(
+        &self,
+        cues: &StoryCues,
+        public_dir: &Path,
+        out_path: &Path,
+        bgm_volume: f32,
+        sfx_volume: f32,
+    ) -> Result<()> {
+        if let Some(parent) = out_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+
+        let ffmpeg = find_binary("ffmpeg")?;
+
+        // 1. Mix VO + BGM (with outro swell) + SFX in pure Rust into a temporary 48kHz stereo WAV
+        let tmp_wav = out_path.with_extension("mix_tmp.wav");
+        mix_three_audio_tracks(
+            &ffmpeg,
+            &public_dir.join(&cues.audio_file),
+            &public_dir.join(&cues.bgm_file),
+            &public_dir.join(&cues.sfx_file),
+            cues.duration_in_frames,
+            cues.fps,
+            bgm_volume,
+            sfx_volume,
+            &tmp_wav,
+        )?;
+
+        // 2. Spawn FFmpeg receiving PNG frames over image2pipe + mixed stereo WAV
+        let mut child = Command::new(&ffmpeg)
+            .args([
+                "-y",
+                "-f",
+                "image2pipe",
+                "-framerate",
+                &cues.fps.to_string(),
+                "-vcodec",
+                "png",
+                "-i",
+                "pipe:0",
+                "-i",
+                tmp_wav.to_str().unwrap_or("mix_tmp.wav"),
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-crf",
+                "18",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-ar",
+                "48000",
+                "-shortest",
+                "-movflags",
+                "+faststart",
+                out_path.to_str().unwrap_or("out/lumpur-lapindo.mp4"),
+            ])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped())
+            .spawn()
+            .context("Failed to spawn ffmpeg encoder")?;
+
+        let mut stdin = child
+            .stdin
+            .take()
+            .ok_or_else(|| anyhow!("Failed to open ffmpeg stdin"))?;
+
+        let total = cues.duration_in_frames;
+        let batch_size: u32 = 32;
+        let mut start: u32 = 0;
+        let mut write_err: Option<anyhow::Error> = None;
+        while start < total {
+            let end = (start + batch_size).min(total);
+            let frames: Vec<u32> = (start..end).collect();
+
+            // Parallel SVG->RGBA->PNG rasterization across all CPU cores
+            let rendered: Result<Vec<Vec<u8>>> = frames
+                .into_par_iter()
+                .map(|f| {
+                    let pixmap = self.render_frame_pixmap(cues, f, 1.0)?;
+                    let png = pixmap.encode_png()?;
+                    Ok(png)
+                })
+                .collect();
+
+            for buf in rendered? {
+                if let Err(e) = stdin.write_all(&buf) {
+                    write_err = Some(e.into());
+                    break;
+                }
+            }
+            if write_err.is_some() {
+                break;
+            }
+
+            if end % 160 == 0 || end == total {
+                eprintln!(
+                    "Rendered {end}/{total} frames ({:.1}%)",
+                    (end as f64 / total as f64) * 100.0
+                );
+            }
+            start = end;
+        }
+
+        drop(stdin);
+        let output = child.wait_with_output()?;
+        let _ = fs::remove_file(&tmp_wav);
+
+        if !output.status.success() || write_err.is_some() {
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            return Err(anyhow!(
+                "FFmpeg video encode failed ({:?}): {stderr}",
+                write_err
+            ));
+        }
+        Ok(())
+    }
+}
+
+/// Decodes an MP3/WAV file into 48kHz stereo f32 samples using FFmpeg (standard WAV pcm_s16le).
+fn decode_audio_stereo_48k(ffmpeg: &Path, path: &Path) -> Result<Vec<f32>> {
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+    let tmp_wav = path.with_extension("dec_tmp.wav");
+    let out = Command::new(ffmpeg)
+        .args([
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            path.to_str().unwrap_or(""),
+            "-ac",
+            "2",
+            "-ar",
+            "48000",
+            "-c:a",
+            "pcm_s16le",
+            tmp_wav.to_str().unwrap_or(""),
+        ])
+        .output()
+        .with_context(|| format!("Failed to decode audio {}", path.display()))?;
+    if !out.status.success() {
+        let _ = fs::remove_file(&tmp_wav);
+        return Err(anyhow!(
+            "FFmpeg audio decode error for {}: {}",
+            path.display(),
+            String::from_utf8_lossy(&out.stderr)
+        ));
+    }
+    let bytes = fs::read(&tmp_wav)?;
+    let _ = fs::remove_file(&tmp_wav);
+
+    // Find "data" chunk offset cleanly
+    let data_pos = bytes
+        .windows(4)
+        .position(|w| w == b"data")
+        .map(|i| i + 8)
+        .unwrap_or(44)
+        .min(bytes.len());
+    let pcm = &bytes[data_pos..];
+    let mut samples = Vec::with_capacity(pcm.len() / 2);
+    for chunk in pcm.chunks_exact(2) {
+        let s = i16::from_le_bytes([chunk[0], chunk[1]]);
+        samples.push(s as f32 / 32768.0);
+    }
+    Ok(samples)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn mix_three_audio_tracks(
+    ffmpeg: &Path,
+    vo_path: &Path,
+    bgm_path: &Path,
+    sfx_path: &Path,
+    total_frames: u32,
+    fps: u32,
+    bgm_vol: f32,
+    sfx_vol: f32,
+    out_wav: &Path,
+) -> Result<()> {
+    let sr: usize = 48_000;
+    let total_samples_per_ch = ((total_frames as f64 / fps as f64) * sr as f64).ceil() as usize;
+    let total_interleaved = total_samples_per_ch * 2;
+
+    let vo = decode_audio_stereo_48k(ffmpeg, vo_path)?;
+    let bgm = decode_audio_stereo_48k(ffmpeg, bgm_path)?;
+    let sfx = decode_audio_stereo_48k(ffmpeg, sfx_path)?;
+
+    let mut mixed_i16 = Vec::with_capacity(total_interleaved);
+    for frame_sample in 0..total_samples_per_ch {
+        let video_frame = (frame_sample as f64 / sr as f64) * (fps as f64);
+        let cur_bgm_vol = if video_frame > 2310.0 {
+            interpolate(
+                video_frame,
+                &[2310.0, 2350.0, total_frames as f64],
+                &[bgm_vol as f64, (bgm_vol * 1.25) as f64, 0.0],
+            ) as f32
+        } else {
+            bgm_vol
+        };
+
+        for ch in 0..2 {
+            let idx = frame_sample * 2 + ch;
+            let s_vo = vo.get(idx).copied().unwrap_or(0.0);
+            let s_bgm = bgm.get(idx).copied().unwrap_or(0.0) * cur_bgm_vol;
+            let s_sfx = sfx.get(idx).copied().unwrap_or(0.0) * sfx_vol;
+            let sum = (s_vo + s_bgm + s_sfx).clamp(-0.98, 0.98);
+            mixed_i16.push((sum * 32767.0) as i16);
+        }
+    }
+
+    write_wav_i16(out_wav, sr as u32, 2, &mixed_i16)
+}
+
+pub fn write_wav_i16(path: &Path, sample_rate: u32, channels: u16, samples: &[i16]) -> Result<()> {
+    let data_bytes = (samples.len() * 2) as u32;
+    let byte_rate = sample_rate * (channels as u32) * 2;
+    let block_align = channels * 2;
+    let mut buf = Vec::with_capacity(44 + data_bytes as usize);
+    buf.extend_from_slice(b"RIFF");
+    buf.extend_from_slice(&(36 + data_bytes).to_le_bytes());
+    buf.extend_from_slice(b"WAVE");
+    buf.extend_from_slice(b"fmt ");
+    buf.extend_from_slice(&16u32.to_le_bytes());
+    buf.extend_from_slice(&1u16.to_le_bytes()); // PCM
+    buf.extend_from_slice(&channels.to_le_bytes());
+    buf.extend_from_slice(&sample_rate.to_le_bytes());
+    buf.extend_from_slice(&byte_rate.to_le_bytes());
+    buf.extend_from_slice(&block_align.to_le_bytes());
+    buf.extend_from_slice(&16u16.to_le_bytes());
+    buf.extend_from_slice(b"data");
+    buf.extend_from_slice(&data_bytes.to_le_bytes());
+    for &s in samples {
+        buf.extend_from_slice(&s.to_le_bytes());
+    }
+    fs::write(path, buf)?;
+    Ok(())
+}

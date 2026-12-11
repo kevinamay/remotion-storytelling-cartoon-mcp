@@ -1,51 +1,50 @@
-# Install all Remotion skills & register the local Remotion MCP server in Antigravity (~/.gemini/config/)
+# One-click installer for Rust Cartoon Storytelling Skills & Native Rust MCP Server (Antigravity)
 $ErrorActionPreference = "Stop"
 
-$repoRoot = Split-Path -Parent $PSScriptRoot
-$srcSkills = Join-Path $repoRoot "skills"
-$dstSkills = Join-Path $env:USERPROFILE ".gemini\config\skills"
-$mcpConfigPath = Join-Path $env:USERPROFILE ".gemini\config\mcp_config.json"
-$mcpEntry = Join-Path $repoRoot "mcp-server\index.mjs"
+$RepoRoot = Split-Path -Parent $PSScriptRoot
+$GeminiConfig = Join-Path $env:USERPROFILE ".gemini\config"
+$SkillsDest = Join-Path $GeminiConfig "skills"
+$McpConfigPath = Join-Path $GeminiConfig "mcp_config.json"
 
-Write-Host "[1/2] Installing Remotion skills to $dstSkills..."
-New-Item -ItemType Directory -Force -Path $dstSkills | Out-Null
-Get-ChildItem -LiteralPath $srcSkills -Directory | ForEach-Object {
-    $target = Join-Path $dstSkills $_.Name
-    if (Test-Path $target) {
-        Remove-Item -LiteralPath $target -Recurse -Force
-    }
-    Copy-Item -LiteralPath $_.FullName -Destination $target -Recurse -Force
-    Write-Host "  OK: $($_.Name)"
+Write-Host "Building native Rust cartoon-studio binary (release)..." -ForegroundColor Cyan
+Push-Location $RepoRoot
+$env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
+cargo build --release
+Pop-Location
+
+$BinPath = Join-Path $RepoRoot "target\release\cartoon-studio.exe"
+if (-not (Test-Path $BinPath)) {
+    throw "Build failed: $BinPath not found"
 }
 
-Write-Host "[2/2] Registering 'remotion' MCP server in $mcpConfigPath..."
-$configDir = Split-Path -Parent $mcpConfigPath
-New-Item -ItemType Directory -Force -Path $configDir | Out-Null
+Write-Host "Installing Agent Skills to $SkillsDest ..." -ForegroundColor Cyan
+New-Item -ItemType Directory -Force -Path $SkillsDest | Out-Null
+Get-ChildItem (Join-Path $RepoRoot "skills") -Directory | ForEach-Object {
+    $dest = Join-Path $SkillsDest $_.Name
+    if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
+    Copy-Item -Recurse -Force $_.FullName $dest
+    Write-Host "  + Skill installed: $($_.Name)" -ForegroundColor Green
+}
 
-if (Test-Path $mcpConfigPath) {
-    $raw = Get-Content -LiteralPath $mcpConfigPath -Raw
-    if ($raw -and $raw.Trim().Length -gt 0) {
-        $cfg = $raw | ConvertFrom-Json
-    } else {
-        $cfg = [pscustomobject]@{ mcpServers = [pscustomobject]@{} }
-    }
+Write-Host "Registering native Rust MCP Server in $McpConfigPath ..." -ForegroundColor Cyan
+New-Item -ItemType Directory -Force -Path $GeminiConfig | Out-Null
+$cfg = if (Test-Path $McpConfigPath) {
+    Get-Content $McpConfigPath -Raw | ConvertFrom-Json
 } else {
-    $cfg = [pscustomobject]@{ mcpServers = [pscustomobject]@{} }
+    [PSCustomObject]@{ mcpServers = [PSCustomObject]@{} }
 }
-
 if (-not $cfg.mcpServers) {
-    $cfg | Add-Member -NotePropertyName "mcpServers" -NotePropertyValue ([pscustomobject]@{}) -Force
+    $cfg | Add-Member -NotePropertyName "mcpServers" -NotePropertyValue ([PSCustomObject]@{}) -Force
 }
 
-$remotionEntry = [pscustomobject]@{
-    command = "node"
-    args = @($mcpEntry)
-    env = [pscustomobject]@{
-        REMOTION_PROJECT_DIR = $repoRoot
+$serverEntry = [PSCustomObject]@{
+    command = $BinPath
+    args = @("mcp")
+    env = [PSCustomObject]@{
+        CARTOON_PROJECT_DIR = $RepoRoot
     }
 }
+$cfg.mcpServers | Add-Member -NotePropertyName "cartoon-studio-rust" -NotePropertyValue $serverEntry -Force
+$cfg | ConvertTo-Json -Depth 10 | Set-Content -Encoding UTF8 $McpConfigPath
 
-$cfg.mcpServers | Add-Member -NotePropertyName "remotion" -NotePropertyValue $remotionEntry -Force
-$cfg | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $mcpConfigPath -Encoding UTF8
-
-Write-Host "`nDone! Restart or refresh MCP Servers in Antigravity to use the 'remotion' MCP server and all 7 Remotion skills."
+Write-Host "Done! Restart or refresh MCP Servers in Antigravity to activate `cartoon-studio-rust`." -ForegroundColor Green

@@ -1,114 +1,103 @@
-# remotion-storytelling-cartoon-mcp
+# remotion-storytelling-cartoon-mcp (100% Rust Edition)
 
-Paket lengkap **Remotion Storytelling Cartoon Skills (9 Agent Skills)**, **Local Remotion MCP Server (7 tools + inline PNG vision + natural voiceover)**, dan **9:16 Cel-Shaded Cartoon Video Studio** (React + TypeScript → `.mp4`) untuk membuat video storytelling kartun bergaya *D'Mation Studio* (seperti kisah *Lumpur Lapindo*), *Sketch Explainer* 9:16, dan *Kinetic Typography* 16:9 secara 100% gratis untuk penggunaan personal/indie.
-
----
-
-## Fitur Utama
-
-- **4-Act Cel-Shaded Cartoon Storytelling (`LumpurLapindoStory`)**: Adegan SVG kartun dengan outline hitam tebal (`#1B1410`), *camera shake*, tampilan *top-down* kawah lumpur, penampang geologi bawah tanah (`2.800 m`, `GAS`, `H₂O`), *big yellow impact callouts*, dan **1-word viral pop captions** di *safe zone* Reels/TikTok/Shorts.
-- **Voiceover Perempuan Indonesia Ultra-Natural**: Menggunakan **Gemini 2.5 Flash Native Audio TTS (`Aoede`)** dengan prompt murni Bahasa Indonesia + rantai audio *lossless* bersih (beserta fallback gratis `en-US-EmmaMultilingualNeural`), lengkap dengan deteksi *speech-island* dari waveform untuk sinkronisasi kata.
-- **3-Layer Sound Design**: Narasi + BGM piano/suspense multi-mood + foley SFX tersinkron.
-- **9 Agent Skills Siap Pasang** untuk Antigravity / Claude / Cursor, termasuk `remotion-storytelling-cartoon` dan `remotion-natural-voiceover`.
-- **7-Tool Local MCP Server (`remotion`)** dengan *multimodal inline PNG vision QA* dan generator voiceover otomatis.
+Engine video **9:16 Cel-Shaded Cartoon Storytelling**, generator **Voiceover Indonesia Natural (`Gemini 2.5 Flash Aoede`) + Multi-Mood BGM + Synced Foley SFX**, dan **Local MCP Server (7 tools + inline PNG vision)** — dibangun **100% dalam bahasa Rust** (`resvg` + `tiny-skia` + `rayon` + `ureq` + `FFmpeg`) tanpa Node.js, tanpa Python, dan tanpa headless Chromium!
 
 ---
 
-## Struktur Repository
+## Kenapa 100% Rust?
+
+- **Hasil Visual & Audio Identik (1080×1920, 30 fps, H.264 + AAC 48kHz):** 4 adegan kartun cel-shaded outline hitam tebal (`#1B1410`), *camera shake*, tampilan *top-down* kawah lumpur, penampang geologi bawah tanah (`2.800 m`, `GAS`, `H₂O`), *big yellow impact callouts*, dan **1-word viral pop captions** di *safe zone* Reels/TikTok/Shorts.
+- **Render Paralel Multi-Core (`rayon`):** Rasterisasi SVG → RGBA dieksekusi paralel di semua core CPU dan langsung di-pipe ke FFmpeg — jauh lebih cepat dan hemat RAM dibanding browser headless.
+- **Audio & Voiceover Engine Murni Rust (`src/audio.rs`):** Panggilan tunggal HTTPS ke **Gemini 2.5 Flash Native Audio (`Aoede`)** dengan prompt murni Bahasa Indonesia, pemotongan *dead-air* lossless, deteksi *speech-island* untuk sinkronisasi kata, serta sintesis BGM piano/suspense multi-mood dan foley SFX langsung di Rust.
+- **Native Rust MCP Server (`cartoon-studio mcp`):** Server JSON-RPC 2.0 stdio berkecepatan tinggi dalam satu file `.exe` dengan 7 tool siap pakai (termasuk *inline base64 PNG vision* untuk visual QA).
+
+---
+
+## Struktur Proyek (100% Rust)
 
 ```text
 remotion-storytelling-cartoon-mcp/
-├── mcp-server/
-│   └── index.mjs                         # Local MCP Server (stdio, 7 tools + inline PNG vision + voiceover)
-├── skills/                               # 9 Agent Skills siap pasang
-│   ├── remotion-storytelling-cartoon/    # 9:16 cel-shaded 4-act cartoon storytelling + BGM/SFX + pop captions
-│   ├── remotion-natural-voiceover/       # Human-like Indonesian female voiceover (Gemini Aoede) + word sync
-│   ├── remotion-video-studio/            # Workflow playbook + Reels 9:16 safe zones + visual QA
-│   ├── remotion-best-practices/          # Official Remotion best practices
-│   ├── remotion-captions/                # Transcribing & animating captions
-│   ├── remotion-elements/                # Reusable Remotion Elements components
-│   ├── remotion-multimedia/              # Mediabunny & audio/video workflows
-│   ├── remotion-render/                  # MP4/WebM/GIF/still & OTIO rendering guide
-│   └── remotion-studio/                  # Previewing in Remotion Studio
+├── Cargo.toml                                # Pure-Rust manifest (resvg, rayon, clap, serde, ureq)
 ├── src/
-│   ├── index.ts                          # Remotion entrypoint
-│   ├── Root.tsx                          # Registered compositions
-│   ├── data/                             # Word-level cue JSONs (lapindo-cues.json, voiceover-cues.json)
-│   └── compositions/
-│       ├── LumpurLapindoStory.tsx        # 9:16 (1080x1920) Cel-Shaded Cartoon Documentary (4 scenes + 3-layer audio)
-│       ├── lapindo/                      # 4 modular cel-shaded animated SVG scenes
-│       ├── SketchExplainerReel.tsx       # 9:16 (1080x1920) Sketch Explainer + Karaoke Captions
-│       └── KineticStudio16x9.tsx         # 16:9 (1920x1080) Kinetic Typography Studio
+│   ├── main.rs                               # CLI entrypoint (`render-video`, `render-still`, `generate-audio`, `mcp`)
+│   ├── anim.rs                               # Deterministic `interpolate` & damped harmonic `spring` physics
+│   ├── cues.rs                               # Word-level & scene-level cue schema (`data/lapindo-cues.json`)
+│   ├── compositor.rs                         # 1080×1920 compositor, 1-word pop captions, vignette, scene cuts
+│   ├── renderer.rs                           # Rayon parallel SVG->RGBA rasterizer + 3-layer audio mixer -> FFmpeg MP4
+│   ├── audio.rs                              # Gemini Aoede TTS client + WAV speech-island aligner + BGM/SFX synth
+│   ├── ffmpeg_util.rs                        # Auto-discovery for `ffmpeg` / `ffprobe`
+│   ├── mcp.rs                                # Native Rust MCP Server (JSON-RPC 2.0 over stdio, 7 tools)
+│   └── scenes/
+│       ├── mod.rs                            # Shared cel-shaded palette & typography constants
+│       ├── scene1_village_morning.rs         # Act 1: Pagi Porong, Pak Tani, retakan sawah & semburan awal
+│       ├── scene2_mud_crater.rs              # Act 2: Kawah top-down, gelembung, uap, 100°C & 100.000 m³
+│       ├── scene3_geology_cross_section.rs   # Act 3: Penampang bawah tanah 2.800 m, GAS/H₂O & blowout
+│       └── scene4_sunken_village.rs          # Act 4: Senja di balik tanggul, 16 DESA, ~20 TAHUN & closing
+├── data/
+│   └── lapindo-cues.json                     # Waveform-aligned 1-word pop caption & scene timestamps
+├── public/                                   # Audio 3 lapisan siap render (VO, BGM, SFX)
+├── skills/                                   # 9 Agent Skills (termasuk `remotion-storytelling-cartoon`)
 ├── scripts/
-│   ├── generate-lapindo-audio.py         # Gemini Aoede dramatic narration + multi-mood BGM + foley SFX + cues
-│   ├── generate-voiceover.py             # Reusable Indonesian natural voiceover generator
-│   └── install-antigravity.ps1           # Installer 1-klik ke ~/.gemini/config/
-├── public/                               # Pre-generated sample audio (VO, BGM, SFX)
-├── .env.example                          # Template variabel environment (GEMINI_API_KEY)
-├── remotion.config.ts
-├── package.json
-└── tsconfig.json
+│   └── install-antigravity.ps1               # Build release & pasang Skills + Rust MCP Server ke Antigravity
+└── .env.example                              # Template GEMINI_API_KEY
 ```
 
 ---
 
-## Daftar 7 Tool MCP Server (`remotion`)
+## Daftar 7 Tool Native Rust MCP Server (`cartoon-studio mcp`)
 
 | Tool | Fungsi |
 |---|---|
-| `remotion_studio_info` | Cek folder proyek, daftar komposisi, file output di `out/`, dan status server Remotion Studio |
-| `remotion_typecheck` | Menjalankan `tsc --noEmit` untuk validasi kode TypeScript sebelum render |
-| `remotion_list_compositions` | Menampilkan semua komposisi terdaftar (`id`, resolusi, `fps`, durasi frame) |
-| `remotion_render_still` | Render 1 frame ke PNG + mengembalikan gambar inline (**multimodal vision QA**) |
-| `remotion_render_video` | Render komposisi langsung ke `.mp4` / `.webm` / `.gif` (Chromium + FFmpeg bawaan Remotion) |
-| `remotion_ffmpeg` | Menjalankan `ffmpeg` / `ffprobe` bawaan Remotion tanpa instalasi FFmpeg terpisah |
-| `remotion_generate_voiceover` | Membuat voiceover perempuan natural (**Gemini 2.5 Flash `Aoede`** / fallback `EmmaMultilingualNeural`) + BGM + timestamp JSON |
+| `studio_info` | Cek folder proyek Rust, status `data/lapindo-cues.json`, file output di `out/`, dan path FFmpeg |
+| `cargo_check` | Menjalankan `cargo check` untuk validasi kompilasi Rust sebelum render |
+| `list_compositions` | Menampilkan detail komposisi (`LumpurLapindoStory`, resolusi, fps, durasi, 4 adegan) |
+| `render_still` | Render 1 frame ke PNG secara native di Rust + mengembalikan gambar inline (**multimodal vision QA**) |
+| `render_video` | Render penuh 1080×1920 30fps MP4 dengan `rayon` paralel + mixing audio 3 lapis |
+| `ffmpeg` | Menjalankan perintah `ffmpeg` atau `ffprobe` langsung dari MCP |
+| `generate_voiceover` | Membuat ulang narasi **Gemini 2.5 Flash `Aoede`** + BGM multi-mood + foley SFX + cue JSON di Rust |
 
 ---
 
-## Quick Start (Windows / Antigravity)
+## Quick Start (Windows / Linux / macOS)
 
-1. **Clone repository & install dependensi:**
+1. **Clone & build binary release Rust:**
 ```powershell
 git clone https://github.com/kevinamay/remotion-storytelling-cartoon-mcp.git
 cd remotion-storytelling-cartoon-mcp
-npm install
+cargo build --release
 ```
 
-2. **(Opsional) Siapkan `.env` untuk generate voiceover Gemini 2.5 Flash `Aoede` baru:**
+2. **Render frame QA (instan, < 0,3 detik):**
+```powershell
+.\target\release\cartoon-studio.exe render-still --frame 435 --scale 0.5 --out out/qa_s1.png
+```
+
+3. **Render video final 1080×1920 MP4 (Lumpur Lapindo, 79,6 detik):**
+```powershell
+.\target\release\cartoon-studio.exe render-video --out out/lumpur-lapindo.mp4
+```
+
+4. **(Opsional) Generate ulang voiceover Gemini `Aoede` + BGM + SFX + cues:**
 ```powershell
 Copy-Item .env.example .env
-# Isi GEMINI_API_KEY kamu di dalam file .env (file .env sudah masuk .gitignore)
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
+# Isi GEMINI_API_KEY kamu di .env (gitignored)
+.\target\release\cartoon-studio.exe generate-audio
 ```
 
-3. **Pasang semua 9 Skills & daftarkan MCP Server `remotion` ke Antigravity:**
+5. **Pasang 9 Skills & Native Rust MCP Server ke Antigravity:**
 ```powershell
-npm run install:antigravity
+powershell -ExecutionPolicy Bypass -File scripts/install-antigravity.ps1
 ```
 
-4. **Preview live di Remotion Studio:**
-```powershell
-npm run dev
-```
-
-5. **Render langsung ke `.mp4`:**
-```powershell
-npm run render:lapindo # 9:16 LumpurLapindoStory  -> out/lumpur-lapindo.mp4
-npm run render:reel    # 9:16 SketchExplainerReel -> out/sketch-reel.mp4
-npm run render:studio  # 16:9 KineticStudio16x9   -> out/kinetic-studio.mp4
-```
-
-### Konfigurasi Manual MCP (Claude Desktop / Cursor / Klien MCP Lain)
+### Konfigurasi Manual MCP (Antigravity / Claude Desktop / Cursor)
 ```json
 {
   "mcpServers": {
-    "remotion": {
-      "command": "node",
-      "args": ["C:\\path\\to\\remotion-storytelling-cartoon-mcp\\mcp-server\\index.mjs"],
+    "cartoon-studio-rust": {
+      "command": "C:\\path\\to\\remotion-storytelling-cartoon-mcp\\target\\release\\cartoon-studio.exe",
+      "args": ["mcp"],
       "env": {
-        "REMOTION_PROJECT_DIR": "C:\\path\\to\\remotion-storytelling-cartoon-mcp"
+        "CARTOON_PROJECT_DIR": "C:\\path\\to\\remotion-storytelling-cartoon-mcp"
       }
     }
   }

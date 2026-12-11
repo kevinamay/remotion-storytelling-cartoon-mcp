@@ -1,0 +1,23 @@
+[package]
+name = "cartoon-storytelling-mcp"
+version = "1.0.0"
+edition = "2021"
+description = "100% Rust 9:16 Cel-Shaded Cartoon Storytelling Engine, Gemini Natural Indonesian Voiceover, BGM/SFX Synthesizer & Local MCP Server"
+
+[[bin]]
+name = "cartoon-studio"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+rayon = "1.10"
+resvg = "0.45"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
