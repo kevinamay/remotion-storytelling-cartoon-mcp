@@ -11,6 +11,12 @@ Create gripping, high-retention 9:16 documentary / mystery / history / disaster 
 - **Canvas:** `1080×1920` (9:16 vertical), `30 fps`.
 - **Thick Dark Ink Outlines:** Every foreground/midground SVG object uses `#1B1410` strokes (`6px–12px`, `stroke-linejoin="round"`, `stroke-linecap="round"`).
 - **2-Tone Cel Shading:** Pair vibrant base fills with an explicit shadowed polygon or directional gradient.
+- **Signature Mochi Cat Actor Cast (`src/cats.rs` — NEVER use generic stick-people!):**
+  - Replace all human actors with our distinctive chubby squishy **Mochi Cat** characters (round teardrop silhouette, pointy ears, huge expressive dark eyes with golden crescent rim highlights, tiny oval nose, 3 curved whiskers per cheek, animated tail sway, natural blinking, and squash-and-stretch walk/jump cycles).
+  - **Accurate Gender & Role Matching:**
+    - **Male Cat (`CatGender::Male`):** Sleek charcoal-black mochi cat with golden-rimmed eyes, white whiskers, and role-accurate masculine accessories (`CapingAndSarong` farmer, `HardHat` rig worker, `PeciAndScarf` dusk villager).
+    - **Female Cat (`CatGender::Female`):** Warm cream-peach mochi cat with delicate curved eyelashes, rosy blush cheeks, pastel bow/selendang, and role-accurate accessories (`RibbonAndBasket` villager, `Selendang` dusk mom).
+    - **Kitten (`CatGender::Kitten`):** Tiny adorable chubby mochi kitten for family/emotional scenes.
 - **4-Act Visual Variety (Never repeat the same camera angle twice in a row):**
   1. **Act 1 — Establishing Ground-Level Scene (`scene1_village_morning.rs`):** Warm peaceful setting (village, houses, character with expressive eyes & comic `!` reaction) → sudden tremor/crack/inciting event + screen shake.
   2. **Act 2 — Top-Down Angled Action Shot (`scene2_mud_crater.rs`):** Dramatic overhead angle with concentric ripples, animated bursting bubbles, rising steam, and big bold yellow stat callouts (`100°C`, `100.000 m³`).

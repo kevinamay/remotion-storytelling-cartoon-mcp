@@ -1,5 +1,6 @@
 mod anim;
 mod audio;
+mod cats;
 mod compositor;
 mod cues;
 mod ffmpeg_util;
