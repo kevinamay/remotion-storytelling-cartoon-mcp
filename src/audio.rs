@@ -19,22 +19,22 @@ const STORY_SCENES: [(&str, &str, &str); 4] = [
     (
         "drilling_bjp1",
         "Sumur Banjar Panji-1 (Maret–29 Mei 2006)",
-        "Tragedi Lumpur Lapindo bukan sekadar bencana alam biasa. Semuanya bermula pada Maret dua ribu enam, saat PT Lapindo Brantas mengebor sumur gas Banjar Panji Satu di Porong, Sidoarjo. Meski sudah diperingatkan untuk memasang pipa pengaman casing di kedalaman delapan ribu lima ratus kaki, pengeboran tetap dipaksa menembus sembilan ribu dua ratus sembilan puluh tujuh kaki tanpa pelindung. Akibatnya terjadi letupan gas bawah tanah. Tepat malam dua puluh sembilan Mei dua ribu enam, lumpur panas pun menyembur seratus lima puluh meter dari lokasi sumur.",
+        "Maret dua ribu enam. Di Porong, Sidoarjo, pengeboran gas Sumur Banjar Panji Satu dimulai. Padahal, sudah ada peringatan keras agar pipa pengaman casing segera dipasang di kedalaman delapan ribu lima ratus kaki. Tapi peringatan itu diabaikan. Pengeboran tetap dipaksa menembus lebih dari sembilan ribu dua ratus kaki, tanpa pelindung. Sampai akhirnya terjadi letupan gas dari bawah tanah. Dan tepat pada malam dua puluh sembilan Mei dua ribu enam, lumpur panas pun menyembur, hanya seratus lima puluh meter dari lokasi sumur.",
     ),
     (
         "submerged_districts",
         "3 Kecamatan & 60.000+ Warga Tenggelam (2006–2007)",
-        "Semburan terus membesar hingga memutus Tol Surabaya Gempol. Tiga kecamatan, yakni Porong, Tanggulangin, dan Jabon, perlahan tenggelam bersama pabrik, rumah ibadah, dan dua puluh tiga sekolah. Lebih dari enam puluh ribu warga kehilangan rumah dan mata pencaharian, serta lebih dari dua puluh nyawa melayang.",
+        "Awalnya dikira kecil. Ternyata, semburannya makin tak terkendali hingga memutus Tol Surabaya Gempol. Perlahan, tiga kecamatan tenggelam. Porong, Tanggulangin, dan Jabon. Rumah, pabrik, tempat ibadah, sampai dua puluh tiga sekolah hilang ditelan lumpur. Lebih dari enam puluh ribu warga terpaksa kehilangan tempat tinggal, dan lebih dari dua puluh nyawa ikut melayang.",
     ),
     (
         "law_and_bailout",
         "Fakta Ilmiah, SP3 & Utang Negara (2007–2019)",
-        "Lapindo sempat mengklaim pemicunya adalah gempa Yogyakarta. Namun mayoritas ahli geologi dunia dan jurnal Nature Geoscience menyimpulkan pemicunya adalah kesalahan teknis pengeboran. Anehnya, pada Agustus dua ribu sembilan, kasus pidananya justru dihentikan lewat SP3. Sementara ganti rugi warga tersendat, hingga negara terpaksa mengucurkan dana talangan tujuh ratus tujuh puluh tiga miliar rupiah, yang kini membengkak menembus dua triliun rupiah dan belum juga dilunasi.",
+        "Pihak Lapindo sempat mengklaim pemicunya adalah gempa Yogyakarta. Tapi mayoritas ahli geologi dunia dan jurnal Nature Geoscience justru menyimpulkan sebaliknya: ini dipicu kesalahan teknis pengeboran. Ironisnya, pada Agustus dua ribu sembilan, kasus pidananya dihentikan lewat SP3. Sementara ganti rugi warga terus tersendat, sampai negara menalangi tujuh ratus tujuh puluh tiga miliar rupiah. Utang yang membengkak menembus dua triliun rupiah, dan bertahun-tahun belum juga dilunasi.",
     ),
     (
         "two_decades_2026",
         "20 Tahun Berlalu: Luka Sidoarjo (29 Mei 2026)",
-        "Tepat dua puluh sembilan Mei dua ribu dua puluh enam, tragedi ini genap dua puluh tahun. Lumpur masih mengalir, tanggul kerap rembes, air sumur warga masih tercemar, dan sebagian korban masih menuntut hak ganti rugi. Meski riset menemukan potensi litium dan logam tanah jarang di balik endapannya, keadilan dan luka dua dekade warga Sidoarjo hingga hari ini tak pernah benar-benar selesai.",
+        "Tepat dua puluh sembilan Mei dua ribu dua puluh enam, tragedi ini genap dua puluh tahun. Lumpur masih mengalir. Tanggul masih rawan rembes, air sumur warga masih tercemar, dan sebagian korban masih menunggu hak ganti rugi. Di balik endapannya, riset memang menemukan potensi litium dan logam tanah jarang. Tapi bagi warga Sidoarjo, keadilan dan luka dua dekade ini, hingga hari ini, tak pernah benar-benar selesai.",
     ),
 ];
 
@@ -84,10 +84,15 @@ pub fn generate_all_lapindo_audio(
         .iter()
         .map(|(_, _, text)| *text)
         .collect::<Vec<_>>()
-        .join("\n\n");
+        .join(" ");
 
+    // Exact golden conversational storytelling prompt (anti-newsreader, warm, intimate, expressive!)
     let prompt = format!(
-        "Bacakan narasi dokumenter berikut dalam Bahasa Indonesia yang alami, hangat, dramatis, dan menyentuh seperti pencerita kisah sejarah. Gunakan intonasi tenang namun mencekam, jeda napas natural di setiap tanda titik dan koma, serta artikulasi Bahasa Indonesia yang jernih dan manusiawi.\n\n{full_narration}"
+        "Bacakan kisah dokumenter pendek berikut dengan suara narator perempuan Indonesia yang hangat, \
+         tenang, ekspresif, dan penuh penghayatan—seperti pencerita kisah nyata atau dokumenter sains pendek yang memikat. \
+         Jangan terdengar seperti iklan, robot, atau pembaca berita yang kaku. \
+         Gunakan artikulasi bahasa Indonesia asli yang sangat halus dan jernih, jeda dramatis yang terasa alami di setiap titik dan koma, \
+         sedikit menegangkan di bagian pengeboran dan semburan, lalu melambat hangat dan menyentuh di bagian akhir:\n\n{full_narration}"
     );
 
     let url = format!(
@@ -321,29 +326,36 @@ fn build_aligned_cues(
     .into_iter()
     .collect();
 
-    let mut all_tokens: Vec<(usize, String)> = Vec::new();
+    let mut all_tokens: Vec<(usize, String, f64)> = Vec::new();
     for (scene_idx, (_, _, text)) in STORY_SCENES.iter().enumerate() {
         for raw in text.split_whitespace() {
-            let clean = raw.trim_matches(|c: char| matches!(c, '.' | ',' | '!' | '?'));
+            let clean = raw.trim_matches(|c: char| matches!(c, '.' | ',' | '!' | '?' | ':'));
             if !clean.is_empty() {
-                all_tokens.push((scene_idx, clean.to_string()));
+                let vowels = clean
+                    .to_lowercase()
+                    .chars()
+                    .filter(|c| matches!(c, 'a' | 'i' | 'u' | 'e' | 'o'))
+                    .count() as f64;
+                let mut w = (vowels * 1.15 + clean.chars().count() as f64 * 0.35).max(1.4);
+                if raw.ends_with(['.', '!', '?']) {
+                    w += 0.6;
+                } else if raw.ends_with([',', ':']) {
+                    w += 0.3;
+                }
+                all_tokens.push((scene_idx, clean.to_string(), w));
             }
         }
     }
 
-    let total_weight: f64 = all_tokens
-        .iter()
-        .map(|(_, w)| (w.chars().count().max(2)) as f64)
-        .sum();
+    let total_weight: f64 = all_tokens.iter().map(|(_, _, w)| *w).sum();
     let active_total: f64 = islands.iter().map(|(s, e)| e - s).sum::<f64>().max(1.0);
     let speech_start = islands.first().map(|(s, _)| *s).unwrap_or(0.3);
 
-    // Map each word proportionally across active speech time
+    // Map each word proportionally across active speech time using Indonesian vowel-syllable weight
     let mut words = Vec::with_capacity(all_tokens.len());
     let mut acc_speech = 0.0_f64;
-    for (scene_idx, word) in &all_tokens {
-        let weight = (word.chars().count().max(2)) as f64;
-        let dur = (weight / total_weight) * active_total;
+    for (scene_idx, word, weight) in &all_tokens {
+        let dur = (*weight / total_weight) * active_total;
         let start_sec = map_speech_time(islands, acc_speech, speech_start, duration_sec);
         acc_speech += dur;
         let end_sec = map_speech_time(islands, acc_speech, speech_start, duration_sec);
@@ -421,16 +433,16 @@ fn synth_multi_mood_bgm(duration_sec: f64, scenes: &[SceneCue], sr: usize) -> Ve
     let n = (duration_sec * sr as f64).ceil() as usize;
     let mut out = vec![0.0_f64; n * 2];
 
-    let chords: [[f64; 3]; 4] = [
-        [146.83, 220.00, 293.66], // Dm (nostalgic morning)
-        [116.54, 174.61, 233.08], // Bb (rising tension)
-        [110.00, 164.81, 220.00], // A / dark pressure
-        [130.81, 196.00, 261.63], // C / poignant dusk
+    let chords: [[f64; 4]; 4] = [
+        [146.83, 220.00, 261.63, 349.23], // Dm7 (warm cinematic opening)
+        [116.54, 174.61, 220.00, 293.66], // Bbmaj7 (rising tension)
+        [196.00, 233.08, 293.66, 349.23], // Gm7 (somber investigation/law)
+        [146.83, 220.00, 293.66, 329.63], // Dm9 (poignant emotional dusk)
     ];
 
-    let s1 = scenes.get(1).map(|s| s.start_sec).unwrap_or(15.0);
-    let s2 = scenes.get(2).map(|s| s.start_sec).unwrap_or(35.0);
-    let s3 = scenes.get(3).map(|s| s.start_sec).unwrap_or(52.0);
+    let s1 = scenes.get(1).map(|s| s.start_sec).unwrap_or(35.0);
+    let s2 = scenes.get(2).map(|s| s.start_sec).unwrap_or(60.0);
+    let s3 = scenes.get(3).map(|s| s.start_sec).unwrap_or(90.0);
 
     for i in 0..n {
         let t = i as f64 / sr as f64;
@@ -445,24 +457,30 @@ fn synth_multi_mood_bgm(duration_sec: f64, scenes: &[SceneCue], sr: usize) -> Ve
         };
         let chord = chords[scene_idx];
 
-        // Warm cinematic pad + subtle pulse
-        let beat_t = t % 2.0;
-        let piano_env = (-beat_t * 2.4).exp();
-        let pad = (2.0 * PI * chord[0] * t).sin() * 0.14
-            + (2.0 * PI * chord[1] * t).sin() * 0.08
-            + (2.0 * PI * chord[2] * 2.0 * t).sin() * 0.07 * piano_env;
+        // Gentle warm felt-piano arpeggio + subtle atmospheric pad
+        let beat_idx = ((t / 0.75) as usize) % 4;
+        let beat_t = t % 0.75;
+        let note_freq = chord[beat_idx] * 2.0;
+        let piano_env = (1.0 - (-beat_t * 55.0).exp()) * (-beat_t * 3.1).exp();
+        let piano = ((2.0 * PI * note_freq * t).sin() + 0.25 * (2.0 * PI * note_freq * 2.0 * t).sin())
+            * 0.085
+            * piano_env;
 
-        // Low suspense heartbeat during Acts 2 & 3
-        let suspense = if scene_idx == 1 || scene_idx == 2 {
-            let pulse_env = (-(t % 0.85) * 7.0).exp();
-            (2.0 * PI * 55.0 * t).sin() * 0.14 * pulse_env
+        let pad = (2.0 * PI * chord[0] * t).sin() * 0.11
+            + (2.0 * PI * chord[1] * t).sin() * 0.06
+            + (2.0 * PI * chord[2] * t).sin() * 0.04;
+
+        // Subtle low cinematic pulse during Acts 1-2 eruption & tension
+        let suspense = if scene_idx == 0 || scene_idx == 1 {
+            let pulse_env = (-(t % 0.9) * 7.5).exp();
+            (2.0 * PI * 55.0 * t).sin() * 0.10 * pulse_env
         } else {
             0.0
         };
 
         let fade_in = (t / 1.5).min(1.0);
         let fade_out = ((duration_sec - t) / 2.2).clamp(0.0, 1.0);
-        let val = (pad + suspense) * fade_in * fade_out;
+        let val = (piano + pad + suspense) * fade_in * fade_out;
         let stereo_diff = (2.0 * PI * 0.25 * t).sin() * 0.04;
         out[i * 2] = val * (1.0 + stereo_diff);
         out[i * 2 + 1] = val * (1.0 - stereo_diff);

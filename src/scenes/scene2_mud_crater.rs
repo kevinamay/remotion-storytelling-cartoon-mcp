@@ -4,34 +4,34 @@ use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::f64::consts::PI;
 use std::fmt::Write;
 
-/// Act 2 (local 0..746): Luapan Tak Terkendali (2006–2007)
+/// Act 2 (local 0..813): Luapan Tak Terkendali (2006–2007)
 /// Tol Surabaya–Gempol putus -> 3 Kecamatan (Porong, Tanggulangin, Jabon) -> 23 Sekolah -> 60.000+ Warga & >20 Korban
 pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
     // Key spoken local frames inside Act 2:
-    // 112: Tol Surabaya Gempol
-    // 148: Tiga kecamatan (Porong, Tanggulangin, Jabon)
-    // 455: dua puluh tiga sekolah
-    // 511: enam puluh ribu warga -> lebih dari dua puluh nyawa melayang
+    // 182: Tol Surabaya Gempol
+    // 233: Tiga kecamatan (Porong, Tanggulangin, Jabon)
+    // 518: dua puluh tiga sekolah
+    // 611: enam puluh ribu warga -> lebih dari dua puluh nyawa melayang
 
-    let cam_zoom = interpolate(local_frame, &[0.0, 380.0, 746.0], &[1.02, 1.09, 1.15]);
-    let cam_pan_y = interpolate(local_frame, &[0.0, 746.0], &[18.0, -24.0]);
+    let cam_zoom = interpolate(local_frame, &[0.0, 410.0, 813.0], &[1.02, 1.09, 1.15]);
+    let cam_pan_y = interpolate(local_frame, &[0.0, 813.0], &[18.0, -24.0]);
     let shake_amp = interpolate(
         local_frame,
-        &[0.0, 260.0, 500.0, 746.0],
+        &[0.0, 280.0, 540.0, 813.0],
         &[1.2, 4.5, 8.5, 9.5],
     );
     let shake_x = (local_frame * 1.9).sin() * shake_amp;
     let shake_y = (local_frame * 2.5).cos() * shake_amp * 0.7;
 
-    let heat_glow = interpolate(local_frame, &[120.0, 460.0], &[0.16, 0.70]);
+    let heat_glow = interpolate(local_frame, &[140.0, 510.0], &[0.16, 0.70]);
 
-    let tol_pop = spring((local_frame - 98.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let kec_pop = spring((local_frame - 142.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let warga_pop = spring((local_frame - 498.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let sek_pop = spring((local_frame - 442.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let tol_pop = spring((local_frame - 165.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let kec_pop = spring((local_frame - 225.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let warga_pop = spring((local_frame - 595.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let sek_pop = spring((local_frame - 505.0).max(0.0), fps, 12.0, 200.0, 1.0);
 
     // Male & Female Mochi Cat Villagers on the painted foreground dark embankment watching their village drown
-    let cat_emotion = if local_frame > 480.0 {
+    let cat_emotion = if local_frame > 500.0 {
         CatEmotion::Shocked
     } else {
         CatEmotion::Worried
@@ -199,9 +199,9 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
     let mut hud = String::with_capacity(3000);
     hud.push_str("<g>");
 
-    // Beat A (local 98..455): Tol Surabaya-Gempol Putus + 3 Kecamatan
-    if (98.0..455.0).contains(&local_frame) {
-        let op = interpolate(local_frame, &[420.0, 455.0], &[1.0, 0.0]);
+    // Beat A (local 165..520): Tol Surabaya-Gempol Putus + 3 Kecamatan
+    if (165.0..520.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[485.0, 520.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(54,230) rotate(1.5) scale({tol_pop:.4})" opacity="{op:.3}">
@@ -211,8 +211,8 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
 "##
         );
     }
-    if (142.0..498.0).contains(&local_frame) {
-        let op = interpolate(local_frame, &[465.0, 498.0], &[1.0, 0.0]);
+    if (225.0..595.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[560.0, 595.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(1026,385) rotate(-1.5) scale({kec_pop:.4})" opacity="{op:.3}">
@@ -225,8 +225,8 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // Beat B (local 442..746): 23 Sekolah + 60.000+ Warga Kehilangan Rumah (>20 Korban Jiwa)
-    if local_frame >= 442.0 {
+    // Beat B (local 505..813): 23 Sekolah + 60.000+ Warga Kehilangan Rumah (>20 Korban Jiwa)
+    if local_frame >= 505.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(54,250) rotate(1.5) scale({sek_pop:.4})">
@@ -238,7 +238,7 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
 "##
         );
     }
-    if local_frame >= 498.0 {
+    if local_frame >= 595.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(1026,455) rotate(-1.5) scale({warga_pop:.4})">

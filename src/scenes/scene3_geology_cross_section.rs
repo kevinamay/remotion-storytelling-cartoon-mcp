@@ -3,21 +3,21 @@ use crate::cats::{render_cat, CatAccessory, CatEmotion, CatGender, CatSpec};
 use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::fmt::Write;
 
-/// Act 3 (local 0..1089): Fakta Ilmiah, SP3 Hukum & Drama Utang Dana Talangan (2007–2019)
+/// Act 3 (local 0..979): Fakta Ilmiah, SP3 Hukum & Drama Utang Dana Talangan (2007–2019)
 /// Overcast submerged Tol Surabaya-Gempol & factory backdrop + 3 sequential documentary fact cards + Mochi Cats
 pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
     // Key spoken local frames inside Act 3:
-    // 252: Nature Geoscience (kesalahan teknis pengeboran)
-    // 504..630: Agustus 2009 -> SP3 dihentikan
-    // 817..998: dana talangan Rp773 miliar -> membengkak >Rp2 triliun, belum dilunasi
+    // 235: Nature Geoscience (kesalahan teknis pengeboran)
+    // 495..583: Agustus 2009 -> SP3 dihentikan
+    // 705..879: dana talangan Rp773 miliar -> membengkak >Rp2 triliun, belum dilunasi
 
-    let cam_zoom = interpolate(local_frame, &[0.0, 540.0, 1089.0], &[1.02, 1.08, 1.13]);
-    let cam_pan_x = interpolate(local_frame, &[0.0, 1089.0], &[16.0, -18.0]);
-    let cam_pan_y = interpolate(local_frame, &[0.0, 1089.0], &[8.0, -14.0]);
+    let cam_zoom = interpolate(local_frame, &[0.0, 490.0, 979.0], &[1.02, 1.08, 1.13]);
+    let cam_pan_x = interpolate(local_frame, &[0.0, 979.0], &[16.0, -18.0]);
+    let cam_pan_y = interpolate(local_frame, &[0.0, 979.0], &[8.0, -14.0]);
 
-    let science_pop = spring((local_frame - 220.0).max(0.0), fps, 13.0, 190.0, 1.0);
-    let sp3_pop = spring((local_frame - 565.0).max(0.0), fps, 12.0, 210.0, 1.0);
-    let debt_pop = spring((local_frame - 805.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let science_pop = spring((local_frame - 210.0).max(0.0), fps, 13.0, 190.0, 1.0);
+    let sp3_pop = spring((local_frame - 515.0).max(0.0), fps, 12.0, 210.0, 1.0);
+    let debt_pop = spring((local_frame - 700.0).max(0.0), fps, 12.0, 200.0, 1.0);
 
     // Somber Male & Female Mochi Cats standing on the cracked weathered foreground road shoulder
     let male_cat = render_cat(&CatSpec {
@@ -95,9 +95,9 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
     let mut hud = String::with_capacity(3200);
     hud.push_str("<g>");
 
-    // Card 1 (local 220..565): Nature Geoscience — Kesalahan Teknis Pengeboran
-    if (220.0..565.0).contains(&local_frame) {
-        let op = interpolate(local_frame, &[525.0, 565.0], &[1.0, 0.0]);
+    // Card 1 (local 210..520): Nature Geoscience — Kesalahan Teknis Pengeboran
+    if (210.0..520.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[485.0, 520.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,260) scale({science_pop:.4})" opacity="{op:.3}">
@@ -111,9 +111,9 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // Card 2 (local 565..810): SP3 Pidana — Dihentikan Agustus 2009
-    if (565.0..810.0).contains(&local_frame) {
-        let op = interpolate(local_frame, &[775.0, 810.0], &[1.0, 0.0]);
+    // Card 2 (local 515..710): SP3 Pidana — Dihentikan Agustus 2009
+    if (515.0..710.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[675.0, 710.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,275) rotate(-1.5) scale({sp3_pop:.4})" opacity="{op:.3}">
@@ -126,8 +126,8 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // Card 3 (local 805..1089): Utang Dana Talangan Negara Rp773 M -> >Rp2 Triliun
-    if local_frame >= 805.0 {
+    // Card 3 (local 700..979): Utang Dana Talangan Negara Rp773 M -> >Rp2 Triliun
+    if local_frame >= 700.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,265) scale({debt_pop:.4})">
