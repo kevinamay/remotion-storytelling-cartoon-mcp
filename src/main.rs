@@ -101,7 +101,7 @@ fn main() -> Result<()> {
         Commands::RenderStill { frame, scale, out } => {
             let cues = cues::StoryCues::load(&cues_path)?;
             let out_path = if out.is_absolute() { out } else { root.join(out) };
-            let engine = renderer::RenderEngine::new();
+            let engine = renderer::RenderEngine::new(&root)?;
             let png = engine.render_still_png(&cues, frame, scale, &out_path)?;
             println!(
                 "Rendered frame {frame} (scale {scale}) -> {} ({} bytes)",
@@ -116,7 +116,7 @@ fn main() -> Result<()> {
         } => {
             let cues = cues::StoryCues::load(&cues_path)?;
             let out_path = if out.is_absolute() { out } else { root.join(out) };
-            let engine = renderer::RenderEngine::new();
+            let engine = renderer::RenderEngine::new(&root)?;
             println!(
                 "Rendering LumpurLapindoStory ({} frames, 1080x1920 @ {}fps) in pure Rust + Rayon...",
                 cues.duration_in_frames, cues.fps

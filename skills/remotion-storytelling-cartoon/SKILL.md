@@ -11,6 +11,9 @@ Create gripping, high-retention 9:16 documentary / mystery / history / disaster 
 - **Canvas:** `1080×1920` (9:16 vertical), `30 fps`.
 - **Thick Dark Ink Outlines:** Every foreground/midground SVG object uses `#1B1410` strokes (`6px–12px`, `stroke-linejoin="round"`, `stroke-linecap="round"`).
 - **2-Tone Cel Shading:** Pair vibrant base fills with an explicit shadowed polygon or directional gradient.
+- **Layered Studio Compositing (NEVER use flat geometric shapes for landscapes!):**
+  - Generate 4 cohesive, hand-painted 2D anime/storybook backgrounds (`1080×1920` PNG in `assets/bg_*.png`, strictly zero text & zero characters) matching a unified Studio Ghibli × Makoto Shinkai gouache art direction.
+  - Composite each frame in `tiny-skia` + `resvg` using a **synchronized world camera matrix** (`CameraTransform`: Ken Burns zoom/pan/tilt + earthquake shake) applied identically to BOTH the painted PNG background and the animated World SVG layer (grounded Mochi Cat actors + soft feathered radial-gradient volumetric steam/ripples/fireflies with NO hard dark outlines on smoke/water), followed by an un-transformed screen-space HUD SVG layer (badges, kinetic yellow callouts, 1-word pop captions, vignette, and dip-to-dark transitions).
 - **Signature Mochi Cat Actor Cast (`src/cats.rs` — NEVER use generic stick-people!):**
   - Replace all human actors with our distinctive chubby squishy **Mochi Cat** characters (round teardrop silhouette, pointy ears, huge expressive dark eyes with golden crescent rim highlights, tiny oval nose, 3 curved whiskers per cheek, animated tail sway, natural blinking, and squash-and-stretch walk/jump cycles).
   - **Accurate Gender & Role Matching:**

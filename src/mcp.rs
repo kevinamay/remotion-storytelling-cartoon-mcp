@@ -16,7 +16,7 @@ pub fn run_mcp_stdio(project_root: &Path) -> Result<()> {
     let stdin = io::stdin();
     let stdout = io::stdout();
     let mut out = stdout.lock();
-    let engine = RenderEngine::new();
+    let engine = RenderEngine::new(project_root)?;
 
     for line in stdin.lock().lines() {
         let line = match line {

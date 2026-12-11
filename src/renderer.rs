@@ -1,36 +1,79 @@
 use crate::anim::interpolate;
-use crate::compositor::{build_frame_svg, HEIGHT, WIDTH};
+use crate::compositor::{build_frame_layers, HEIGHT, WIDTH};
 use crate::cues::StoryCues;
 use crate::ffmpeg_util::find_binary;
+use crate::scenes::CameraTransform;
 use anyhow::{anyhow, Context, Result};
 use rayon::prelude::*;
-use resvg::tiny_skia::{Pixmap, Transform};
+use resvg::tiny_skia::{Color, FilterQuality, Pixmap, PixmapPaint, Transform};
 use resvg::usvg::{Options, Tree};
 use std::fs;
 use std::io::Write as IoWrite;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
+const BG_FILES: [&str; 4] = [
+    "assets/bg_s1_porong_morning.png",
+    "assets/bg_s2_mud_volcano.png",
+    "assets/bg_s3_geology_cutaway.png",
+    "assets/bg_s4_sunken_dusk.png",
+];
+
 pub struct RenderEngine {
     usvg_opts: Options<'static>,
+    backgrounds: Vec<Pixmap>,
 }
 
 impl RenderEngine {
-    pub fn new() -> Self {
+    pub fn new(project_root: &Path) -> Result<Self> {
         let mut opts = Options::default();
         opts.fontdb_mut().load_system_fonts();
-        Self { usvg_opts: opts }
+
+        let mut backgrounds = Vec::with_capacity(BG_FILES.len());
+        for rel in BG_FILES {
+            let full = project_root.join(rel);
+            let bytes = fs::read(&full)
+                .with_context(|| format!("Failed to read background illustration: {}", full.display()))?;
+            let pm = Pixmap::decode_png(&bytes)
+                .with_context(|| format!("Failed to decode PNG background: {}", full.display()))?;
+            backgrounds.push(pm);
+        }
+
+        Ok(Self {
+            usvg_opts: opts,
+            backgrounds,
+        })
     }
 
     pub fn render_frame_pixmap(&self, cues: &StoryCues, frame: u32, scale: f32) -> Result<Pixmap> {
-        let svg_str = build_frame_svg(cues, frame);
-        let tree = Tree::from_str(&svg_str, &self.usvg_opts)
-            .with_context(|| format!("Failed to parse SVG at frame {frame}"))?;
+        let layers = build_frame_layers(cues, frame);
         let out_w = ((WIDTH as f32) * scale).round().max(1.0) as u32;
         let out_h = ((HEIGHT as f32) * scale).round().max(1.0) as u32;
         let mut pixmap =
             Pixmap::new(out_w, out_h).ok_or_else(|| anyhow!("Failed to allocate pixmap"))?;
-        resvg::render(&tree, Transform::from_scale(scale, scale), &mut pixmap.as_mut());
+        pixmap.fill(Color::from_rgba8(20, 16, 22, 255));
+
+        // 1. Exact synchronized camera matrix for BOTH the hand-painted PNG background & world VFX/Cats!
+        let cam_ts = camera_to_transform(layers.camera, scale);
+        if let Some(bg) = self.backgrounds.get(layers.bg_index) {
+            let paint = PixmapPaint {
+                opacity: 1.0,
+                blend_mode: resvg::tiny_skia::BlendMode::SourceOver,
+                quality: FilterQuality::Bilinear,
+            };
+            pixmap.draw_pixmap(0, 0, bg.as_ref(), &paint, cam_ts, None);
+        }
+
+        // 2. Render camera-locked World SVG (Mochi Cat actors, grounded shadows, soft volumetric VFX)
+        let world_tree = Tree::from_str(&layers.world_svg_doc, &self.usvg_opts)
+            .with_context(|| format!("Failed to parse World SVG at frame {frame}"))?;
+        resvg::render(&world_tree, cam_ts, &mut pixmap.as_mut());
+
+        // 3. Render un-transformed Screen-Space HUD SVG (vignette, kinetic badges, 1-word pop captions, transitions)
+        let hud_tree = Tree::from_str(&layers.hud_svg_doc, &self.usvg_opts)
+            .with_context(|| format!("Failed to parse HUD SVG at frame {frame}"))?;
+        resvg::render(&hud_tree, Transform::from_scale(scale, scale), &mut pixmap.as_mut());
+
         Ok(pixmap)
     }
 
@@ -269,6 +312,14 @@ fn mix_three_audio_tracks(
     }
 
     write_wav_i16(out_wav, sr as u32, 2, &mixed_i16)
+}
+
+fn camera_to_transform(cam: CameraTransform, output_scale: f32) -> Transform {
+    Transform::from_translate(-cam.pivot_x + cam.pan_x, -cam.pivot_y + cam.pan_y)
+        .post_scale(cam.zoom, cam.zoom)
+        .post_rotate(cam.tilt_deg)
+        .post_translate(cam.pivot_x, cam.pivot_y)
+        .post_scale(output_scale, output_scale)
 }
 
 pub fn write_wav_i16(path: &Path, sample_rate: u32, channels: u16, samples: &[i16]) -> Result<()> {
