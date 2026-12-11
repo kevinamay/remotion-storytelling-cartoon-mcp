@@ -1,0 +1,30 @@
+{
+  "name": "remotion-storytelling-cartoon-mcp",
+  "version": "1.0.0",
+  "description": "Remotion 9:16 Cel-Shaded Cartoon Storytelling Skills, Gemini Natural Indonesian Voiceover & Local MCP Server",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render:lapindo": "remotion render LumpurLapindoStory out/lumpur-lapindo.mp4",
+    "render:reel": "remotion render SketchExplainerReel out/sketch-reel.mp4",
+    "render:studio": "remotion render KineticStudio16x9 out/kinetic-studio.mp4",
+    "typecheck": "tsc --noEmit",
+    "voiceover": ".venv\\Scripts\\python.exe scripts/generate-voiceover.py",
+    "voiceover:lapindo": ".venv\\Scripts\\python.exe scripts/generate-lapindo-audio.py",
+    "mcp": "node mcp-server/index.mjs",
+    "install:antigravity": "powershell -ExecutionPolicy Bypass -File scripts/install-antigravity.ps1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/media": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}
