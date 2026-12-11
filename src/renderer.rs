@@ -12,11 +12,18 @@ use std::io::Write as IoWrite;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-const BG_FILES: [&str; 4] = [
-    "assets/bg_s3_geology_cutaway.png", // Act 1: Pengeboran Sumur Banjar Panji-1 (Maret–29 Mei 2006)
-    "assets/bg_s2_mud_volcano.png",     // Act 2: Luapan Lumpur Menenggelamkan 3 Kecamatan & 60.000+ Warga
-    "assets/bg_s3_aftermath_law.png",   // Act 3: Tol Putus, Fakta Nature Geoscience, SP3 & Utang Negara
-    "assets/bg_s4_sunken_dusk.png",     // Act 4: Genap 20 Tahun (29 Mei 2026) — Luka Sidoarjo & Litium
+const BG_FILES: [&str; 11] = [
+    "assets/bg_s1_porong_morning.png",       // 0: Shot 01 — Maret 2006 Porong Village Morning
+    "assets/bg_s3_geology_cutaway.png",      // 1: Shot 02 — Sumur Banjar Panji-1 Drilling Cutaway
+    "assets/bg_shot03_night_blowout.png",    // 2: Shot 03 — Night May 29, 2006 Mud Blowout (150 m)
+    "assets/bg_s3_aftermath_law.png",        // 3: Shot 04 — Broken Submerged Tol Surabaya-Gempol
+    "assets/bg_s2_mud_volcano.png",          // 4: Shot 05 — Boiling Mud Volcano Swallowing 3 Districts
+    "assets/bg_shot06_evacuation_village.png", // 5: Shot 06 — Flooded Village, 23 Schools & 60.000+ Evacuees
+    "assets/bg_shot07_geology_debate.png",   // 6: Shot 07 — Geology Research Desk (also Shot 12 macro core zoom!)
+    "assets/bg_shot08_court_sp3.png",        // 7: Shot 08 — Indonesian Courtroom SP3 Pidana (Aug 2009)
+    "assets/bg_shot09_bailout_posko.png",    // 8: Shot 09 — Roadside Posko & Bailout Debt (also Shot 11 dike seepage zoom!)
+    "assets/bg_shot10_dike_2026.png",        // 9: Shot 10 — 2026 Massive Active Earthen Dike (20 Tahun)
+    "assets/bg_s4_sunken_dusk.png",          // 10: Shot 13 — Golden-Hour Sunset Finale (Luka 2 Dekade)
 ];
 
 pub struct RenderEngine {

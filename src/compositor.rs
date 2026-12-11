@@ -37,13 +37,30 @@ pub fn build_frame_layers(cues: &StoryCues, frame: u32) -> FrameLayers {
         scene4_sunken_village::build_scene((frame - s3_start) as f64, fps)
     };
 
-    // Smooth dip-to-dark scene cut transitions + intro/outro fades
-    let cut_boundaries = [s1_start as f64, s2_start as f64, s3_start as f64];
+    // Smooth dip-to-dark transitions at all 12 shot cut boundaries + intro/outro fades
+    let act_cuts = [s1_start as f64, s2_start as f64, s3_start as f64];
+    let sub_shot_cuts = [
+        246.0_f64,  // Shot 01 -> 02 (Porong Morning -> BJP-1 Drilling Cutaway)
+        748.0,      // Shot 02 -> 03 (Drilling -> Night May 29 Blowout)
+        s1_start as f64 + 221.0, // Shot 04 -> 05 (Broken Toll -> Boiling Mud Volcano)
+        s1_start as f64 + 411.0, // Shot 05 -> 06 (Mud Volcano -> Flooded Schools & Evacuees)
+        s2_start as f64 + 406.0, // Shot 07 -> 08 (Nature Geoscience -> Courtroom SP3)
+        s2_start as f64 + 590.0, // Shot 08 -> 09 (Courtroom SP3 -> Posko Bailout Debt)
+        s3_start as f64 + 209.0, // Shot 10 -> 11 (2026 Active Dike -> Seeping Dike & Water Crisis)
+        s3_start as f64 + 423.0, // Shot 11 -> 12 (Seeping Dike -> Lithium Core Samples)
+        s3_start as f64 + 583.0, // Shot 12 -> 13 (Lithium Research -> Sunset Finale)
+    ];
     let mut cut_darkness = 0.0_f64;
-    for cut in cut_boundaries {
+    for cut in act_cuts {
         let dist = (f - cut).abs();
         if dist < 10.0 {
             cut_darkness = cut_darkness.max(interpolate(dist, &[0.0, 10.0], &[0.88, 0.0]));
+        }
+    }
+    for cut in sub_shot_cuts {
+        let dist = (f - cut).abs();
+        if dist < 7.0 {
+            cut_darkness = cut_darkness.max(interpolate(dist, &[0.0, 7.0], &[0.76, 0.0]));
         }
     }
     let intro_dark = interpolate(f, &[0.0, 14.0], &[1.0, 0.0]);
@@ -73,12 +90,11 @@ pub fn build_frame_layers(cues: &StoryCues, frame: u32) -> FrameLayers {
     );
     hud_svg_doc.push_str(&scene.hud_svg);
 
-    // 1-Word Viral Pop Caption (positioned cleanly in Reels safe zone without colliding with cats or GAS/H2O orbs)
-    // Act 1 (drilling cutaway): y=1635 (below GAS/H2O orbs!); Act 2 & 3 (cats on y~1645): y=1455; Act 4 (cats on y~1350): y=1525
+    // 1-Word Viral Pop Caption positioned cleanly per shot (zero collision with cats or props!)
     let caption_base_y = match scene.bg_index {
-        1 | 2 => 1455.0,
-        3 => 1525.0,
-        _ => 1635.0,
+        1 => 1635.0,  // Shot 02 (drilling cutaway): below GAS/H2O orbs
+        10 => 1530.0, // Shot 13 (sunset finale): below cats sitting at y=1350
+        _ => 1455.0,  // All foreground-standing cat shots (cats at y~1645..1700)
     };
     if let Some(word) = cues.active_word(frame) {
         let age = (frame - word.start_frame) as f64;
