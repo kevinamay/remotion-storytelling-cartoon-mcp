@@ -4,29 +4,29 @@ use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::f64::consts::PI;
 use std::fmt::Write;
 
-/// Act 4 (local 0..788): 4 distinct emotional & documentary shots synced to every beat:
-/// - Shot 10 (0..209): 29 Mei 2026 — Genap 20 Tahun, massive active steaming earthen dike (Tanggul Sidoarjo)
-/// - Shot 11 (209..423): Seeping cracked dike & contaminated well water crisis — ganti rugi belum tuntas
-/// - Shot 12 (423..583): Macro close-up on rock core samples glowing with Litium (Li) & Logam Tanah Jarang (LTJ)
-/// - Shot 13 (583..788): Poignant golden-hour sunset finale — Mochi Cat Family back-view & 20 Tahun Luka Sidoarjo
+/// Act 4 (local 0..920): 4 distinct emotional & documentary shots synced to every beat:
+/// - Shot 10 (0..248): 29 Mei 2026 — Genap 20 Tahun, massive active steaming earthen dike (Tanggul Sidoarjo)
+/// - Shot 11 (248..497): Seeping cracked dike & contaminated well water crisis — ganti rugi belum tuntas
+/// - Shot 12 (497..670): Macro close-up on rock core samples glowing with Litium (Li) & Logam Tanah Jarang (LTJ)
+/// - Shot 13 (670..920): Poignant golden-hour sunset finale — Mochi Cat Family back-view & 20 Tahun Luka Sidoarjo
 pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
-    if local_frame < 209.0 {
+    if local_frame < 248.0 {
         build_shot10_dike_2026(local_frame, fps)
-    } else if local_frame < 423.0 {
-        build_shot11_seeping_dike_crisis(local_frame - 209.0, fps)
-    } else if local_frame < 583.0 {
-        build_shot12_lithium_research(local_frame - 423.0, fps)
+    } else if local_frame < 497.0 {
+        build_shot11_seeping_dike_crisis(local_frame - 248.0, fps)
+    } else if local_frame < 670.0 {
+        build_shot12_lithium_research(local_frame - 497.0, fps)
     } else {
-        build_shot13_sunset_finale(local_frame - 583.0, fps)
+        build_shot13_sunset_finale(local_frame - 670.0, fps)
     }
 }
 
-/// Shot 10 (local 0..209, 7.0s): 2026 Massive Curved Sidoarjo Dike — 20 Tahun, Lumpur Masih Mengalir
+/// Shot 10 (local 0..248, 8.3s): 2026 Massive Curved Sidoarjo Dike — 20 Tahun, Lumpur Masih Mengalir
 fn build_shot10_dike_2026(sf: f64, fps: f64) -> SceneFrame {
-    let cam_zoom = interpolate(sf, &[0.0, 209.0], &[1.02, 1.13]);
-    let cam_pan_y = interpolate(sf, &[0.0, 209.0], &[16.0, -18.0]);
+    let cam_zoom = interpolate(sf, &[0.0, 248.0], &[1.02, 1.13]);
+    let cam_pan_y = interpolate(sf, &[0.0, 248.0], &[16.0, -18.0]);
     let years_pop = spring((sf - 18.0).max(0.0), fps, 13.0, 190.0, 1.0);
-    let flow_pop = spring((sf - 155.0).max(0.0), fps, 13.0, 200.0, 1.0);
+    let flow_pop = spring((sf - 172.0).max(0.0), fps, 13.0, 200.0, 1.0);
 
     // Male & Female Mochi Cats standing atop the foreground dike crest looking out across the mud sea
     let male_cat = render_cat(&CatSpec {
@@ -106,7 +106,7 @@ fn build_shot10_dike_2026(sf: f64, fps: f64) -> SceneFrame {
 "##
         );
     }
-    if sf >= 155.0 {
+    if sf >= 172.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,385) scale({flow_pop:.4})">
@@ -133,12 +133,12 @@ fn build_shot10_dike_2026(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 11 (local 0..214, 7.1s): Tight Zoom on Weathered Mud Dike Slope & Murky Puddles — Seepage & Water Crisis
+/// Shot 11 (local 0..249, 8.3s): Tight Zoom on Weathered Mud Dike Slope & Murky Puddles — Seepage & Water Crisis
 fn build_shot11_seeping_dike_crisis(sf: f64, fps: f64) -> SceneFrame {
     // Tight dramatic close-up framing on the right-upper towering cracked mud dike wall & murky puddles of BG 8!
-    let cam_zoom = interpolate(sf, &[0.0, 214.0], &[1.38, 1.48]);
-    let cam_pan_x = interpolate(sf, &[0.0, 214.0], &[-145.0, -175.0]);
-    let cam_pan_y = interpolate(sf, &[0.0, 214.0], &[45.0, 15.0]);
+    let cam_zoom = interpolate(sf, &[0.0, 249.0], &[1.38, 1.48]);
+    let cam_pan_x = interpolate(sf, &[0.0, 249.0], &[-145.0, -175.0]);
+    let cam_pan_y = interpolate(sf, &[0.0, 249.0], &[45.0, 15.0]);
 
     let crisis_pop = spring((sf - 14.0).max(0.0), fps, 13.0, 195.0, 1.0);
 
@@ -246,12 +246,12 @@ fn build_shot11_seeping_dike_crisis(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 12 (local 0..160, 5.3s): Macro Close-Up on Geological Core Samples Glowing with Litium (Li) & Rare-Earth Minerals!
+/// Shot 12 (local 0..173, 5.8s): Macro Close-Up on Geological Core Samples Glowing with Litium (Li) & Rare-Earth Minerals!
 fn build_shot12_lithium_research(sf: f64, fps: f64) -> SceneFrame {
     // Macro zoom focused tightly onto the painted rock core sample tray & laboratory jars of BG 6!
-    let cam_zoom = interpolate(sf, &[0.0, 160.0], &[1.52, 1.66]);
-    let cam_pan_x = interpolate(sf, &[0.0, 160.0], &[-175.0, -215.0]);
-    let cam_pan_y = interpolate(sf, &[0.0, 160.0], &[-85.0, -115.0]);
+    let cam_zoom = interpolate(sf, &[0.0, 173.0], &[1.52, 1.66]);
+    let cam_pan_x = interpolate(sf, &[0.0, 173.0], &[-175.0, -215.0]);
+    let cam_pan_y = interpolate(sf, &[0.0, 173.0], &[-85.0, -115.0]);
 
     let lithium_pop = spring((sf - 18.0).max(0.0), fps, 13.0, 200.0, 1.0);
     let scan_rot = sf * 1.8;
@@ -347,11 +347,11 @@ fn build_shot12_lithium_research(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 13 (local 0..205, 6.8s): Poignant Golden-Hour Sunset Finale — Mochi Cat Family & 20 Tahun Luka Sidoarjo
+/// Shot 13 (local 0..250, 8.3s): Poignant Golden-Hour Sunset Finale — Mochi Cat Family & 20 Tahun Luka Sidoarjo
 fn build_shot13_sunset_finale(sf: f64, _fps: f64) -> SceneFrame {
-    let camera_scale = interpolate(sf, &[0.0, 205.0], &[1.10, 1.01]);
-    let pan_y = interpolate(sf, &[0.0, 205.0], &[-14.0, 10.0]);
-    let closing_opacity = interpolate(sf, &[35.0, 82.0], &[0.0, 1.0]);
+    let camera_scale = interpolate(sf, &[0.0, 250.0], &[1.10, 1.01]);
+    let pan_y = interpolate(sf, &[0.0, 250.0], &[-14.0, 10.0]);
+    let closing_opacity = interpolate(sf, &[45.0, 95.0], &[0.0, 1.0]);
 
     let horizon_steam: [(f64, f64, f64); 3] = [(425.0, 0.0, 1.0), (885.0, 48.0, 0.85), (610.0, 96.0, 0.9)];
     let fireflies: [(f64, f64, f64); 9] = [

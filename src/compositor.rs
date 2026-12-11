@@ -40,15 +40,15 @@ pub fn build_frame_layers(cues: &StoryCues, frame: u32) -> FrameLayers {
     // Smooth dip-to-dark transitions at all 12 shot cut boundaries + intro/outro fades
     let act_cuts = [s1_start as f64, s2_start as f64, s3_start as f64];
     let sub_shot_cuts = [
-        246.0_f64,  // Shot 01 -> 02 (Porong Morning -> BJP-1 Drilling Cutaway)
-        748.0,      // Shot 02 -> 03 (Drilling -> Night May 29 Blowout)
-        s1_start as f64 + 221.0, // Shot 04 -> 05 (Broken Toll -> Boiling Mud Volcano)
-        s1_start as f64 + 411.0, // Shot 05 -> 06 (Mud Volcano -> Flooded Schools & Evacuees)
-        s2_start as f64 + 406.0, // Shot 07 -> 08 (Nature Geoscience -> Courtroom SP3)
-        s2_start as f64 + 590.0, // Shot 08 -> 09 (Courtroom SP3 -> Posko Bailout Debt)
-        s3_start as f64 + 209.0, // Shot 10 -> 11 (2026 Active Dike -> Seeping Dike & Water Crisis)
-        s3_start as f64 + 423.0, // Shot 11 -> 12 (Seeping Dike -> Lithium Core Samples)
-        s3_start as f64 + 583.0, // Shot 12 -> 13 (Lithium Research -> Sunset Finale)
+        285.0_f64,               // Shot 01 -> 02 (Porong Morning -> BJP-1 Drilling Cutaway)
+        902.0,                   // Shot 02 -> 03 (Drilling -> Night May 29 Blowout)
+        s1_start as f64 + 270.0, // Shot 04 -> 05 (Broken Toll -> Boiling Mud Volcano)
+        s1_start as f64 + 467.0, // Shot 05 -> 06 (Mud Volcano -> Flooded Schools & Evacuees)
+        s2_start as f64 + 431.0, // Shot 07 -> 08 (Nature Geoscience -> Courtroom SP3)
+        s2_start as f64 + 624.0, // Shot 08 -> 09 (Courtroom SP3 -> Posko Bailout Debt)
+        s3_start as f64 + 248.0, // Shot 10 -> 11 (2026 Active Dike -> Seeping Dike & Water Crisis)
+        s3_start as f64 + 497.0, // Shot 11 -> 12 (Seeping Dike -> Lithium Core Samples)
+        s3_start as f64 + 670.0, // Shot 12 -> 13 (Lithium Research -> Sunset Finale)
     ];
     let mut cut_darkness = 0.0_f64;
     for cut in act_cuts {

@@ -3,33 +3,33 @@ use crate::cats::{render_cat, CatAccessory, CatEmotion, CatGender, CatSpec};
 use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::fmt::Write;
 
-/// Act 3 (local 0..959): 3 distinct documentary shots synced to every story beat:
-/// - Shot 07 (0..406): Geology study — Lapindo's Yogyakarta quake claim (X) vs Nature Geoscience drilling error (OK)
-/// - Shot 08 (406..590): Indonesian courtroom — August 2009 SP3 criminal case halted (red stamp slam!)
-/// - Shot 09 (590..959): Roadside posko — Stalled compensation & state bailout debt chart (Rp773 M -> >Rp2 T)
+/// Act 3 (local 0..1067): 3 distinct documentary shots synced to every story beat:
+/// - Shot 07 (0..431): Geology study — Lapindo's Yogyakarta quake claim (X) vs Nature Geoscience drilling error (OK)
+/// - Shot 08 (431..624): Indonesian courtroom — August 2009 SP3 criminal case halted (red stamp slam!)
+/// - Shot 09 (624..1067): Roadside posko — Stalled compensation & state bailout debt chart (Rp773 M -> >Rp2 T)
 pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
-    if local_frame < 406.0 {
+    if local_frame < 431.0 {
         build_shot07_geology_debate(local_frame, fps)
-    } else if local_frame < 590.0 {
-        build_shot08_court_sp3(local_frame - 406.0, fps)
+    } else if local_frame < 624.0 {
+        build_shot08_court_sp3(local_frame - 431.0, fps)
     } else {
-        build_shot09_bailout_debt(local_frame - 590.0, fps)
+        build_shot09_bailout_debt(local_frame - 624.0, fps)
     }
 }
 
-/// Shot 07 (local 0..406, 13.5s): Geology Study Desk — Quake Claim Refuted vs Nature Geoscience Conclusion
+/// Shot 07 (local 0..431, 14.4s): Geology Study Desk — Quake Claim Refuted vs Nature Geoscience Conclusion
 fn build_shot07_geology_debate(sf: f64, fps: f64) -> SceneFrame {
     // Key local frames inside Shot 07:
-    // 0..135: Klaim Lapindo: gempa Yogyakarta
-    // 138: Tapi mayoritas ahli geologi dunia...
-    // 215: Jurnal Nature Geoscience -> 350: kesalahan teknis pengeboran
-    let cam_zoom = interpolate(sf, &[0.0, 210.0, 406.0], &[1.02, 1.07, 1.12]);
-    let cam_pan_x = interpolate(sf, &[0.0, 406.0], &[12.0, -14.0]);
-    let cam_pan_y = interpolate(sf, &[0.0, 406.0], &[10.0, -12.0]);
+    // 0..145: Klaim Lapindo: gempa Yogyakarta
+    // 148: Tapi mayoritas ahli geologi dunia...
+    // 239: Jurnal Nature Geoscience -> 380: kesalahan teknis pengeboran
+    let cam_zoom = interpolate(sf, &[0.0, 220.0, 431.0], &[1.02, 1.07, 1.12]);
+    let cam_pan_x = interpolate(sf, &[0.0, 431.0], &[12.0, -14.0]);
+    let cam_pan_y = interpolate(sf, &[0.0, 431.0], &[10.0, -12.0]);
 
     let claim_pop = spring((sf - 18.0).max(0.0), fps, 13.0, 195.0, 1.0);
-    let cross_pop = spring((sf - 128.0).max(0.0), fps, 11.0, 250.0, 1.0);
-    let science_pop = spring((sf - 195.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let cross_pop = spring((sf - 142.0).max(0.0), fps, 11.0, 250.0, 1.0);
+    let science_pop = spring((sf - 215.0).max(0.0), fps, 12.0, 200.0, 1.0);
     let lamp_flicker = 0.50 + 0.08 * (sf * 0.14).sin();
 
     // Scientist Male Cat & Assistant Female Cat examining the geological maps on the desk rail
@@ -101,9 +101,9 @@ fn build_shot07_geology_debate(sf: f64, fps: f64) -> SceneFrame {
     let mut hud = String::with_capacity(2400);
     hud.push_str("<g>");
 
-    // Card A (local 18..205): Lapindo Claim ("Gempa Yogyakarta") -> Slashed out in red at sf=128!
-    if (18.0..205.0).contains(&sf) {
-        let op = interpolate(sf, &[175.0, 205.0], &[1.0, 0.0]);
+    // Card A (local 18..225): Lapindo Claim ("Gempa Yogyakarta") -> Slashed out in red at sf=142!
+    if (18.0..225.0).contains(&sf) {
+        let op = interpolate(sf, &[195.0, 225.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,255) scale({claim_pop:.4})" opacity="{op:.3}">
@@ -112,7 +112,7 @@ fn build_shot07_geology_debate(sf: f64, fps: f64) -> SceneFrame {
     <text x="0" y="34" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_FAMILY}" font-weight="900" font-size="48">“GEMPA YOGYAKARTA”</text>
 "##
         );
-        if sf >= 128.0 {
+        if sf >= 142.0 {
             let _ = write!(
                 hud,
                 r##"    <g transform="scale({cross_pop:.4})">
@@ -125,8 +125,8 @@ fn build_shot07_geology_debate(sf: f64, fps: f64) -> SceneFrame {
         hud.push_str("  </g>\n");
     }
 
-    // Card B (local 195..406): Nature Geoscience Conclusion
-    if sf >= 195.0 {
+    // Card B (local 215..431): Nature Geoscience Conclusion
+    if sf >= 215.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,260) scale({science_pop:.4})">
@@ -156,27 +156,27 @@ fn build_shot07_geology_debate(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 08 (local 0..184, 6.1s): Indonesian Courtroom — August 2009 Criminal Case Halted via SP3 Stamp Slam!
+/// Shot 08 (local 0..193, 6.4s): Indonesian Courtroom — August 2009 Criminal Case Halted via SP3 Stamp Slam!
 fn build_shot08_court_sp3(sf: f64, fps: f64) -> SceneFrame {
     // Key local frames inside Shot 08:
-    // 52: Agustus 2009
-    // 115..161: kasus pidananya dihentikan lewat SP3 -> big red stamp slam at sf=118!
-    let cam_zoom = interpolate(sf, &[0.0, 118.0, 184.0], &[1.02, 1.07, 1.12]);
-    let cam_pan_y = interpolate(sf, &[0.0, 184.0], &[10.0, -10.0]);
+    // 54: Agustus 2009
+    // 125..170: kasus pidananya dihentikan lewat SP3 -> big red stamp slam at sf=126!
+    let cam_zoom = interpolate(sf, &[0.0, 126.0, 193.0], &[1.02, 1.07, 1.12]);
+    let cam_pan_y = interpolate(sf, &[0.0, 193.0], &[10.0, -10.0]);
 
     // Dramatic impact camera shake right when the red SP3 stamp slams down!
-    let slam_shake = if sf >= 118.0 && sf < 146.0 {
-        interpolate(sf, &[118.0, 146.0], &[14.0, 0.0])
+    let slam_shake = if sf >= 126.0 && sf < 154.0 {
+        interpolate(sf, &[126.0, 154.0], &[14.0, 0.0])
     } else {
         0.0
     };
     let shake_x = (sf * 3.7).sin() * slam_shake;
     let shake_y = (sf * 4.1).cos() * slam_shake;
 
-    let date_pop = spring((sf - 35.0).max(0.0), fps, 13.0, 200.0, 1.0);
-    let stamp_t = ((sf - 110.0) / 10.0).clamp(0.0, 1.0);
+    let date_pop = spring((sf - 38.0).max(0.0), fps, 13.0, 200.0, 1.0);
+    let stamp_t = ((sf - 118.0) / 10.0).clamp(0.0, 1.0);
     let stamp_scale = interpolate(stamp_t, &[0.0, 1.0], &[2.35, 1.0]);
-    let stamp_op = interpolate(sf, &[110.0, 116.0], &[0.0, 1.0]);
+    let stamp_op = interpolate(sf, &[118.0, 124.0], &[0.0, 1.0]);
 
     // Somber Mochi Cats standing behind the wooden courtroom gallery railing
     let male_cat = render_cat(&CatSpec {
@@ -231,7 +231,7 @@ fn build_shot08_court_sp3(sf: f64, fps: f64) -> SceneFrame {
 
     let mut hud = String::with_capacity(2048);
     hud.push_str("<g>");
-    if sf >= 35.0 {
+    if sf >= 38.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,195) scale({date_pop:.4})">
@@ -241,7 +241,7 @@ fn build_shot08_court_sp3(sf: f64, fps: f64) -> SceneFrame {
 "##
         );
     }
-    if sf >= 110.0 {
+    if sf >= 118.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,470) rotate(-6) scale({stamp_scale:.4})" opacity="{stamp_op:.3}">
@@ -271,19 +271,19 @@ fn build_shot08_court_sp3(sf: f64, fps: f64) -> SceneFrame {
     }
 }
 
-/// Shot 09 (local 0..369, 12.3s): Roadside Posko — Stalled Compensation & Growing Bailout Debt Chart (Rp773 M -> >Rp2 T)
+/// Shot 09 (local 0..443, 14.8s): Roadside Posko — Stalled Compensation & Growing Bailout Debt Chart (Rp773 M -> >Rp2 T)
 fn build_shot09_bailout_debt(sf: f64, fps: f64) -> SceneFrame {
     // Key local frames inside Shot 09:
-    // 107: negara menalangi 773 miliar rupiah
-    // 207..256: utang membengkak menembus 2 triliun rupiah -> belum juga dilunasi
-    let cam_zoom = interpolate(sf, &[0.0, 369.0], &[1.02, 1.10]);
-    let cam_pan_x = interpolate(sf, &[0.0, 369.0], &[-14.0, 14.0]);
-    let cam_pan_y = interpolate(sf, &[0.0, 369.0], &[8.0, -12.0]);
+    // 146: negara menalangi 773 miliar rupiah
+    // 245..312: utang membengkak menembus 2 triliun rupiah -> belum juga dilunasi
+    let cam_zoom = interpolate(sf, &[0.0, 443.0], &[1.02, 1.10]);
+    let cam_pan_x = interpolate(sf, &[0.0, 443.0], &[-14.0, 14.0]);
+    let cam_pan_y = interpolate(sf, &[0.0, 443.0], &[8.0, -12.0]);
 
-    let chart_pop = spring((sf - 92.0).max(0.0), fps, 13.0, 195.0, 1.0);
-    let bar1_h = interpolate(sf, &[95.0, 145.0], &[0.0, 115.0]);
-    let bar2_h = interpolate(sf, &[200.0, 265.0], &[0.0, 255.0]);
-    let unpaid_pop = spring((sf - 275.0).max(0.0), fps, 12.0, 210.0, 1.0);
+    let chart_pop = spring((sf - 125.0).max(0.0), fps, 13.0, 195.0, 1.0);
+    let bar1_h = interpolate(sf, &[130.0, 185.0], &[0.0, 115.0]);
+    let bar2_h = interpolate(sf, &[240.0, 315.0], &[0.0, 255.0]);
+    let unpaid_pop = spring((sf - 330.0).max(0.0), fps, 12.0, 210.0, 1.0);
 
     // Somber Mochi Cats waiting beside the empty muddy Posko shelter
     let male_cat = render_cat(&CatSpec {
@@ -332,7 +332,7 @@ fn build_shot09_bailout_debt(sf: f64, fps: f64) -> SceneFrame {
 
     let mut hud = String::with_capacity(2500);
     hud.push_str("<g>");
-    if sf >= 92.0 {
+    if sf >= 125.0 {
         let b1_y = 265.0 - bar1_h;
         let b2_y = 265.0 - bar2_h;
         let _ = write!(
@@ -351,7 +351,7 @@ fn build_shot09_bailout_debt(sf: f64, fps: f64) -> SceneFrame {
 "##,
             b1_lbl = b1_y - 16.0,
         );
-        if sf >= 200.0 {
+        if sf >= 240.0 {
             let _ = write!(
                 hud,
                 r##"    <!-- Bar 2: >Rp2 Triliun (+Bunga & Denda) -->
@@ -364,7 +364,7 @@ fn build_shot09_bailout_debt(sf: f64, fps: f64) -> SceneFrame {
         }
         hud.push_str("  </g>\n");
     }
-    if sf >= 275.0 {
+    if sf >= 330.0 {
         let _ = write!(
             hud,
             r##"  <g transform="translate(540,685) rotate(-1.5) scale({unpaid_pop:.4})">
