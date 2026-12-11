@@ -4,24 +4,34 @@ use crate::scenes::{CameraTransform, SceneFrame, FONT_FAMILY, INK, YELLOW};
 use std::f64::consts::PI;
 use std::fmt::Write;
 
-/// Act 2: Hand-Painted Boiling Mud Volcano Panorama + Living Volumetric Steam/Ripples + Mochi Cats on Embankment
+/// Act 2 (local 0..746): Luapan Tak Terkendali (2006–2007)
+/// Tol Surabaya–Gempol putus -> 3 Kecamatan (Porong, Tanggulangin, Jabon) -> 23 Sekolah -> 60.000+ Warga & >20 Korban
 pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
-    let cam_zoom = interpolate(local_frame, &[0.0, 320.0, 585.0], &[1.02, 1.09, 1.15]);
-    let cam_pan_y = interpolate(local_frame, &[0.0, 585.0], &[18.0, -24.0]);
+    // Key spoken local frames inside Act 2:
+    // 112: Tol Surabaya Gempol
+    // 148: Tiga kecamatan (Porong, Tanggulangin, Jabon)
+    // 455: dua puluh tiga sekolah
+    // 511: enam puluh ribu warga -> lebih dari dua puluh nyawa melayang
+
+    let cam_zoom = interpolate(local_frame, &[0.0, 380.0, 746.0], &[1.02, 1.09, 1.15]);
+    let cam_pan_y = interpolate(local_frame, &[0.0, 746.0], &[18.0, -24.0]);
     let shake_amp = interpolate(
         local_frame,
-        &[0.0, 220.0, 340.0, 585.0],
-        &[1.2, 4.0, 8.5, 10.0],
+        &[0.0, 260.0, 500.0, 746.0],
+        &[1.2, 4.5, 8.5, 9.5],
     );
     let shake_x = (local_frame * 1.9).sin() * shake_amp;
     let shake_y = (local_frame * 2.5).cos() * shake_amp * 0.7;
 
-    let heat_glow = interpolate(local_frame, &[355.0, 420.0], &[0.12, 0.72]);
-    let temp_pop = spring((local_frame - 385.0).max(0.0), fps, 12.0, 200.0, 1.0);
-    let vol_pop = spring((local_frame - 485.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let heat_glow = interpolate(local_frame, &[120.0, 460.0], &[0.16, 0.70]);
 
-    // Male & Female Mochi Cats standing directly on the painted foreground earthen embankment (y ~ 1630, clear below captions!)
-    let cat_emotion = if local_frame > 360.0 {
+    let tol_pop = spring((local_frame - 98.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let kec_pop = spring((local_frame - 142.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let warga_pop = spring((local_frame - 498.0).max(0.0), fps, 12.0, 200.0, 1.0);
+    let sek_pop = spring((local_frame - 442.0).max(0.0), fps, 12.0, 200.0, 1.0);
+
+    // Male & Female Mochi Cat Villagers on the painted foreground dark embankment watching their village drown
+    let cat_emotion = if local_frame > 480.0 {
         CatEmotion::Shocked
     } else {
         CatEmotion::Worried
@@ -55,7 +65,6 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         rim_light: Some("#FFC278"),
     });
 
-    // Soft feathered rising steam wisps over the painted mud crater (x=540, y=910)
     let steam_wisps: [(f64, f64, f64); 6] = [
         (-85.0, 0.0, 145.0),
         (25.0, 16.0, 175.0),
@@ -65,7 +74,6 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         (-10.0, 80.0, 190.0),
     ];
 
-    // Subtle organic bursting bubbles right inside the painted caldera surface (y ~ 920)
     let bubbles: [(f64, f64, f64, f64); 5] = [
         (465.0, 915.0, 0.0, 26.0),
         (605.0, 938.0, 14.0, 30.0),
@@ -74,7 +82,6 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         (638.0, 912.0, 9.0, 20.0),
     ];
 
-    // Drifting glowing warm volcanic ash / embers
     let embers: [(f64, f64, f64); 7] = [
         (290.0, 740.0, 1.3),
         (470.0, 560.0, 1.6),
@@ -102,10 +109,7 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
     </radialGradient>
   </defs>
 
-  <!-- Living Heat Glow Over Painted Mud Caldera -->
   <ellipse cx="540" cy="915" rx="345" ry="135" fill="url(#s2CraterHeat)" opacity="{heat_glow:.3}"/>
-
-  <!-- Organic Expanding Ripples on the Painted Mud Pool -->
 "##
     );
 
@@ -121,7 +125,6 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // Subtle painterly mud bubbles popping inside caldera
     for (bx, by, phase, max_r) in bubbles {
         let t = ((local_frame + phase) % 42.0) / 42.0;
         let r = if t < 0.72 {
@@ -158,7 +161,6 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         }
     }
 
-    // Soft Feathered Volumetric Rising Steam Wisps (NO hard outlines!)
     for (idx, (sx, delay, size)) in steam_wisps.iter().enumerate() {
         let cycle = ((local_frame + delay) % 96.0) / 96.0;
         let y = interpolate(cycle, &[0.0, 1.0], &[900.0, 175.0]);
@@ -177,7 +179,6 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // Rising glowing heat motes
     for (idx, (ex, ey, sp)) in embers.iter().enumerate() {
         let cycle = ((local_frame * sp + idx as f64 * 27.0) % 160.0) / 160.0;
         let y = ey - cycle * 280.0;
@@ -190,38 +191,66 @@ pub fn build_scene(local_frame: f64, fps: f64) -> SceneFrame {
         );
     }
 
-    // Grounded Mochi Cats standing directly on the painted foreground embankment
     world.push_str(&male_cat);
     world.push_str(&female_cat);
     world.push_str("</g>");
 
-    // HUD Layer: Big Bold Kinetic Yellow Callouts (cleanly in upper twilight sky)
-    let mut hud = String::with_capacity(2048);
+    // HUD Layer: Exact Factual Callouts for Act 2 (cleanly staged without overlapping!)
+    let mut hud = String::with_capacity(3000);
     hud.push_str("<g>");
-    if local_frame >= 385.0 {
+
+    // Beat A (local 98..455): Tol Surabaya-Gempol Putus + 3 Kecamatan
+    if (98.0..455.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[420.0, 455.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
-            r##"  <g transform="translate(1026,268) rotate(-2) scale({temp_pop:.4})">
-    <text x="0" y="10" text-anchor="end" fill="{INK}" opacity="0.78" font-family="{FONT_FAMILY}" font-weight="900" font-size="112" stroke="{INK}" stroke-width="16" stroke-linejoin="round">100°C</text>
-    <text x="0" y="0" text-anchor="end" fill="{YELLOW}" font-family="{FONT_FAMILY}" font-weight="900" font-size="112" stroke="{INK}" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill">100°C</text>
-    <rect x="-295" y="18" width="295" height="54" rx="16" fill="#D93B2B" stroke="{INK}" stroke-width="6"/>
-    <text x="-148" y="55" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_FAMILY}" font-weight="900" font-size="30" letter-spacing="1">SUHU MENDIDIH</text>
+            r##"  <g transform="translate(54,230) rotate(1.5) scale({tol_pop:.4})" opacity="{op:.3}">
+    <rect x="0" y="0" width="435" height="60" rx="16" fill="#D93B2B" stroke="{INK}" stroke-width="5.5"/>
+    <text x="217" y="40" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_FAMILY}" font-weight="900" font-size="26" letter-spacing="1">TOL SURABAYA–GEMPOL PUTUS</text>
   </g>
 "##
         );
     }
-    if local_frame >= 485.0 {
+    if (142.0..498.0).contains(&local_frame) {
+        let op = interpolate(local_frame, &[465.0, 498.0], &[1.0, 0.0]);
         let _ = write!(
             hud,
-            r##"  <g transform="translate(54,435) rotate(2) scale({vol_pop:.4})">
-    <text x="0" y="10" text-anchor="start" fill="{INK}" opacity="0.78" font-family="{FONT_FAMILY}" font-weight="900" font-size="88" stroke="{INK}" stroke-width="15" stroke-linejoin="round">100.000 m³</text>
-    <text x="0" y="0" text-anchor="start" fill="{YELLOW}" font-family="{FONT_FAMILY}" font-weight="900" font-size="88" stroke="{INK}" stroke-width="15" stroke-linejoin="round" paint-order="stroke fill">100.000 m³</text>
-    <rect x="0" y="18" width="248" height="52" rx="14" fill="{INK}" stroke="{YELLOW}" stroke-width="5"/>
-    <text x="124" y="54" text-anchor="middle" fill="{YELLOW}" font-family="{FONT_FAMILY}" font-weight="900" font-size="30" letter-spacing="1.2">SETIAP HARI</text>
+            r##"  <g transform="translate(1026,385) rotate(-1.5) scale({kec_pop:.4})" opacity="{op:.3}">
+    <text x="0" y="10" text-anchor="end" fill="{INK}" opacity="0.8" font-family="{FONT_FAMILY}" font-weight="900" font-size="82" stroke="{INK}" stroke-width="15" stroke-linejoin="round">3 KECAMATAN</text>
+    <text x="0" y="0" text-anchor="end" fill="{YELLOW}" font-family="{FONT_FAMILY}" font-weight="900" font-size="82" stroke="{INK}" stroke-width="15" stroke-linejoin="round" paint-order="stroke fill">3 KECAMATAN</text>
+    <rect x="-460" y="18" width="460" height="48" rx="14" fill="{INK}" stroke="{YELLOW}" stroke-width="4.5"/>
+    <text x="-230" y="51" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_FAMILY}" font-weight="900" font-size="23" letter-spacing="1.2">PORONG • TANGGULANGIN • JABON</text>
   </g>
 "##
         );
     }
+
+    // Beat B (local 442..746): 23 Sekolah + 60.000+ Warga Kehilangan Rumah (>20 Korban Jiwa)
+    if local_frame >= 442.0 {
+        let _ = write!(
+            hud,
+            r##"  <g transform="translate(54,250) rotate(1.5) scale({sek_pop:.4})">
+    <text x="0" y="10" text-anchor="start" fill="{INK}" opacity="0.8" font-family="{FONT_FAMILY}" font-weight="900" font-size="76" stroke="{INK}" stroke-width="14" stroke-linejoin="round">23 SEKOLAH</text>
+    <text x="0" y="0" text-anchor="start" fill="{YELLOW}" font-family="{FONT_FAMILY}" font-weight="900" font-size="76" stroke="{INK}" stroke-width="14" stroke-linejoin="round" paint-order="stroke fill">23 SEKOLAH</text>
+    <rect x="0" y="16" width="320" height="46" rx="12" fill="{INK}" stroke="{YELLOW}" stroke-width="4.5"/>
+    <text x="160" y="48" text-anchor="middle" fill="{YELLOW}" font-family="{FONT_FAMILY}" font-weight="900" font-size="23">&amp; PABRIK TENGGELAM</text>
+  </g>
+"##
+        );
+    }
+    if local_frame >= 498.0 {
+        let _ = write!(
+            hud,
+            r##"  <g transform="translate(1026,455) rotate(-1.5) scale({warga_pop:.4})">
+    <text x="0" y="10" text-anchor="end" fill="{INK}" opacity="0.82" font-family="{FONT_FAMILY}" font-weight="900" font-size="84" stroke="{INK}" stroke-width="15" stroke-linejoin="round">60.000+ WARGA</text>
+    <text x="0" y="0" text-anchor="end" fill="{YELLOW}" font-family="{FONT_FAMILY}" font-weight="900" font-size="84" stroke="{INK}" stroke-width="15" stroke-linejoin="round" paint-order="stroke fill">60.000+ WARGA</text>
+    <rect x="-430" y="18" width="430" height="50" rx="14" fill="#D93B2B" stroke="{INK}" stroke-width="5"/>
+    <text x="-215" y="52" text-anchor="middle" fill="#FFFFFF" font-family="{FONT_FAMILY}" font-weight="900" font-size="24">KEHILANGAN RUMAH • &gt;20 KORBAN</text>
+  </g>
+"##
+        );
+    }
+
     hud.push_str("</g>");
 
     SceneFrame {

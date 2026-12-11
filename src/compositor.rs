@@ -74,10 +74,10 @@ pub fn build_frame_layers(cues: &StoryCues, frame: u32) -> FrameLayers {
     hud_svg_doc.push_str(&scene.hud_svg);
 
     // 1-Word Viral Pop Caption (positioned cleanly in Reels safe zone without colliding with cats)
-    // Scene 1: y=1605 (well below cats on dirt path); Scene 2: y=1455 (above embankment cats); Scene 3/4: y=1515
+    // Act 1 (drilling cutaway): y=1515; Act 2 & 3 (cats on lower bank y~1645): y=1455; Act 4 (cats on y~1350): y=1525
     let caption_base_y = match scene.bg_index {
-        0 => 1605.0,
-        1 => 1455.0,
+        1 | 2 => 1455.0,
+        3 => 1525.0,
         _ => 1515.0,
     };
     if let Some(word) = cues.active_word(frame) {

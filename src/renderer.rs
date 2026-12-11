@@ -13,10 +13,10 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 
 const BG_FILES: [&str; 4] = [
-    "assets/bg_s1_porong_morning.png",
-    "assets/bg_s2_mud_volcano.png",
-    "assets/bg_s3_geology_cutaway.png",
-    "assets/bg_s4_sunken_dusk.png",
+    "assets/bg_s3_geology_cutaway.png", // Act 1: Pengeboran Sumur Banjar Panji-1 (Maret–29 Mei 2006)
+    "assets/bg_s2_mud_volcano.png",     // Act 2: Luapan Lumpur Menenggelamkan 3 Kecamatan & 60.000+ Warga
+    "assets/bg_s3_aftermath_law.png",   // Act 3: Tol Putus, Fakta Nature Geoscience, SP3 & Utang Negara
+    "assets/bg_s4_sunken_dusk.png",     // Act 4: Genap 20 Tahun (29 Mei 2026) — Luka Sidoarjo & Litium
 ];
 
 pub struct RenderEngine {
@@ -289,12 +289,14 @@ fn mix_three_audio_tracks(
     let sfx = decode_audio_stereo_48k(ffmpeg, sfx_path)?;
 
     let mut mixed_i16 = Vec::with_capacity(total_interleaved);
+    let swell_start = (total_frames as f64 - 90.0).max(0.0);
+    let swell_peak = (total_frames as f64 - 45.0).max(swell_start + 1.0);
     for frame_sample in 0..total_samples_per_ch {
         let video_frame = (frame_sample as f64 / sr as f64) * (fps as f64);
-        let cur_bgm_vol = if video_frame > 2310.0 {
+        let cur_bgm_vol = if video_frame > swell_start {
             interpolate(
                 video_frame,
-                &[2310.0, 2350.0, total_frames as f64],
+                &[swell_start, swell_peak, total_frames as f64],
                 &[bgm_vol as f64, (bgm_vol * 1.25) as f64, 0.0],
             ) as f32
         } else {

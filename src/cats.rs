@@ -11,6 +11,7 @@ pub enum CatGender {
     Kitten,
 }
 
+#[allow(dead_code)]
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum CatEmotion {
     Peaceful,
@@ -19,6 +20,7 @@ pub enum CatEmotion {
     Emotional,
 }
 
+#[allow(dead_code)]
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum CatAccessory {
     None,

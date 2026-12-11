@@ -1,1129 +1,2308 @@
 {
   "voice": "gemini:Aoede",
   "fps": 30,
-  "durationSec": 79.621,
-  "durationInFrames": 2389,
+  "durationSec": 133.491,
+  "durationInFrames": 4005,
   "audioFile": "lapindo-vo.mp3",
   "bgmFile": "lapindo-bgm.mp3",
   "sfxFile": "lapindo-sfx.mp3",
-  "speechIslandsCount": 29,
+  "speechIslandsCount": 49,
   "scenes": [
     {
       "index": 0,
-      "id": "village_morning",
-      "title": "29 Mei 2006 — Porong, Sidoarjo",
+      "id": "drilling_bjp1",
+      "title": "Sumur Banjar Panji-1 (Maret–29 Mei 2006)",
       "startSec": 0.0,
-      "endSec": 15.393,
+      "endSec": 42.653,
       "startFrame": 0,
-      "endFrame": 462
+      "endFrame": 1280
     },
     {
       "index": 1,
-      "id": "mud_crater",
-      "title": "Semburan Tak Berhenti",
-      "startSec": 15.393,
-      "endSec": 34.915,
-      "startFrame": 462,
-      "endFrame": 1047
+      "id": "submerged_districts",
+      "title": "3 Kecamatan & 60.000+ Warga Tenggelam (2006–2007)",
+      "startSec": 42.653,
+      "endSec": 67.526,
+      "startFrame": 1280,
+      "endFrame": 2026
     },
     {
       "index": 2,
-      "id": "geology_cross_section",
-      "title": "Tekanan 2.800 Meter",
-      "startSec": 34.915,
-      "endSec": 52.455,
-      "startFrame": 1047,
-      "endFrame": 1574
+      "id": "law_and_bailout",
+      "title": "Fakta Ilmiah, SP3 & Utang Negara (2007–2019)",
+      "startSec": 67.526,
+      "endSec": 103.817,
+      "startFrame": 2026,
+      "endFrame": 3115
     },
     {
       "index": 3,
-      "id": "sunken_village",
-      "title": "Hampir 20 Tahun Mengalir",
-      "startSec": 52.455,
-      "endSec": 79.621,
-      "startFrame": 1574,
-      "endFrame": 2389
+      "id": "two_decades_2026",
+      "title": "20 Tahun Berlalu: Luka Sidoarjo (29 Mei 2026)",
+      "startSec": 103.817,
+      "endSec": 133.491,
+      "startFrame": 3115,
+      "endFrame": 4005
     }
   ],
   "words": [
     {
-      "word": "Dua",
+      "word": "Tragedi",
       "sceneIndex": 0,
-      "startSec": 0.49,
-      "endSec": 0.766,
-      "startFrame": 15,
-      "endFrame": 23,
+      "startSec": 0.22,
+      "endSec": 0.709,
+      "startFrame": 7,
+      "endFrame": 21,
       "highlight": false
     },
     {
-      "word": "puluh",
+      "word": "Lumpur",
       "sceneIndex": 0,
-      "startSec": 0.766,
-      "endSec": 1.101,
-      "startFrame": 23,
-      "endFrame": 33,
-      "highlight": false
-    },
-    {
-      "word": "sembilan",
-      "sceneIndex": 0,
-      "startSec": 1.101,
-      "endSec": 1.616,
-      "startFrame": 33,
-      "endFrame": 48,
-      "highlight": false
-    },
-    {
-      "word": "Mei",
-      "sceneIndex": 0,
-      "startSec": 1.616,
-      "endSec": 1.893,
-      "startFrame": 48,
-      "endFrame": 57,
+      "startSec": 0.709,
+      "endSec": 1.128,
+      "startFrame": 21,
+      "endFrame": 34,
       "highlight": true
     },
     {
-      "word": "dua",
+      "word": "Lapindo",
       "sceneIndex": 0,
-      "startSec": 1.893,
-      "endSec": 2.169,
-      "startFrame": 57,
-      "endFrame": 65,
+      "startSec": 1.128,
+      "endSec": 1.617,
+      "startFrame": 34,
+      "endFrame": 49,
+      "highlight": true
+    },
+    {
+      "word": "bukan",
+      "sceneIndex": 0,
+      "startSec": 1.617,
+      "endSec": 1.966,
+      "startFrame": 49,
+      "endFrame": 59,
       "highlight": false
     },
     {
-      "word": "ribu",
+      "word": "sekadar",
       "sceneIndex": 0,
-      "startSec": 2.169,
-      "endSec": 2.474,
-      "startFrame": 65,
-      "endFrame": 74,
+      "startSec": 1.966,
+      "endSec": 3.215,
+      "startFrame": 59,
+      "endFrame": 96,
       "highlight": false
     },
     {
-      "word": "enam",
+      "word": "bencana",
       "sceneIndex": 0,
-      "startSec": 2.474,
-      "endSec": 3.689,
-      "startFrame": 74,
+      "startSec": 3.215,
+      "endSec": 3.704,
+      "startFrame": 96,
       "endFrame": 111,
       "highlight": false
     },
     {
-      "word": "Pagi",
+      "word": "alam",
       "sceneIndex": 0,
-      "startSec": 3.689,
-      "endSec": 3.994,
+      "startSec": 3.704,
+      "endSec": 3.984,
       "startFrame": 111,
       "endFrame": 120,
       "highlight": false
     },
     {
+      "word": "biasa",
+      "sceneIndex": 0,
+      "startSec": 3.984,
+      "endSec": 4.333,
+      "startFrame": 120,
+      "endFrame": 130,
+      "highlight": false
+    },
+    {
+      "word": "Semuanya",
+      "sceneIndex": 0,
+      "startSec": 4.333,
+      "endSec": 4.892,
+      "startFrame": 130,
+      "endFrame": 147,
+      "highlight": false
+    },
+    {
+      "word": "bermula",
+      "sceneIndex": 0,
+      "startSec": 4.892,
+      "endSec": 6.541,
+      "startFrame": 147,
+      "endFrame": 196,
+      "highlight": false
+    },
+    {
+      "word": "pada",
+      "sceneIndex": 0,
+      "startSec": 6.541,
+      "endSec": 6.82,
+      "startFrame": 196,
+      "endFrame": 205,
+      "highlight": false
+    },
+    {
+      "word": "Maret",
+      "sceneIndex": 0,
+      "startSec": 6.82,
+      "endSec": 7.169,
+      "startFrame": 205,
+      "endFrame": 215,
+      "highlight": false
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 0,
+      "startSec": 7.169,
+      "endSec": 7.379,
+      "startFrame": 215,
+      "endFrame": 221,
+      "highlight": true
+    },
+    {
+      "word": "ribu",
+      "sceneIndex": 0,
+      "startSec": 7.379,
+      "endSec": 7.658,
+      "startFrame": 221,
+      "endFrame": 230,
+      "highlight": true
+    },
+    {
+      "word": "enam",
+      "sceneIndex": 0,
+      "startSec": 7.658,
+      "endSec": 7.938,
+      "startFrame": 230,
+      "endFrame": 238,
+      "highlight": true
+    },
+    {
+      "word": "saat",
+      "sceneIndex": 0,
+      "startSec": 7.938,
+      "endSec": 8.377,
+      "startFrame": 238,
+      "endFrame": 251,
+      "highlight": false
+    },
+    {
+      "word": "PT",
+      "sceneIndex": 0,
+      "startSec": 8.377,
+      "endSec": 8.517,
+      "startFrame": 251,
+      "endFrame": 256,
+      "highlight": false
+    },
+    {
+      "word": "Lapindo",
+      "sceneIndex": 0,
+      "startSec": 8.517,
+      "endSec": 9.006,
+      "startFrame": 256,
+      "endFrame": 270,
+      "highlight": true
+    },
+    {
+      "word": "Brantas",
+      "sceneIndex": 0,
+      "startSec": 9.006,
+      "endSec": 10.415,
+      "startFrame": 270,
+      "endFrame": 312,
+      "highlight": false
+    },
+    {
+      "word": "mengebor",
+      "sceneIndex": 0,
+      "startSec": 10.415,
+      "endSec": 10.974,
+      "startFrame": 312,
+      "endFrame": 329,
+      "highlight": false
+    },
+    {
+      "word": "sumur",
+      "sceneIndex": 0,
+      "startSec": 10.974,
+      "endSec": 11.323,
+      "startFrame": 329,
+      "endFrame": 340,
+      "highlight": false
+    },
+    {
+      "word": "gas",
+      "sceneIndex": 0,
+      "startSec": 11.323,
+      "endSec": 11.533,
+      "startFrame": 340,
+      "endFrame": 346,
+      "highlight": true
+    },
+    {
+      "word": "Banjar",
+      "sceneIndex": 0,
+      "startSec": 11.533,
+      "endSec": 11.952,
+      "startFrame": 346,
+      "endFrame": 359,
+      "highlight": true
+    },
+    {
+      "word": "Panji",
+      "sceneIndex": 0,
+      "startSec": 11.952,
+      "endSec": 12.301,
+      "startFrame": 359,
+      "endFrame": 369,
+      "highlight": true
+    },
+    {
+      "word": "Satu",
+      "sceneIndex": 0,
+      "startSec": 12.301,
+      "endSec": 12.58,
+      "startFrame": 369,
+      "endFrame": 377,
+      "highlight": false
+    },
+    {
       "word": "di",
       "sceneIndex": 0,
-      "startSec": 3.994,
-      "endSec": 4.147,
-      "startFrame": 120,
-      "endFrame": 124,
+      "startSec": 12.58,
+      "endSec": 12.72,
+      "startFrame": 377,
+      "endFrame": 382,
       "highlight": false
     },
     {
       "word": "Porong",
       "sceneIndex": 0,
-      "startSec": 4.147,
-      "endSec": 5.035,
-      "startFrame": 124,
-      "endFrame": 151,
+      "startSec": 12.72,
+      "endSec": 13.139,
+      "startFrame": 382,
+      "endFrame": 394,
       "highlight": true
     },
     {
       "word": "Sidoarjo",
       "sceneIndex": 0,
-      "startSec": 5.035,
-      "endSec": 6.37,
-      "startFrame": 151,
-      "endFrame": 191,
+      "startSec": 13.139,
+      "endSec": 13.698,
+      "startFrame": 394,
+      "endFrame": 411,
+      "highlight": false
+    },
+    {
+      "word": "Meski",
+      "sceneIndex": 0,
+      "startSec": 13.698,
+      "endSec": 14.047,
+      "startFrame": 411,
+      "endFrame": 421,
+      "highlight": false
+    },
+    {
+      "word": "sudah",
+      "sceneIndex": 0,
+      "startSec": 14.047,
+      "endSec": 14.397,
+      "startFrame": 421,
+      "endFrame": 432,
+      "highlight": false
+    },
+    {
+      "word": "diperingatkan",
+      "sceneIndex": 0,
+      "startSec": 14.397,
+      "endSec": 16.005,
+      "startFrame": 432,
+      "endFrame": 480,
+      "highlight": false
+    },
+    {
+      "word": "untuk",
+      "sceneIndex": 0,
+      "startSec": 16.005,
+      "endSec": 16.354,
+      "startFrame": 480,
+      "endFrame": 491,
+      "highlight": false
+    },
+    {
+      "word": "memasang",
+      "sceneIndex": 0,
+      "startSec": 16.354,
+      "endSec": 18.153,
+      "startFrame": 491,
+      "endFrame": 545,
+      "highlight": false
+    },
+    {
+      "word": "pipa",
+      "sceneIndex": 0,
+      "startSec": 18.153,
+      "endSec": 18.432,
+      "startFrame": 545,
+      "endFrame": 553,
+      "highlight": false
+    },
+    {
+      "word": "pengaman",
+      "sceneIndex": 0,
+      "startSec": 18.432,
+      "endSec": 18.991,
+      "startFrame": 553,
+      "endFrame": 570,
+      "highlight": false
+    },
+    {
+      "word": "casing",
+      "sceneIndex": 0,
+      "startSec": 18.991,
+      "endSec": 19.41,
+      "startFrame": 570,
+      "endFrame": 582,
       "highlight": true
-    },
-    {
-      "word": "awalnya",
-      "sceneIndex": 0,
-      "startSec": 6.37,
-      "endSec": 6.857,
-      "startFrame": 191,
-      "endFrame": 206,
-      "highlight": false
-    },
-    {
-      "word": "terasa",
-      "sceneIndex": 0,
-      "startSec": 6.857,
-      "endSec": 7.315,
-      "startFrame": 206,
-      "endFrame": 219,
-      "highlight": false
-    },
-    {
-      "word": "biasa",
-      "sceneIndex": 0,
-      "startSec": 7.315,
-      "endSec": 7.744,
-      "startFrame": 219,
-      "endFrame": 232,
-      "highlight": false
-    },
-    {
-      "word": "saja",
-      "sceneIndex": 0,
-      "startSec": 7.744,
-      "endSec": 8.999,
-      "startFrame": 232,
-      "endFrame": 270,
-      "highlight": false
-    },
-    {
-      "word": "Sampai",
-      "sceneIndex": 0,
-      "startSec": 8.999,
-      "endSec": 9.456,
-      "startFrame": 270,
-      "endFrame": 284,
-      "highlight": false
-    },
-    {
-      "word": "tiba-tiba",
-      "sceneIndex": 0,
-      "startSec": 9.456,
-      "endSec": 10.681,
-      "startFrame": 284,
-      "endFrame": 320,
-      "highlight": false
-    },
-    {
-      "word": "sawah",
-      "sceneIndex": 0,
-      "startSec": 10.681,
-      "endSec": 11.015,
-      "startFrame": 320,
-      "endFrame": 330,
-      "highlight": false
     },
     {
       "word": "di",
       "sceneIndex": 0,
-      "startSec": 11.015,
-      "endSec": 11.167,
-      "startFrame": 330,
-      "endFrame": 335,
+      "startSec": 19.41,
+      "endSec": 19.55,
+      "startFrame": 582,
+      "endFrame": 586,
       "highlight": false
     },
     {
-      "word": "pinggir",
+      "word": "kedalaman",
       "sceneIndex": 0,
-      "startSec": 11.167,
-      "endSec": 11.559,
-      "startFrame": 335,
-      "endFrame": 347,
+      "startSec": 19.55,
+      "endSec": 20.179,
+      "startFrame": 586,
+      "endFrame": 605,
       "highlight": false
     },
     {
-      "word": "kampung",
+      "word": "delapan",
       "sceneIndex": 0,
-      "startSec": 11.559,
-      "endSec": 11.951,
-      "startFrame": 347,
-      "endFrame": 359,
+      "startSec": 20.179,
+      "endSec": 20.668,
+      "startFrame": 605,
+      "endFrame": 620,
       "highlight": false
     },
     {
-      "word": "mulai",
+      "word": "ribu",
       "sceneIndex": 0,
-      "startSec": 11.951,
-      "endSec": 12.38,
-      "startFrame": 359,
-      "endFrame": 371,
-      "highlight": false
-    },
-    {
-      "word": "retak",
-      "sceneIndex": 0,
-      "startSec": 12.38,
-      "endSec": 13.739,
-      "startFrame": 371,
-      "endFrame": 412,
+      "startSec": 20.668,
+      "endSec": 20.947,
+      "startFrame": 620,
+      "endFrame": 628,
       "highlight": true
     },
     {
-      "word": "dan",
+      "word": "lima",
       "sceneIndex": 0,
-      "startSec": 13.739,
-      "endSec": 13.921,
-      "startFrame": 412,
-      "endFrame": 418,
+      "startSec": 20.947,
+      "endSec": 21.546,
+      "startFrame": 628,
+      "endFrame": 646,
       "highlight": false
     },
     {
-      "word": "menyemburkan",
+      "word": "ratus",
       "sceneIndex": 0,
-      "startSec": 13.921,
-      "endSec": 14.647,
-      "startFrame": 418,
-      "endFrame": 439,
+      "startSec": 21.546,
+      "endSec": 21.896,
+      "startFrame": 646,
+      "endFrame": 657,
       "highlight": false
+    },
+    {
+      "word": "kaki",
+      "sceneIndex": 0,
+      "startSec": 21.896,
+      "endSec": 22.175,
+      "startFrame": 657,
+      "endFrame": 665,
+      "highlight": false
+    },
+    {
+      "word": "pengeboran",
+      "sceneIndex": 0,
+      "startSec": 22.175,
+      "endSec": 22.874,
+      "startFrame": 665,
+      "endFrame": 686,
+      "highlight": true
+    },
+    {
+      "word": "tetap",
+      "sceneIndex": 0,
+      "startSec": 22.874,
+      "endSec": 23.223,
+      "startFrame": 686,
+      "endFrame": 697,
+      "highlight": false
+    },
+    {
+      "word": "dipaksa",
+      "sceneIndex": 0,
+      "startSec": 23.223,
+      "endSec": 23.712,
+      "startFrame": 697,
+      "endFrame": 711,
+      "highlight": false
+    },
+    {
+      "word": "menembus",
+      "sceneIndex": 0,
+      "startSec": 23.712,
+      "endSec": 25.191,
+      "startFrame": 711,
+      "endFrame": 756,
+      "highlight": false
+    },
+    {
+      "word": "sembilan",
+      "sceneIndex": 0,
+      "startSec": 25.191,
+      "endSec": 25.75,
+      "startFrame": 756,
+      "endFrame": 772,
+      "highlight": false
+    },
+    {
+      "word": "ribu",
+      "sceneIndex": 0,
+      "startSec": 25.75,
+      "endSec": 26.029,
+      "startFrame": 772,
+      "endFrame": 781,
+      "highlight": true
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 0,
+      "startSec": 26.029,
+      "endSec": 26.238,
+      "startFrame": 781,
+      "endFrame": 787,
+      "highlight": true
+    },
+    {
+      "word": "ratus",
+      "sceneIndex": 0,
+      "startSec": 26.238,
+      "endSec": 26.588,
+      "startFrame": 787,
+      "endFrame": 798,
+      "highlight": false
+    },
+    {
+      "word": "sembilan",
+      "sceneIndex": 0,
+      "startSec": 26.588,
+      "endSec": 27.147,
+      "startFrame": 798,
+      "endFrame": 814,
+      "highlight": false
+    },
+    {
+      "word": "puluh",
+      "sceneIndex": 0,
+      "startSec": 27.147,
+      "endSec": 27.496,
+      "startFrame": 814,
+      "endFrame": 825,
+      "highlight": true
+    },
+    {
+      "word": "tujuh",
+      "sceneIndex": 0,
+      "startSec": 27.496,
+      "endSec": 27.845,
+      "startFrame": 825,
+      "endFrame": 835,
+      "highlight": false
+    },
+    {
+      "word": "kaki",
+      "sceneIndex": 0,
+      "startSec": 27.845,
+      "endSec": 28.125,
+      "startFrame": 835,
+      "endFrame": 844,
+      "highlight": false
+    },
+    {
+      "word": "tanpa",
+      "sceneIndex": 0,
+      "startSec": 28.125,
+      "endSec": 28.474,
+      "startFrame": 844,
+      "endFrame": 854,
+      "highlight": false
+    },
+    {
+      "word": "pelindung",
+      "sceneIndex": 0,
+      "startSec": 28.474,
+      "endSec": 29.103,
+      "startFrame": 854,
+      "endFrame": 873,
+      "highlight": true
+    },
+    {
+      "word": "Akibatnya",
+      "sceneIndex": 0,
+      "startSec": 29.103,
+      "endSec": 29.991,
+      "startFrame": 873,
+      "endFrame": 900,
+      "highlight": false
+    },
+    {
+      "word": "terjadi",
+      "sceneIndex": 0,
+      "startSec": 29.991,
+      "endSec": 31.62,
+      "startFrame": 900,
+      "endFrame": 949,
+      "highlight": false
+    },
+    {
+      "word": "letupan",
+      "sceneIndex": 0,
+      "startSec": 31.62,
+      "endSec": 32.109,
+      "startFrame": 949,
+      "endFrame": 963,
+      "highlight": true
+    },
+    {
+      "word": "gas",
+      "sceneIndex": 0,
+      "startSec": 32.109,
+      "endSec": 32.319,
+      "startFrame": 963,
+      "endFrame": 970,
+      "highlight": true
+    },
+    {
+      "word": "bawah",
+      "sceneIndex": 0,
+      "startSec": 32.319,
+      "endSec": 33.268,
+      "startFrame": 970,
+      "endFrame": 998,
+      "highlight": false
+    },
+    {
+      "word": "tanah",
+      "sceneIndex": 0,
+      "startSec": 33.268,
+      "endSec": 33.617,
+      "startFrame": 998,
+      "endFrame": 1009,
+      "highlight": true
+    },
+    {
+      "word": "Tepat",
+      "sceneIndex": 0,
+      "startSec": 33.617,
+      "endSec": 33.967,
+      "startFrame": 1009,
+      "endFrame": 1019,
+      "highlight": false
+    },
+    {
+      "word": "malam",
+      "sceneIndex": 0,
+      "startSec": 33.967,
+      "endSec": 34.316,
+      "startFrame": 1019,
+      "endFrame": 1029,
+      "highlight": false
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 0,
+      "startSec": 34.316,
+      "endSec": 34.525,
+      "startFrame": 1029,
+      "endFrame": 1036,
+      "highlight": true
+    },
+    {
+      "word": "puluh",
+      "sceneIndex": 0,
+      "startSec": 34.525,
+      "endSec": 36.015,
+      "startFrame": 1036,
+      "endFrame": 1080,
+      "highlight": true
+    },
+    {
+      "word": "sembilan",
+      "sceneIndex": 0,
+      "startSec": 36.015,
+      "endSec": 36.573,
+      "startFrame": 1080,
+      "endFrame": 1097,
+      "highlight": false
+    },
+    {
+      "word": "Mei",
+      "sceneIndex": 0,
+      "startSec": 36.573,
+      "endSec": 36.783,
+      "startFrame": 1097,
+      "endFrame": 1103,
+      "highlight": true
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 0,
+      "startSec": 36.783,
+      "endSec": 36.993,
+      "startFrame": 1103,
+      "endFrame": 1110,
+      "highlight": true
+    },
+    {
+      "word": "ribu",
+      "sceneIndex": 0,
+      "startSec": 36.993,
+      "endSec": 37.272,
+      "startFrame": 1110,
+      "endFrame": 1118,
+      "highlight": true
+    },
+    {
+      "word": "enam",
+      "sceneIndex": 0,
+      "startSec": 37.272,
+      "endSec": 37.551,
+      "startFrame": 1118,
+      "endFrame": 1127,
+      "highlight": true
     },
     {
       "word": "lumpur",
       "sceneIndex": 0,
-      "startSec": 14.647,
-      "endSec": 15.01,
-      "startFrame": 439,
-      "endFrame": 450,
+      "startSec": 37.551,
+      "endSec": 38.131,
+      "startFrame": 1127,
+      "endFrame": 1144,
       "highlight": true
     },
     {
       "word": "panas",
       "sceneIndex": 0,
-      "startSec": 15.01,
-      "endSec": 15.393,
-      "startFrame": 450,
-      "endFrame": 462,
+      "startSec": 38.131,
+      "endSec": 38.48,
+      "startFrame": 1144,
+      "endFrame": 1154,
       "highlight": true
     },
     {
-      "word": "Awalnya",
-      "sceneIndex": 1,
-      "startSec": 15.393,
-      "endSec": 17.385,
-      "startFrame": 462,
-      "endFrame": 522,
+      "word": "pun",
+      "sceneIndex": 0,
+      "startSec": 38.48,
+      "endSec": 38.689,
+      "startFrame": 1154,
+      "endFrame": 1161,
       "highlight": false
     },
     {
-      "word": "warga",
-      "sceneIndex": 1,
-      "startSec": 17.385,
-      "endSec": 17.719,
-      "startFrame": 522,
-      "endFrame": 532,
-      "highlight": false
-    },
-    {
-      "word": "mengira",
-      "sceneIndex": 1,
-      "startSec": 17.719,
-      "endSec": 18.206,
-      "startFrame": 532,
-      "endFrame": 546,
-      "highlight": false
-    },
-    {
-      "word": "cuma",
-      "sceneIndex": 1,
-      "startSec": 18.206,
-      "endSec": 18.511,
-      "startFrame": 546,
-      "endFrame": 555,
-      "highlight": false
-    },
-    {
-      "word": "semburan",
-      "sceneIndex": 1,
-      "startSec": 18.511,
-      "endSec": 19.027,
-      "startFrame": 555,
-      "endFrame": 571,
-      "highlight": false
-    },
-    {
-      "word": "kecil",
-      "sceneIndex": 1,
-      "startSec": 19.027,
-      "endSec": 19.411,
-      "startFrame": 571,
-      "endFrame": 582,
+      "word": "menyembur",
+      "sceneIndex": 0,
+      "startSec": 38.689,
+      "endSec": 40.138,
+      "startFrame": 1161,
+      "endFrame": 1204,
       "highlight": true
-    },
-    {
-      "word": "Sehari",
-      "sceneIndex": 1,
-      "startSec": 19.411,
-      "endSec": 21.213,
-      "startFrame": 582,
-      "endFrame": 636,
-      "highlight": false
-    },
-    {
-      "word": "tak",
-      "sceneIndex": 1,
-      "startSec": 21.213,
-      "endSec": 21.395,
-      "startFrame": 636,
-      "endFrame": 642,
-      "highlight": false
-    },
-    {
-      "word": "berhenti",
-      "sceneIndex": 1,
-      "startSec": 21.395,
-      "endSec": 22.82,
-      "startFrame": 642,
-      "endFrame": 685,
-      "highlight": true
-    },
-    {
-      "word": "Sebulan",
-      "sceneIndex": 1,
-      "startSec": 22.82,
-      "endSec": 24.731,
-      "startFrame": 685,
-      "endFrame": 742,
-      "highlight": false
-    },
-    {
-      "word": "justru",
-      "sceneIndex": 1,
-      "startSec": 24.731,
-      "endSec": 25.914,
-      "startFrame": 742,
-      "endFrame": 777,
-      "highlight": false
-    },
-    {
-      "word": "makin",
-      "sceneIndex": 1,
-      "startSec": 25.914,
-      "endSec": 26.249,
-      "startFrame": 777,
-      "endFrame": 787,
-      "highlight": false
-    },
-    {
-      "word": "deras",
-      "sceneIndex": 1,
-      "startSec": 26.249,
-      "endSec": 26.632,
-      "startFrame": 787,
-      "endFrame": 799,
-      "highlight": true
-    },
-    {
-      "word": "Suhunya",
-      "sceneIndex": 1,
-      "startSec": 26.632,
-      "endSec": 28.519,
-      "startFrame": 799,
-      "endFrame": 856,
-      "highlight": false
     },
     {
       "word": "seratus",
-      "sceneIndex": 1,
-      "startSec": 28.519,
-      "endSec": 29.006,
-      "startFrame": 856,
-      "endFrame": 870,
-      "highlight": true
-    },
-    {
-      "word": "derajat",
-      "sceneIndex": 1,
-      "startSec": 29.006,
-      "endSec": 29.542,
-      "startFrame": 870,
-      "endFrame": 886,
-      "highlight": true
-    },
-    {
-      "word": "Volumenya",
-      "sceneIndex": 1,
-      "startSec": 29.542,
-      "endSec": 31.302,
-      "startFrame": 886,
-      "endFrame": 939,
+      "sceneIndex": 0,
+      "startSec": 40.138,
+      "endSec": 40.627,
+      "startFrame": 1204,
+      "endFrame": 1219,
       "highlight": false
     },
     {
-      "word": "menembus",
-      "sceneIndex": 1,
-      "startSec": 31.302,
-      "endSec": 31.817,
-      "startFrame": 939,
-      "endFrame": 955,
+      "word": "lima",
+      "sceneIndex": 0,
+      "startSec": 40.627,
+      "endSec": 40.906,
+      "startFrame": 1219,
+      "endFrame": 1227,
       "highlight": false
     },
     {
-      "word": "seratus",
-      "sceneIndex": 1,
-      "startSec": 31.817,
-      "endSec": 32.304,
-      "startFrame": 955,
-      "endFrame": 969,
-      "highlight": true
-    },
-    {
-      "word": "ribu",
-      "sceneIndex": 1,
-      "startSec": 32.304,
-      "endSec": 32.609,
-      "startFrame": 969,
-      "endFrame": 978,
+      "word": "puluh",
+      "sceneIndex": 0,
+      "startSec": 40.906,
+      "endSec": 41.256,
+      "startFrame": 1227,
+      "endFrame": 1238,
       "highlight": true
     },
     {
       "word": "meter",
+      "sceneIndex": 0,
+      "startSec": 41.256,
+      "endSec": 41.605,
+      "startFrame": 1238,
+      "endFrame": 1248,
+      "highlight": false
+    },
+    {
+      "word": "dari",
+      "sceneIndex": 0,
+      "startSec": 41.605,
+      "endSec": 41.884,
+      "startFrame": 1248,
+      "endFrame": 1257,
+      "highlight": false
+    },
+    {
+      "word": "lokasi",
+      "sceneIndex": 0,
+      "startSec": 41.884,
+      "endSec": 42.304,
+      "startFrame": 1257,
+      "endFrame": 1269,
+      "highlight": false
+    },
+    {
+      "word": "sumur",
+      "sceneIndex": 0,
+      "startSec": 42.304,
+      "endSec": 42.653,
+      "startFrame": 1269,
+      "endFrame": 1280,
+      "highlight": false
+    },
+    {
+      "word": "Semburan",
       "sceneIndex": 1,
-      "startSec": 32.609,
-      "endSec": 32.943,
-      "startFrame": 978,
-      "endFrame": 988,
+      "startSec": 42.653,
+      "endSec": 43.432,
+      "startFrame": 1280,
+      "endFrame": 1303,
       "highlight": false
     },
     {
-      "word": "kubik",
+      "word": "terus",
       "sceneIndex": 1,
-      "startSec": 32.943,
-      "endSec": 33.302,
-      "startFrame": 988,
-      "endFrame": 999,
+      "startSec": 43.432,
+      "endSec": 43.781,
+      "startFrame": 1303,
+      "endFrame": 1313,
       "highlight": false
     },
     {
-      "word": "setiap",
+      "word": "membesar",
       "sceneIndex": 1,
-      "startSec": 33.302,
-      "endSec": 34.56,
-      "startFrame": 999,
-      "endFrame": 1037,
-      "highlight": true
+      "startSec": 43.781,
+      "endSec": 45.5,
+      "startFrame": 1313,
+      "endFrame": 1365,
+      "highlight": false
     },
     {
-      "word": "hari",
+      "word": "hingga",
       "sceneIndex": 1,
-      "startSec": 34.56,
-      "endSec": 34.915,
-      "startFrame": 1037,
-      "endFrame": 1047,
-      "highlight": true
-    },
-    {
-      "word": "Di",
-      "sceneIndex": 2,
-      "startSec": 34.915,
-      "endSec": 35.068,
-      "startFrame": 1047,
-      "endFrame": 1052,
+      "startSec": 45.5,
+      "endSec": 45.919,
+      "startFrame": 1365,
+      "endFrame": 1378,
       "highlight": false
     },
     {
-      "word": "kedalaman",
-      "sceneIndex": 2,
-      "startSec": 35.068,
-      "endSec": 37.547,
-      "startFrame": 1052,
-      "endFrame": 1126,
-      "highlight": false
-    },
-    {
-      "word": "hampir",
-      "sceneIndex": 2,
-      "startSec": 37.547,
-      "endSec": 37.91,
-      "startFrame": 1126,
-      "endFrame": 1137,
-      "highlight": false
-    },
-    {
-      "word": "tiga",
-      "sceneIndex": 2,
-      "startSec": 37.91,
-      "endSec": 38.215,
-      "startFrame": 1137,
-      "endFrame": 1146,
-      "highlight": true
-    },
-    {
-      "word": "ribu",
-      "sceneIndex": 2,
-      "startSec": 38.215,
-      "endSec": 38.521,
-      "startFrame": 1146,
-      "endFrame": 1156,
-      "highlight": true
-    },
-    {
-      "word": "meter",
-      "sceneIndex": 2,
-      "startSec": 38.521,
-      "endSec": 38.88,
-      "startFrame": 1156,
-      "endFrame": 1166,
-      "highlight": true
-    },
-    {
-      "word": "tersimpan",
-      "sceneIndex": 2,
-      "startSec": 38.88,
-      "endSec": 40.604,
-      "startFrame": 1166,
-      "endFrame": 1218,
-      "highlight": false
-    },
-    {
-      "word": "lapisan",
-      "sceneIndex": 2,
-      "startSec": 40.604,
-      "endSec": 41.091,
-      "startFrame": 1218,
-      "endFrame": 1233,
-      "highlight": false
-    },
-    {
-      "word": "lumpur",
-      "sceneIndex": 2,
-      "startSec": 41.091,
-      "endSec": 41.454,
-      "startFrame": 1233,
-      "endFrame": 1244,
-      "highlight": false
-    },
-    {
-      "word": "purba",
-      "sceneIndex": 2,
-      "startSec": 41.454,
-      "endSec": 41.788,
-      "startFrame": 1244,
-      "endFrame": 1254,
-      "highlight": false
-    },
-    {
-      "word": "bertekanan",
-      "sceneIndex": 2,
-      "startSec": 41.788,
-      "endSec": 42.456,
-      "startFrame": 1254,
-      "endFrame": 1274,
-      "highlight": false
-    },
-    {
-      "word": "ekstrem",
-      "sceneIndex": 2,
-      "startSec": 42.456,
-      "endSec": 42.898,
-      "startFrame": 1274,
-      "endFrame": 1287,
-      "highlight": true
-    },
-    {
-      "word": "Saat",
-      "sceneIndex": 2,
-      "startSec": 42.898,
-      "endSec": 43.203,
-      "startFrame": 1287,
-      "endFrame": 1296,
-      "highlight": false
-    },
-    {
-      "word": "tekanan",
-      "sceneIndex": 2,
-      "startSec": 43.203,
-      "endSec": 44.99,
-      "startFrame": 1296,
-      "endFrame": 1350,
-      "highlight": false
-    },
-    {
-      "word": "itu",
-      "sceneIndex": 2,
-      "startSec": 44.99,
-      "endSec": 45.266,
-      "startFrame": 1350,
-      "endFrame": 1358,
-      "highlight": false
-    },
-    {
-      "word": "menemukan",
-      "sceneIndex": 2,
-      "startSec": 45.266,
-      "endSec": 45.906,
-      "startFrame": 1358,
-      "endFrame": 1377,
-      "highlight": false
-    },
-    {
-      "word": "celah",
-      "sceneIndex": 2,
-      "startSec": 45.906,
-      "endSec": 46.24,
-      "startFrame": 1377,
-      "endFrame": 1387,
-      "highlight": true
-    },
-    {
-      "word": "ke",
-      "sceneIndex": 2,
-      "startSec": 46.24,
-      "endSec": 46.393,
-      "startFrame": 1387,
+      "word": "memutus",
+      "sceneIndex": 1,
+      "startSec": 45.919,
+      "endSec": 46.408,
+      "startFrame": 1378,
       "endFrame": 1392,
       "highlight": false
     },
     {
-      "word": "permukaan",
-      "sceneIndex": 2,
-      "startSec": 46.393,
-      "endSec": 47.997,
+      "word": "Tol",
+      "sceneIndex": 1,
+      "startSec": 46.408,
+      "endSec": 46.617,
       "startFrame": 1392,
-      "endFrame": 1440,
-      "highlight": false
-    },
-    {
-      "word": "bumi",
-      "sceneIndex": 2,
-      "startSec": 47.997,
-      "endSec": 48.302,
-      "startFrame": 1440,
-      "endFrame": 1449,
-      "highlight": false
-    },
-    {
-      "word": "seperti",
-      "sceneIndex": 2,
-      "startSec": 48.302,
-      "endSec": 48.789,
-      "startFrame": 1449,
-      "endFrame": 1464,
-      "highlight": false
-    },
-    {
-      "word": "membuka",
-      "sceneIndex": 2,
-      "startSec": 48.789,
-      "endSec": 49.276,
-      "startFrame": 1464,
-      "endFrame": 1478,
-      "highlight": false
-    },
-    {
-      "word": "katup",
-      "sceneIndex": 2,
-      "startSec": 49.276,
-      "endSec": 49.61,
-      "startFrame": 1478,
-      "endFrame": 1488,
-      "highlight": false
-    },
-    {
-      "word": "raksasa",
-      "sceneIndex": 2,
-      "startSec": 49.61,
-      "endSec": 50.096,
-      "startFrame": 1488,
-      "endFrame": 1503,
+      "endFrame": 1399,
       "highlight": true
     },
     {
-      "word": "yang",
-      "sceneIndex": 2,
-      "startSec": 50.096,
-      "endSec": 51.127,
-      "startFrame": 1503,
-      "endFrame": 1534,
-      "highlight": false
-    },
-    {
-      "word": "tak",
-      "sceneIndex": 2,
-      "startSec": 51.127,
-      "endSec": 51.308,
-      "startFrame": 1534,
-      "endFrame": 1539,
-      "highlight": false
-    },
-    {
-      "word": "lagi",
-      "sceneIndex": 2,
-      "startSec": 51.308,
-      "endSec": 51.614,
-      "startFrame": 1539,
-      "endFrame": 1548,
-      "highlight": false
-    },
-    {
-      "word": "bisa",
-      "sceneIndex": 2,
-      "startSec": 51.614,
-      "endSec": 51.919,
-      "startFrame": 1548,
-      "endFrame": 1558,
-      "highlight": false
-    },
-    {
-      "word": "ditutup",
-      "sceneIndex": 2,
-      "startSec": 51.919,
-      "endSec": 52.455,
-      "startFrame": 1558,
-      "endFrame": 1574,
+      "word": "Surabaya",
+      "sceneIndex": 1,
+      "startSec": 46.617,
+      "endSec": 47.176,
+      "startFrame": 1399,
+      "endFrame": 1415,
       "highlight": true
     },
     {
-      "word": "Enam",
-      "sceneIndex": 3,
-      "startSec": 52.455,
-      "endSec": 54.201,
-      "startFrame": 1574,
-      "endFrame": 1626,
+      "word": "Gempol",
+      "sceneIndex": 1,
+      "startSec": 47.176,
+      "endSec": 47.595,
+      "startFrame": 1415,
+      "endFrame": 1428,
       "highlight": true
     },
     {
-      "word": "belas",
-      "sceneIndex": 3,
-      "startSec": 54.201,
-      "endSec": 54.535,
-      "startFrame": 1626,
-      "endFrame": 1636,
+      "word": "Tiga",
+      "sceneIndex": 1,
+      "startSec": 47.595,
+      "endSec": 47.875,
+      "startFrame": 1428,
+      "endFrame": 1436,
+      "highlight": false
+    },
+    {
+      "word": "kecamatan",
+      "sceneIndex": 1,
+      "startSec": 47.875,
+      "endSec": 48.503,
+      "startFrame": 1436,
+      "endFrame": 1455,
+      "highlight": false
+    },
+    {
+      "word": "yakni",
+      "sceneIndex": 1,
+      "startSec": 48.503,
+      "endSec": 48.853,
+      "startFrame": 1455,
+      "endFrame": 1466,
+      "highlight": false
+    },
+    {
+      "word": "Porong",
+      "sceneIndex": 1,
+      "startSec": 48.853,
+      "endSec": 50.272,
+      "startFrame": 1466,
+      "endFrame": 1508,
       "highlight": true
     },
     {
-      "word": "desa",
-      "sceneIndex": 3,
-      "startSec": 54.535,
-      "endSec": 54.84,
-      "startFrame": 1636,
-      "endFrame": 1645,
+      "word": "Tanggulangin",
+      "sceneIndex": 1,
+      "startSec": 50.272,
+      "endSec": 51.53,
+      "startFrame": 1508,
+      "endFrame": 1546,
+      "highlight": true
+    },
+    {
+      "word": "dan",
+      "sceneIndex": 1,
+      "startSec": 51.53,
+      "endSec": 51.74,
+      "startFrame": 1546,
+      "endFrame": 1552,
+      "highlight": false
+    },
+    {
+      "word": "Jabon",
+      "sceneIndex": 1,
+      "startSec": 51.74,
+      "endSec": 52.089,
+      "startFrame": 1552,
+      "endFrame": 1563,
       "highlight": true
     },
     {
       "word": "perlahan",
-      "sceneIndex": 3,
-      "startSec": 54.84,
-      "endSec": 55.356,
-      "startFrame": 1645,
-      "endFrame": 1661,
+      "sceneIndex": 1,
+      "startSec": 52.089,
+      "endSec": 53.008,
+      "startFrame": 1563,
+      "endFrame": 1590,
       "highlight": false
     },
     {
-      "word": "menghilang",
-      "sceneIndex": 3,
-      "startSec": 55.356,
-      "endSec": 55.979,
-      "startFrame": 1661,
-      "endFrame": 1679,
+      "word": "tenggelam",
+      "sceneIndex": 1,
+      "startSec": 53.008,
+      "endSec": 53.876,
+      "startFrame": 1590,
+      "endFrame": 1616,
       "highlight": true
     },
     {
-      "word": "Puluhan",
-      "sceneIndex": 3,
-      "startSec": 55.979,
-      "endSec": 57.585,
-      "startFrame": 1679,
-      "endFrame": 1728,
+      "word": "bersama",
+      "sceneIndex": 1,
+      "startSec": 53.876,
+      "endSec": 54.365,
+      "startFrame": 1616,
+      "endFrame": 1631,
       "highlight": false
     },
     {
-      "word": "ribu",
-      "sceneIndex": 3,
-      "startSec": 57.585,
-      "endSec": 57.891,
-      "startFrame": 1728,
-      "endFrame": 1737,
-      "highlight": false
-    },
-    {
-      "word": "warga",
-      "sceneIndex": 3,
-      "startSec": 57.891,
-      "endSec": 58.225,
-      "startFrame": 1737,
-      "endFrame": 1747,
-      "highlight": false
-    },
-    {
-      "word": "harus",
-      "sceneIndex": 3,
-      "startSec": 58.225,
-      "endSec": 58.559,
-      "startFrame": 1747,
-      "endFrame": 1757,
-      "highlight": false
-    },
-    {
-      "word": "meninggalkan",
-      "sceneIndex": 3,
-      "startSec": 58.559,
-      "endSec": 59.285,
-      "startFrame": 1757,
-      "endFrame": 1779,
+      "word": "pabrik",
+      "sceneIndex": 1,
+      "startSec": 54.365,
+      "endSec": 55.665,
+      "startFrame": 1631,
+      "endFrame": 1670,
       "highlight": false
     },
     {
       "word": "rumah",
-      "sceneIndex": 3,
-      "startSec": 59.285,
-      "endSec": 60.544,
-      "startFrame": 1779,
-      "endFrame": 1816,
+      "sceneIndex": 1,
+      "startSec": 55.665,
+      "endSec": 56.014,
+      "startFrame": 1670,
+      "endFrame": 1680,
+      "highlight": false
+    },
+    {
+      "word": "ibadah",
+      "sceneIndex": 1,
+      "startSec": 56.014,
+      "endSec": 56.433,
+      "startFrame": 1680,
+      "endFrame": 1693,
+      "highlight": false
+    },
+    {
+      "word": "dan",
+      "sceneIndex": 1,
+      "startSec": 56.433,
+      "endSec": 56.642,
+      "startFrame": 1693,
+      "endFrame": 1699,
+      "highlight": false
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 1,
+      "startSec": 56.642,
+      "endSec": 56.852,
+      "startFrame": 1699,
+      "endFrame": 1706,
       "highlight": true
     },
     {
+      "word": "puluh",
+      "sceneIndex": 1,
+      "startSec": 56.852,
+      "endSec": 57.821,
+      "startFrame": 1706,
+      "endFrame": 1735,
+      "highlight": true
+    },
+    {
+      "word": "tiga",
+      "sceneIndex": 1,
+      "startSec": 57.821,
+      "endSec": 58.101,
+      "startFrame": 1735,
+      "endFrame": 1743,
+      "highlight": false
+    },
+    {
+      "word": "sekolah",
+      "sceneIndex": 1,
+      "startSec": 58.101,
+      "endSec": 59.07,
+      "startFrame": 1743,
+      "endFrame": 1772,
+      "highlight": true
+    },
+    {
+      "word": "Lebih",
+      "sceneIndex": 1,
+      "startSec": 59.07,
+      "endSec": 59.419,
+      "startFrame": 1772,
+      "endFrame": 1783,
+      "highlight": false
+    },
+    {
+      "word": "dari",
+      "sceneIndex": 1,
+      "startSec": 59.419,
+      "endSec": 59.698,
+      "startFrame": 1783,
+      "endFrame": 1791,
+      "highlight": false
+    },
+    {
+      "word": "enam",
+      "sceneIndex": 1,
+      "startSec": 59.698,
+      "endSec": 59.978,
+      "startFrame": 1791,
+      "endFrame": 1799,
+      "highlight": true
+    },
+    {
+      "word": "puluh",
+      "sceneIndex": 1,
+      "startSec": 59.978,
+      "endSec": 60.327,
+      "startFrame": 1799,
+      "endFrame": 1810,
+      "highlight": true
+    },
+    {
+      "word": "ribu",
+      "sceneIndex": 1,
+      "startSec": 60.327,
+      "endSec": 61.806,
+      "startFrame": 1810,
+      "endFrame": 1854,
+      "highlight": true
+    },
+    {
+      "word": "warga",
+      "sceneIndex": 1,
+      "startSec": 61.806,
+      "endSec": 62.156,
+      "startFrame": 1854,
+      "endFrame": 1865,
+      "highlight": false
+    },
+    {
+      "word": "kehilangan",
+      "sceneIndex": 1,
+      "startSec": 62.156,
+      "endSec": 62.854,
+      "startFrame": 1865,
+      "endFrame": 1886,
+      "highlight": false
+    },
+    {
+      "word": "rumah",
+      "sceneIndex": 1,
+      "startSec": 62.854,
+      "endSec": 63.204,
+      "startFrame": 1886,
+      "endFrame": 1896,
+      "highlight": false
+    },
+    {
+      "word": "dan",
+      "sceneIndex": 1,
+      "startSec": 63.204,
+      "endSec": 63.413,
+      "startFrame": 1896,
+      "endFrame": 1902,
+      "highlight": false
+    },
+    {
+      "word": "mata",
+      "sceneIndex": 1,
+      "startSec": 63.413,
+      "endSec": 63.693,
+      "startFrame": 1902,
+      "endFrame": 1911,
+      "highlight": false
+    },
+    {
+      "word": "pencaharian",
+      "sceneIndex": 1,
+      "startSec": 63.693,
+      "endSec": 64.461,
+      "startFrame": 1911,
+      "endFrame": 1934,
+      "highlight": false
+    },
+    {
+      "word": "serta",
+      "sceneIndex": 1,
+      "startSec": 64.461,
+      "endSec": 64.81,
+      "startFrame": 1934,
+      "endFrame": 1944,
+      "highlight": false
+    },
+    {
+      "word": "lebih",
+      "sceneIndex": 1,
+      "startSec": 64.81,
+      "endSec": 65.159,
+      "startFrame": 1944,
+      "endFrame": 1955,
+      "highlight": false
+    },
+    {
+      "word": "dari",
+      "sceneIndex": 1,
+      "startSec": 65.159,
+      "endSec": 65.439,
+      "startFrame": 1955,
+      "endFrame": 1963,
+      "highlight": false
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 1,
+      "startSec": 65.439,
+      "endSec": 65.648,
+      "startFrame": 1963,
+      "endFrame": 1969,
+      "highlight": true
+    },
+    {
+      "word": "puluh",
+      "sceneIndex": 1,
+      "startSec": 65.648,
+      "endSec": 66.618,
+      "startFrame": 1969,
+      "endFrame": 1999,
+      "highlight": true
+    },
+    {
+      "word": "nyawa",
+      "sceneIndex": 1,
+      "startSec": 66.618,
+      "endSec": 66.967,
+      "startFrame": 1999,
+      "endFrame": 2009,
+      "highlight": true
+    },
+    {
+      "word": "melayang",
+      "sceneIndex": 1,
+      "startSec": 66.967,
+      "endSec": 67.526,
+      "startFrame": 2009,
+      "endFrame": 2026,
+      "highlight": false
+    },
+    {
+      "word": "Lapindo",
+      "sceneIndex": 2,
+      "startSec": 67.526,
+      "endSec": 68.015,
+      "startFrame": 2026,
+      "endFrame": 2040,
+      "highlight": true
+    },
+    {
+      "word": "sempat",
+      "sceneIndex": 2,
+      "startSec": 68.015,
+      "endSec": 68.434,
+      "startFrame": 2040,
+      "endFrame": 2053,
+      "highlight": false
+    },
+    {
+      "word": "mengklaim",
+      "sceneIndex": 2,
+      "startSec": 68.434,
+      "endSec": 70.323,
+      "startFrame": 2053,
+      "endFrame": 2110,
+      "highlight": false
+    },
+    {
+      "word": "pemicunya",
+      "sceneIndex": 2,
+      "startSec": 70.323,
+      "endSec": 70.951,
+      "startFrame": 2110,
+      "endFrame": 2129,
+      "highlight": false
+    },
+    {
+      "word": "adalah",
+      "sceneIndex": 2,
+      "startSec": 70.951,
+      "endSec": 71.37,
+      "startFrame": 2129,
+      "endFrame": 2141,
+      "highlight": false
+    },
+    {
+      "word": "gempa",
+      "sceneIndex": 2,
+      "startSec": 71.37,
+      "endSec": 71.72,
+      "startFrame": 2141,
+      "endFrame": 2152,
+      "highlight": false
+    },
+    {
+      "word": "Yogyakarta",
+      "sceneIndex": 2,
+      "startSec": 71.72,
+      "endSec": 72.418,
+      "startFrame": 2152,
+      "endFrame": 2173,
+      "highlight": false
+    },
+    {
+      "word": "Namun",
+      "sceneIndex": 2,
+      "startSec": 72.418,
+      "endSec": 72.767,
+      "startFrame": 2173,
+      "endFrame": 2183,
+      "highlight": false
+    },
+    {
+      "word": "mayoritas",
+      "sceneIndex": 2,
+      "startSec": 72.767,
+      "endSec": 73.396,
+      "startFrame": 2183,
+      "endFrame": 2202,
+      "highlight": false
+    },
+    {
+      "word": "ahli",
+      "sceneIndex": 2,
+      "startSec": 73.396,
+      "endSec": 73.676,
+      "startFrame": 2202,
+      "endFrame": 2210,
+      "highlight": false
+    },
+    {
+      "word": "geologi",
+      "sceneIndex": 2,
+      "startSec": 73.676,
+      "endSec": 74.965,
+      "startFrame": 2210,
+      "endFrame": 2249,
+      "highlight": false
+    },
+    {
+      "word": "dunia",
+      "sceneIndex": 2,
+      "startSec": 74.965,
+      "endSec": 75.314,
+      "startFrame": 2249,
+      "endFrame": 2259,
+      "highlight": false
+    },
+    {
+      "word": "dan",
+      "sceneIndex": 2,
+      "startSec": 75.314,
+      "endSec": 75.523,
+      "startFrame": 2259,
+      "endFrame": 2266,
+      "highlight": false
+    },
+    {
+      "word": "jurnal",
+      "sceneIndex": 2,
+      "startSec": 75.523,
+      "endSec": 75.943,
+      "startFrame": 2266,
+      "endFrame": 2278,
+      "highlight": false
+    },
+    {
+      "word": "Nature",
+      "sceneIndex": 2,
+      "startSec": 75.943,
+      "endSec": 76.362,
+      "startFrame": 2278,
+      "endFrame": 2291,
+      "highlight": true
+    },
+    {
+      "word": "Geoscience",
+      "sceneIndex": 2,
+      "startSec": 76.362,
+      "endSec": 77.3,
+      "startFrame": 2291,
+      "endFrame": 2319,
+      "highlight": true
+    },
+    {
+      "word": "menyimpulkan",
+      "sceneIndex": 2,
+      "startSec": 77.3,
+      "endSec": 78.138,
+      "startFrame": 2319,
+      "endFrame": 2344,
+      "highlight": false
+    },
+    {
+      "word": "pemicunya",
+      "sceneIndex": 2,
+      "startSec": 78.138,
+      "endSec": 78.767,
+      "startFrame": 2344,
+      "endFrame": 2363,
+      "highlight": false
+    },
+    {
+      "word": "adalah",
+      "sceneIndex": 2,
+      "startSec": 78.767,
+      "endSec": 79.726,
+      "startFrame": 2363,
+      "endFrame": 2392,
+      "highlight": false
+    },
+    {
+      "word": "kesalahan",
+      "sceneIndex": 2,
+      "startSec": 79.726,
+      "endSec": 80.355,
+      "startFrame": 2392,
+      "endFrame": 2411,
+      "highlight": true
+    },
+    {
+      "word": "teknis",
+      "sceneIndex": 2,
+      "startSec": 80.355,
+      "endSec": 80.774,
+      "startFrame": 2411,
+      "endFrame": 2423,
+      "highlight": true
+    },
+    {
+      "word": "pengeboran",
+      "sceneIndex": 2,
+      "startSec": 80.774,
+      "endSec": 81.473,
+      "startFrame": 2423,
+      "endFrame": 2444,
+      "highlight": true
+    },
+    {
+      "word": "Anehnya",
+      "sceneIndex": 2,
+      "startSec": 81.473,
+      "endSec": 81.962,
+      "startFrame": 2444,
+      "endFrame": 2459,
+      "highlight": false
+    },
+    {
+      "word": "pada",
+      "sceneIndex": 2,
+      "startSec": 81.962,
+      "endSec": 82.241,
+      "startFrame": 2459,
+      "endFrame": 2467,
+      "highlight": false
+    },
+    {
+      "word": "Agustus",
+      "sceneIndex": 2,
+      "startSec": 82.241,
+      "endSec": 82.73,
+      "startFrame": 2467,
+      "endFrame": 2482,
+      "highlight": false
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 2,
+      "startSec": 82.73,
+      "endSec": 84.039,
+      "startFrame": 2482,
+      "endFrame": 2521,
+      "highlight": true
+    },
+    {
+      "word": "ribu",
+      "sceneIndex": 2,
+      "startSec": 84.039,
+      "endSec": 84.319,
+      "startFrame": 2521,
+      "endFrame": 2530,
+      "highlight": true
+    },
+    {
+      "word": "sembilan",
+      "sceneIndex": 2,
+      "startSec": 84.319,
+      "endSec": 85.478,
+      "startFrame": 2530,
+      "endFrame": 2564,
+      "highlight": false
+    },
+    {
+      "word": "kasus",
+      "sceneIndex": 2,
+      "startSec": 85.478,
+      "endSec": 85.827,
+      "startFrame": 2564,
+      "endFrame": 2575,
+      "highlight": false
+    },
+    {
+      "word": "pidananya",
+      "sceneIndex": 2,
+      "startSec": 85.827,
+      "endSec": 86.456,
+      "startFrame": 2575,
+      "endFrame": 2594,
+      "highlight": false
+    },
+    {
+      "word": "justru",
+      "sceneIndex": 2,
+      "startSec": 86.456,
+      "endSec": 87.475,
+      "startFrame": 2594,
+      "endFrame": 2624,
+      "highlight": false
+    },
+    {
+      "word": "dihentikan",
+      "sceneIndex": 2,
+      "startSec": 87.475,
+      "endSec": 88.173,
+      "startFrame": 2624,
+      "endFrame": 2645,
+      "highlight": true
+    },
+    {
+      "word": "lewat",
+      "sceneIndex": 2,
+      "startSec": 88.173,
+      "endSec": 88.523,
+      "startFrame": 2645,
+      "endFrame": 2656,
+      "highlight": false
+    },
+    {
+      "word": "SP3",
+      "sceneIndex": 2,
+      "startSec": 88.523,
+      "endSec": 88.732,
+      "startFrame": 2656,
+      "endFrame": 2662,
+      "highlight": true
+    },
+    {
+      "word": "Sementara",
+      "sceneIndex": 2,
+      "startSec": 88.732,
+      "endSec": 89.361,
+      "startFrame": 2662,
+      "endFrame": 2681,
+      "highlight": false
+    },
+    {
+      "word": "ganti",
+      "sceneIndex": 2,
+      "startSec": 89.361,
+      "endSec": 89.71,
+      "startFrame": 2681,
+      "endFrame": 2691,
+      "highlight": true
+    },
+    {
+      "word": "rugi",
+      "sceneIndex": 2,
+      "startSec": 89.71,
+      "endSec": 89.99,
+      "startFrame": 2691,
+      "endFrame": 2700,
+      "highlight": true
+    },
+    {
+      "word": "warga",
+      "sceneIndex": 2,
+      "startSec": 89.99,
+      "endSec": 90.339,
+      "startFrame": 2700,
+      "endFrame": 2710,
+      "highlight": false
+    },
+    {
+      "word": "tersendat",
+      "sceneIndex": 2,
+      "startSec": 90.339,
+      "endSec": 91.788,
+      "startFrame": 2710,
+      "endFrame": 2754,
+      "highlight": false
+    },
+    {
+      "word": "hingga",
+      "sceneIndex": 2,
+      "startSec": 91.788,
+      "endSec": 92.207,
+      "startFrame": 2754,
+      "endFrame": 2766,
+      "highlight": false
+    },
+    {
+      "word": "negara",
+      "sceneIndex": 2,
+      "startSec": 92.207,
+      "endSec": 92.626,
+      "startFrame": 2766,
+      "endFrame": 2779,
+      "highlight": false
+    },
+    {
+      "word": "terpaksa",
+      "sceneIndex": 2,
+      "startSec": 92.626,
+      "endSec": 93.185,
+      "startFrame": 2779,
+      "endFrame": 2796,
+      "highlight": false
+    },
+    {
+      "word": "mengucurkan",
+      "sceneIndex": 2,
+      "startSec": 93.185,
+      "endSec": 94.473,
+      "startFrame": 2796,
+      "endFrame": 2834,
+      "highlight": false
+    },
+    {
+      "word": "dana",
+      "sceneIndex": 2,
+      "startSec": 94.473,
+      "endSec": 94.752,
+      "startFrame": 2834,
+      "endFrame": 2843,
+      "highlight": true
+    },
+    {
+      "word": "talangan",
+      "sceneIndex": 2,
+      "startSec": 94.752,
+      "endSec": 95.311,
+      "startFrame": 2843,
+      "endFrame": 2859,
+      "highlight": true
+    },
+    {
+      "word": "tujuh",
+      "sceneIndex": 2,
+      "startSec": 95.311,
+      "endSec": 95.661,
+      "startFrame": 2859,
+      "endFrame": 2870,
+      "highlight": false
+    },
+    {
+      "word": "ratus",
+      "sceneIndex": 2,
+      "startSec": 95.661,
+      "endSec": 96.01,
+      "startFrame": 2870,
+      "endFrame": 2880,
+      "highlight": false
+    },
+    {
+      "word": "tujuh",
+      "sceneIndex": 2,
+      "startSec": 96.01,
+      "endSec": 96.359,
+      "startFrame": 2880,
+      "endFrame": 2891,
+      "highlight": false
+    },
+    {
+      "word": "puluh",
+      "sceneIndex": 2,
+      "startSec": 96.359,
+      "endSec": 96.848,
+      "startFrame": 2891,
+      "endFrame": 2905,
+      "highlight": true
+    },
+    {
+      "word": "tiga",
+      "sceneIndex": 2,
+      "startSec": 96.848,
+      "endSec": 97.128,
+      "startFrame": 2905,
+      "endFrame": 2914,
+      "highlight": false
+    },
+    {
+      "word": "miliar",
+      "sceneIndex": 2,
+      "startSec": 97.128,
+      "endSec": 97.547,
+      "startFrame": 2914,
+      "endFrame": 2926,
+      "highlight": true
+    },
+    {
+      "word": "rupiah",
+      "sceneIndex": 2,
+      "startSec": 97.547,
+      "endSec": 97.966,
+      "startFrame": 2926,
+      "endFrame": 2939,
+      "highlight": false
+    },
+    {
       "word": "yang",
-      "sceneIndex": 3,
-      "startSec": 60.544,
-      "endSec": 60.754,
-      "startFrame": 1816,
-      "endFrame": 1823,
+      "sceneIndex": 2,
+      "startSec": 97.966,
+      "endSec": 98.245,
+      "startFrame": 2939,
+      "endFrame": 2947,
       "highlight": false
     },
     {
       "word": "kini",
-      "sceneIndex": 3,
-      "startSec": 60.754,
-      "endSec": 61.06,
-      "startFrame": 1823,
-      "endFrame": 1832,
+      "sceneIndex": 2,
+      "startSec": 98.245,
+      "endSec": 98.525,
+      "startFrame": 2947,
+      "endFrame": 2956,
       "highlight": false
     },
     {
-      "word": "tinggal",
-      "sceneIndex": 3,
-      "startSec": 61.06,
-      "endSec": 61.451,
-      "startFrame": 1832,
-      "endFrame": 1844,
+      "word": "membengkak",
+      "sceneIndex": 2,
+      "startSec": 98.525,
+      "endSec": 100.043,
+      "startFrame": 2956,
+      "endFrame": 3001,
       "highlight": false
     },
     {
-      "word": "atap",
-      "sceneIndex": 3,
-      "startSec": 61.451,
-      "endSec": 61.757,
-      "startFrame": 1844,
-      "endFrame": 1853,
+      "word": "menembus",
+      "sceneIndex": 2,
+      "startSec": 100.043,
+      "endSec": 100.602,
+      "startFrame": 3001,
+      "endFrame": 3018,
       "highlight": false
     },
     {
-      "word": "di",
-      "sceneIndex": 3,
-      "startSec": 61.757,
-      "endSec": 61.909,
-      "startFrame": 1853,
-      "endFrame": 1857,
-      "highlight": false
-    },
-    {
-      "word": "balik",
-      "sceneIndex": 3,
-      "startSec": 61.909,
-      "endSec": 62.244,
-      "startFrame": 1857,
-      "endFrame": 1867,
-      "highlight": false
-    },
-    {
-      "word": "tanggul",
-      "sceneIndex": 3,
-      "startSec": 62.244,
-      "endSec": 62.685,
-      "startFrame": 1867,
-      "endFrame": 1881,
+      "word": "dua",
+      "sceneIndex": 2,
+      "startSec": 100.602,
+      "endSec": 100.812,
+      "startFrame": 3018,
+      "endFrame": 3024,
       "highlight": true
     },
     {
-      "word": "Hingga",
-      "sceneIndex": 3,
-      "startSec": 62.685,
-      "endSec": 64.428,
-      "startFrame": 1881,
-      "endFrame": 1933,
+      "word": "triliun",
+      "sceneIndex": 2,
+      "startSec": 100.812,
+      "endSec": 101.301,
+      "startFrame": 3024,
+      "endFrame": 3039,
+      "highlight": true
+    },
+    {
+      "word": "rupiah",
+      "sceneIndex": 2,
+      "startSec": 101.301,
+      "endSec": 101.72,
+      "startFrame": 3039,
+      "endFrame": 3052,
       "highlight": false
     },
     {
-      "word": "hari",
-      "sceneIndex": 3,
-      "startSec": 64.428,
-      "endSec": 64.733,
-      "startFrame": 1933,
-      "endFrame": 1942,
+      "word": "dan",
+      "sceneIndex": 2,
+      "startSec": 101.72,
+      "endSec": 101.929,
+      "startFrame": 3052,
+      "endFrame": 3058,
       "highlight": false
     },
     {
-      "word": "ini",
-      "sceneIndex": 3,
-      "startSec": 64.733,
-      "endSec": 65.034,
-      "startFrame": 1942,
-      "endFrame": 1951,
+      "word": "belum",
+      "sceneIndex": 2,
+      "startSec": 101.929,
+      "endSec": 102.279,
+      "startFrame": 3058,
+      "endFrame": 3068,
       "highlight": false
     },
     {
-      "word": "hampir",
+      "word": "juga",
+      "sceneIndex": 2,
+      "startSec": 102.279,
+      "endSec": 103.258,
+      "startFrame": 3068,
+      "endFrame": 3098,
+      "highlight": false
+    },
+    {
+      "word": "dilunasi",
+      "sceneIndex": 2,
+      "startSec": 103.258,
+      "endSec": 103.817,
+      "startFrame": 3098,
+      "endFrame": 3115,
+      "highlight": true
+    },
+    {
+      "word": "Tepat",
       "sceneIndex": 3,
-      "startSec": 65.034,
-      "endSec": 66.297,
-      "startFrame": 1951,
-      "endFrame": 1989,
+      "startSec": 103.817,
+      "endSec": 104.166,
+      "startFrame": 3115,
+      "endFrame": 3125,
       "highlight": false
     },
     {
       "word": "dua",
       "sceneIndex": 3,
-      "startSec": 66.297,
-      "endSec": 66.574,
-      "startFrame": 1989,
-      "endFrame": 1997,
+      "startSec": 104.166,
+      "endSec": 104.376,
+      "startFrame": 3125,
+      "endFrame": 3131,
       "highlight": true
     },
     {
       "word": "puluh",
       "sceneIndex": 3,
-      "startSec": 66.574,
-      "endSec": 66.908,
-      "startFrame": 1997,
-      "endFrame": 2007,
+      "startSec": 104.376,
+      "endSec": 105.985,
+      "startFrame": 3131,
+      "endFrame": 3180,
+      "highlight": true
+    },
+    {
+      "word": "sembilan",
+      "sceneIndex": 3,
+      "startSec": 105.985,
+      "endSec": 106.544,
+      "startFrame": 3180,
+      "endFrame": 3196,
+      "highlight": false
+    },
+    {
+      "word": "Mei",
+      "sceneIndex": 3,
+      "startSec": 106.544,
+      "endSec": 106.753,
+      "startFrame": 3196,
+      "endFrame": 3203,
+      "highlight": true
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 3,
+      "startSec": 106.753,
+      "endSec": 106.963,
+      "startFrame": 3203,
+      "endFrame": 3209,
+      "highlight": true
+    },
+    {
+      "word": "ribu",
+      "sceneIndex": 3,
+      "startSec": 106.963,
+      "endSec": 107.242,
+      "startFrame": 3209,
+      "endFrame": 3217,
+      "highlight": true
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 3,
+      "startSec": 107.242,
+      "endSec": 107.452,
+      "startFrame": 3217,
+      "endFrame": 3224,
+      "highlight": true
+    },
+    {
+      "word": "puluh",
+      "sceneIndex": 3,
+      "startSec": 107.452,
+      "endSec": 107.801,
+      "startFrame": 3224,
+      "endFrame": 3234,
+      "highlight": true
+    },
+    {
+      "word": "enam",
+      "sceneIndex": 3,
+      "startSec": 107.801,
+      "endSec": 108.081,
+      "startFrame": 3234,
+      "endFrame": 3242,
+      "highlight": true
+    },
+    {
+      "word": "tragedi",
+      "sceneIndex": 3,
+      "startSec": 108.081,
+      "endSec": 109.19,
+      "startFrame": 3242,
+      "endFrame": 3276,
+      "highlight": false
+    },
+    {
+      "word": "ini",
+      "sceneIndex": 3,
+      "startSec": 109.19,
+      "endSec": 109.399,
+      "startFrame": 3276,
+      "endFrame": 3282,
+      "highlight": false
+    },
+    {
+      "word": "genap",
+      "sceneIndex": 3,
+      "startSec": 109.399,
+      "endSec": 109.748,
+      "startFrame": 3282,
+      "endFrame": 3292,
+      "highlight": false
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 3,
+      "startSec": 109.748,
+      "endSec": 109.958,
+      "startFrame": 3292,
+      "endFrame": 3299,
+      "highlight": true
+    },
+    {
+      "word": "puluh",
+      "sceneIndex": 3,
+      "startSec": 109.958,
+      "endSec": 110.307,
+      "startFrame": 3299,
+      "endFrame": 3309,
       "highlight": true
     },
     {
       "word": "tahun",
       "sceneIndex": 3,
-      "startSec": 66.908,
-      "endSec": 67.242,
-      "startFrame": 2007,
-      "endFrame": 2017,
+      "startSec": 110.307,
+      "endSec": 110.657,
+      "startFrame": 3309,
+      "endFrame": 3320,
       "highlight": true
     },
     {
-      "word": "berlalu",
+      "word": "Lumpur",
       "sceneIndex": 3,
-      "startSec": 67.242,
-      "endSec": 67.754,
-      "startFrame": 2017,
-      "endFrame": 2033,
-      "highlight": false
-    },
-    {
-      "word": "lumpur",
-      "sceneIndex": 3,
-      "startSec": 67.754,
-      "endSec": 69.177,
-      "startFrame": 2033,
-      "endFrame": 2075,
-      "highlight": false
-    },
-    {
-      "word": "itu",
-      "sceneIndex": 3,
-      "startSec": 69.177,
-      "endSec": 69.453,
-      "startFrame": 2075,
-      "endFrame": 2084,
-      "highlight": false
+      "startSec": 110.657,
+      "endSec": 112.036,
+      "startFrame": 3320,
+      "endFrame": 3361,
+      "highlight": true
     },
     {
       "word": "masih",
       "sceneIndex": 3,
-      "startSec": 69.453,
-      "endSec": 69.787,
-      "startFrame": 2084,
-      "endFrame": 2094,
-      "highlight": false
-    },
-    {
-      "word": "terus",
-      "sceneIndex": 3,
-      "startSec": 69.787,
-      "endSec": 70.121,
-      "startFrame": 2094,
-      "endFrame": 2104,
+      "startSec": 112.036,
+      "endSec": 112.385,
+      "startFrame": 3361,
+      "endFrame": 3372,
       "highlight": false
     },
     {
       "word": "mengalir",
       "sceneIndex": 3,
-      "startSec": 70.121,
-      "endSec": 71.947,
-      "startFrame": 2104,
-      "endFrame": 2158,
+      "startSec": 112.385,
+      "endSec": 112.944,
+      "startFrame": 3372,
+      "endFrame": 3388,
+      "highlight": false
+    },
+    {
+      "word": "tanggul",
+      "sceneIndex": 3,
+      "startSec": 112.944,
+      "endSec": 113.913,
+      "startFrame": 3388,
+      "endFrame": 3417,
+      "highlight": false
+    },
+    {
+      "word": "kerap",
+      "sceneIndex": 3,
+      "startSec": 113.913,
+      "endSec": 114.262,
+      "startFrame": 3417,
+      "endFrame": 3428,
+      "highlight": false
+    },
+    {
+      "word": "rembes",
+      "sceneIndex": 3,
+      "startSec": 114.262,
+      "endSec": 114.681,
+      "startFrame": 3428,
+      "endFrame": 3440,
       "highlight": true
     },
     {
-      "word": "Mengingatkan",
+      "word": "air",
       "sceneIndex": 3,
-      "startSec": 71.947,
-      "endSec": 72.673,
-      "startFrame": 2158,
-      "endFrame": 2180,
+      "startSec": 114.681,
+      "endSec": 114.891,
+      "startFrame": 3440,
+      "endFrame": 3447,
       "highlight": false
     },
     {
-      "word": "kita",
+      "word": "sumur",
       "sceneIndex": 3,
-      "startSec": 72.673,
-      "endSec": 74.123,
-      "startFrame": 2180,
-      "endFrame": 2224,
+      "startSec": 114.891,
+      "endSec": 115.9,
+      "startFrame": 3447,
+      "endFrame": 3477,
       "highlight": false
     },
     {
-      "word": "betapa",
+      "word": "warga",
       "sceneIndex": 3,
-      "startSec": 74.123,
-      "endSec": 74.581,
-      "startFrame": 2224,
-      "endFrame": 2237,
+      "startSec": 115.9,
+      "endSec": 116.249,
+      "startFrame": 3477,
+      "endFrame": 3487,
       "highlight": false
     },
     {
-      "word": "kecilnya",
+      "word": "masih",
       "sceneIndex": 3,
-      "startSec": 74.581,
-      "endSec": 75.096,
-      "startFrame": 2237,
-      "endFrame": 2253,
+      "startSec": 116.249,
+      "endSec": 116.598,
+      "startFrame": 3487,
+      "endFrame": 3498,
       "highlight": false
     },
     {
-      "word": "manusia",
+      "word": "tercemar",
       "sceneIndex": 3,
-      "startSec": 75.096,
-      "endSec": 76.658,
-      "startFrame": 2253,
-      "endFrame": 2300,
+      "startSec": 116.598,
+      "endSec": 117.157,
+      "startFrame": 3498,
+      "endFrame": 3515,
+      "highlight": true
+    },
+    {
+      "word": "dan",
+      "sceneIndex": 3,
+      "startSec": 117.157,
+      "endSec": 117.947,
+      "startFrame": 3515,
+      "endFrame": 3538,
       "highlight": false
+    },
+    {
+      "word": "sebagian",
+      "sceneIndex": 3,
+      "startSec": 117.947,
+      "endSec": 118.506,
+      "startFrame": 3538,
+      "endFrame": 3555,
+      "highlight": false
+    },
+    {
+      "word": "korban",
+      "sceneIndex": 3,
+      "startSec": 118.506,
+      "endSec": 118.925,
+      "startFrame": 3555,
+      "endFrame": 3568,
+      "highlight": false
+    },
+    {
+      "word": "masih",
+      "sceneIndex": 3,
+      "startSec": 118.925,
+      "endSec": 119.274,
+      "startFrame": 3568,
+      "endFrame": 3578,
+      "highlight": false
+    },
+    {
+      "word": "menuntut",
+      "sceneIndex": 3,
+      "startSec": 119.274,
+      "endSec": 119.833,
+      "startFrame": 3578,
+      "endFrame": 3595,
+      "highlight": false
+    },
+    {
+      "word": "hak",
+      "sceneIndex": 3,
+      "startSec": 119.833,
+      "endSec": 120.043,
+      "startFrame": 3595,
+      "endFrame": 3601,
+      "highlight": false
+    },
+    {
+      "word": "ganti",
+      "sceneIndex": 3,
+      "startSec": 120.043,
+      "endSec": 120.392,
+      "startFrame": 3601,
+      "endFrame": 3612,
+      "highlight": true
+    },
+    {
+      "word": "rugi",
+      "sceneIndex": 3,
+      "startSec": 120.392,
+      "endSec": 120.671,
+      "startFrame": 3612,
+      "endFrame": 3620,
+      "highlight": true
+    },
+    {
+      "word": "Meski",
+      "sceneIndex": 3,
+      "startSec": 120.671,
+      "endSec": 122.06,
+      "startFrame": 3620,
+      "endFrame": 3662,
+      "highlight": false
+    },
+    {
+      "word": "riset",
+      "sceneIndex": 3,
+      "startSec": 122.06,
+      "endSec": 122.41,
+      "startFrame": 3662,
+      "endFrame": 3672,
+      "highlight": false
+    },
+    {
+      "word": "menemukan",
+      "sceneIndex": 3,
+      "startSec": 122.41,
+      "endSec": 123.038,
+      "startFrame": 3672,
+      "endFrame": 3691,
+      "highlight": false
+    },
+    {
+      "word": "potensi",
+      "sceneIndex": 3,
+      "startSec": 123.038,
+      "endSec": 123.527,
+      "startFrame": 3691,
+      "endFrame": 3706,
+      "highlight": false
+    },
+    {
+      "word": "litium",
+      "sceneIndex": 3,
+      "startSec": 123.527,
+      "endSec": 123.947,
+      "startFrame": 3706,
+      "endFrame": 3718,
+      "highlight": true
+    },
+    {
+      "word": "dan",
+      "sceneIndex": 3,
+      "startSec": 123.947,
+      "endSec": 124.156,
+      "startFrame": 3718,
+      "endFrame": 3725,
+      "highlight": false
+    },
+    {
+      "word": "logam",
+      "sceneIndex": 3,
+      "startSec": 124.156,
+      "endSec": 124.505,
+      "startFrame": 3725,
+      "endFrame": 3735,
+      "highlight": false
+    },
+    {
+      "word": "tanah",
+      "sceneIndex": 3,
+      "startSec": 124.505,
+      "endSec": 124.855,
+      "startFrame": 3735,
+      "endFrame": 3746,
+      "highlight": true
+    },
+    {
+      "word": "jarang",
+      "sceneIndex": 3,
+      "startSec": 124.855,
+      "endSec": 125.274,
+      "startFrame": 3746,
+      "endFrame": 3758,
+      "highlight": true
     },
     {
       "word": "di",
       "sceneIndex": 3,
-      "startSec": 76.658,
-      "endSec": 76.811,
-      "startFrame": 2300,
-      "endFrame": 2304,
+      "startSec": 125.274,
+      "endSec": 125.413,
+      "startFrame": 3758,
+      "endFrame": 3762,
       "highlight": false
     },
     {
-      "word": "hadapan",
+      "word": "balik",
       "sceneIndex": 3,
-      "startSec": 76.811,
-      "endSec": 77.297,
-      "startFrame": 2304,
-      "endFrame": 2319,
+      "startSec": 125.413,
+      "endSec": 125.763,
+      "startFrame": 3762,
+      "endFrame": 3773,
       "highlight": false
     },
     {
-      "word": "tenaga",
+      "word": "endapannya",
       "sceneIndex": 3,
-      "startSec": 77.297,
-      "endSec": 77.755,
-      "startFrame": 2319,
-      "endFrame": 2333,
+      "startSec": 125.763,
+      "endSec": 127.101,
+      "startFrame": 3773,
+      "endFrame": 3813,
+      "highlight": false
+    },
+    {
+      "word": "keadilan",
+      "sceneIndex": 3,
+      "startSec": 127.101,
+      "endSec": 127.66,
+      "startFrame": 3813,
+      "endFrame": 3830,
       "highlight": true
     },
     {
-      "word": "bumi",
+      "word": "dan",
       "sceneIndex": 3,
-      "startSec": 77.755,
-      "endSec": 78.11,
-      "startFrame": 2333,
-      "endFrame": 2343,
+      "startSec": 127.66,
+      "endSec": 127.87,
+      "startFrame": 3830,
+      "endFrame": 3836,
+      "highlight": false
+    },
+    {
+      "word": "luka",
+      "sceneIndex": 3,
+      "startSec": 127.87,
+      "endSec": 128.149,
+      "startFrame": 3836,
+      "endFrame": 3844,
+      "highlight": false
+    },
+    {
+      "word": "dua",
+      "sceneIndex": 3,
+      "startSec": 128.149,
+      "endSec": 128.359,
+      "startFrame": 3844,
+      "endFrame": 3851,
+      "highlight": true
+    },
+    {
+      "word": "dekade",
+      "sceneIndex": 3,
+      "startSec": 128.359,
+      "endSec": 128.778,
+      "startFrame": 3851,
+      "endFrame": 3863,
+      "highlight": false
+    },
+    {
+      "word": "warga",
+      "sceneIndex": 3,
+      "startSec": 128.778,
+      "endSec": 129.127,
+      "startFrame": 3863,
+      "endFrame": 3874,
+      "highlight": false
+    },
+    {
+      "word": "Sidoarjo",
+      "sceneIndex": 3,
+      "startSec": 129.127,
+      "endSec": 129.686,
+      "startFrame": 3874,
+      "endFrame": 3891,
+      "highlight": false
+    },
+    {
+      "word": "hingga",
+      "sceneIndex": 3,
+      "startSec": 129.686,
+      "endSec": 130.645,
+      "startFrame": 3891,
+      "endFrame": 3919,
+      "highlight": false
+    },
+    {
+      "word": "hari",
+      "sceneIndex": 3,
+      "startSec": 130.645,
+      "endSec": 130.924,
+      "startFrame": 3919,
+      "endFrame": 3928,
+      "highlight": false
+    },
+    {
+      "word": "ini",
+      "sceneIndex": 3,
+      "startSec": 130.924,
+      "endSec": 131.134,
+      "startFrame": 3928,
+      "endFrame": 3934,
+      "highlight": false
+    },
+    {
+      "word": "tak",
+      "sceneIndex": 3,
+      "startSec": 131.134,
+      "endSec": 131.344,
+      "startFrame": 3934,
+      "endFrame": 3940,
+      "highlight": false
+    },
+    {
+      "word": "pernah",
+      "sceneIndex": 3,
+      "startSec": 131.344,
+      "endSec": 132.243,
+      "startFrame": 3940,
+      "endFrame": 3967,
+      "highlight": false
+    },
+    {
+      "word": "benar-benar",
+      "sceneIndex": 3,
+      "startSec": 132.243,
+      "endSec": 133.011,
+      "startFrame": 3967,
+      "endFrame": 3990,
+      "highlight": false
+    },
+    {
+      "word": "selesai",
+      "sceneIndex": 3,
+      "startSec": 133.011,
+      "endSec": 133.491,
+      "startFrame": 3990,
+      "endFrame": 4005,
       "highlight": true
     }
   ]

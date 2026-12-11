@@ -17,24 +17,24 @@ const GEMINI_VOICE: &str = "Aoede";
 
 const STORY_SCENES: [(&str, &str, &str); 4] = [
     (
-        "village_morning",
-        "29 Mei 2006 — Porong, Sidoarjo",
-        "Dua puluh sembilan Mei dua ribu enam. Pagi di Porong, Sidoarjo, awalnya terasa biasa saja. Sampai tiba-tiba, sawah di pinggir kampung mulai retak, dan menyemburkan lumpur panas.",
+        "drilling_bjp1",
+        "Sumur Banjar Panji-1 (Maret–29 Mei 2006)",
+        "Tragedi Lumpur Lapindo bukan sekadar bencana alam biasa. Semuanya bermula pada Maret dua ribu enam, saat PT Lapindo Brantas mengebor sumur gas Banjar Panji Satu di Porong, Sidoarjo. Meski sudah diperingatkan untuk memasang pipa pengaman casing di kedalaman delapan ribu lima ratus kaki, pengeboran tetap dipaksa menembus sembilan ribu dua ratus sembilan puluh tujuh kaki tanpa pelindung. Akibatnya terjadi letupan gas bawah tanah. Tepat malam dua puluh sembilan Mei dua ribu enam, lumpur panas pun menyembur seratus lima puluh meter dari lokasi sumur.",
     ),
     (
-        "mud_crater",
-        "Semburan Tak Berhenti",
-        "Awalnya warga mengira cuma semburan kecil. Sehari, tak berhenti. Sebulan, justru makin deras. Suhunya seratus derajat. Volumenya menembus seratus ribu meter kubik setiap hari.",
+        "submerged_districts",
+        "3 Kecamatan & 60.000+ Warga Tenggelam (2006–2007)",
+        "Semburan terus membesar hingga memutus Tol Surabaya Gempol. Tiga kecamatan, yakni Porong, Tanggulangin, dan Jabon, perlahan tenggelam bersama pabrik, rumah ibadah, dan dua puluh tiga sekolah. Lebih dari enam puluh ribu warga kehilangan rumah dan mata pencaharian, serta lebih dari dua puluh nyawa melayang.",
     ),
     (
-        "geology_cross_section",
-        "Tekanan 2.800 Meter",
-        "Di kedalaman hampir tiga ribu meter, tersimpan lapisan lumpur purba bertekanan ekstrem. Saat tekanan itu menemukan celah ke permukaan, bumi seperti membuka katup raksasa yang tak lagi bisa ditutup.",
+        "law_and_bailout",
+        "Fakta Ilmiah, SP3 & Utang Negara (2007–2019)",
+        "Lapindo sempat mengklaim pemicunya adalah gempa Yogyakarta. Namun mayoritas ahli geologi dunia dan jurnal Nature Geoscience menyimpulkan pemicunya adalah kesalahan teknis pengeboran. Anehnya, pada Agustus dua ribu sembilan, kasus pidananya justru dihentikan lewat SP3. Sementara ganti rugi warga tersendat, hingga negara terpaksa mengucurkan dana talangan tujuh ratus tujuh puluh tiga miliar rupiah, yang kini membengkak menembus dua triliun rupiah dan belum juga dilunasi.",
     ),
     (
-        "sunken_village",
-        "Hampir 20 Tahun Mengalir",
-        "Enam belas desa perlahan menghilang. Puluhan ribu warga harus meninggalkan rumah, yang kini tinggal atap di balik tanggul. Hingga hari ini, hampir dua puluh tahun berlalu, lumpur itu masih terus mengalir. Mengingatkan kita, betapa kecilnya manusia di hadapan tenaga bumi.",
+        "two_decades_2026",
+        "20 Tahun Berlalu: Luka Sidoarjo (29 Mei 2026)",
+        "Tepat dua puluh sembilan Mei dua ribu dua puluh enam, tragedi ini genap dua puluh tahun. Lumpur masih mengalir, tanggul kerap rembes, air sumur warga masih tercemar, dan sebagian korban masih menuntut hak ganti rugi. Meski riset menemukan potensi litium dan logam tanah jarang di balik endapannya, keadilan dan luka dua dekade warga Sidoarjo hingga hari ini tak pernah benar-benar selesai.",
     ),
 ];
 
@@ -311,10 +311,12 @@ fn build_aligned_cues(
     fps: u32,
 ) -> (Vec<SceneCue>, Vec<WordCue>) {
     let highlight_words: HashSet<&str> = [
-        "mei", "porong", "sidoarjo", "retak", "lumpur", "panas", "kecil", "berhenti", "deras",
-        "seratus", "derajat", "ribu", "setiap", "hari", "tiga", "meter", "ekstrem", "celah",
-        "raksasa", "ditutup", "enam", "belas", "desa", "menghilang", "rumah", "tanggul", "dua",
-        "puluh", "tahun", "mengalir", "tenaga", "bumi",
+        "lapindo", "pengeboran", "banjar", "panji", "casing", "pelindung", "letupan", "gas",
+        "mei", "lumpur", "panas", "menyembur", "tol", "surabaya", "gempol", "porong",
+        "tanggulangin", "jabon", "tenggelam", "sekolah", "enam", "puluh", "ribu", "nyawa",
+        "nature", "geoscience", "kesalahan", "teknis", "sp3", "dihentikan", "dana", "talangan",
+        "miliar", "triliun", "dilunasi", "dua", "tahun", "rembes", "tercemar", "ganti", "rugi",
+        "litium", "tanah", "jarang", "keadilan", "selesai",
     ]
     .into_iter()
     .collect();
