@@ -13,10 +13,11 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 
 // Primary engine: ElevenLabs Eleven v3 (when ELEVENLABS_API_KEY is present in env or .env)
-// Verified most natural Indonesian female storyteller on Free Tier API: Jessica (Warm, Conversational, female)
+// Verified most natural conversational Indonesian female storyteller on Free Tier API:
+// Laura (FGY2WhTYpPnrIDTdsKH5) with stability=0.0 (Creative) + language_code="id"
 // Fallback: Gemini 2.5 Flash Preview TTS + Sulafat
 const ELEVENLABS_DEFAULT_MODEL: &str = "eleven_v3";
-const ELEVENLABS_DEFAULT_VOICE_ID: &str = "cgSgspJ2msm6clMCkdW9"; // Jessica (female)
+const ELEVENLABS_DEFAULT_VOICE_ID: &str = "FGY2WhTYpPnrIDTdsKH5"; // Laura (female, Creative)
 const PRIMARY_MODEL: &str = "gemini-2.5-flash-preview-tts";
 const PRIMARY_VOICE: &str = "Sulafat";
 const FALLBACK_MODEL: &str = "gemini-3.8-flash-tts";
@@ -102,8 +103,8 @@ fn call_elevenlabs_tts(
         "model_id": model_id,
         "language_code": "id",
         "voice_settings": {
-            "stability": 0.5,
-            "similarity_boost": 0.78
+            "stability": 0.0,
+            "similarity_boost": 0.75
         }
     });
     let tmp_req = public_dir.join("_aceh_eleven_req_tmp.json");
