@@ -1,5 +1,6 @@
+use crate::aceh_audio::generate_all_aceh_audio;
 use crate::audio::generate_all_lapindo_audio;
-use crate::compositor::{HEIGHT, WIDTH};
+use crate::compositor::{StoryId, HEIGHT, WIDTH};
 use crate::cues::StoryCues;
 use crate::ffmpeg_util::{find_binary, run_ffmpeg, run_ffprobe};
 use crate::renderer::RenderEngine;
@@ -34,7 +35,6 @@ pub fn run_mcp_stdio(project_root: &Path) -> Result<()> {
         let method = req.get("method").and_then(|m| m.as_str()).unwrap_or("");
         let params = req.get("params").cloned().unwrap_or(json!({}));
 
-        // Notifications (no id) require no response
         if id.is_none() {
             continue;
         }
@@ -49,7 +49,7 @@ pub fn run_mcp_stdio(project_root: &Path) -> Result<()> {
                     "capabilities": { "tools": {} },
                     "serverInfo": {
                         "name": "cartoon-storytelling-rust-mcp",
-                        "version": "1.0.0"
+                        "version": "1.1.0"
                     }
                 }
             }),
@@ -105,7 +105,7 @@ fn tool_schemas() -> Value {
         },
         {
             "name": "list_compositions",
-            "description": "List all registered Rust cartoon storytelling compositions with resolution, fps, and duration.",
+            "description": "List all registered Rust cartoon storytelling compositions (LumpurLapindoStory & TsunamiAcehStory) with resolution, fps, and duration.",
             "inputSchema": { "type": "object", "properties": {} }
         },
         {
@@ -114,6 +114,7 @@ fn tool_schemas() -> Value {
             "inputSchema": {
                 "type": "object",
                 "properties": {
+                    "story": { "type": "string", "enum": ["lapindo", "tsunami-aceh"], "default": "lapindo" },
                     "frame": { "type": "integer", "default": 435 },
                     "scale": { "type": "number", "default": 0.5 },
                     "output": { "type": "string", "default": "out/qa_still.png" }
@@ -122,11 +123,12 @@ fn tool_schemas() -> Value {
         },
         {
             "name": "render_video",
-            "description": "Render LumpurLapindoStory natively in Rust (Rayon parallel SVG->RGBA -> FFmpeg H.264 + 3-layer AAC stereo audio) to MP4.",
+            "description": "Render a Rust cartoon storytelling composition (LumpurLapindoStory or TsunamiAcehStory) natively in Rust (Rayon parallel SVG->RGBA -> FFmpeg H.264 + 3-layer AAC stereo audio) to MP4.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "output": { "type": "string", "default": "out/lumpur-lapindo.mp4" },
+                    "story": { "type": "string", "enum": ["lapindo", "tsunami-aceh"], "default": "lapindo" },
+                    "output": { "type": "string" },
                     "bgmVolume": { "type": "number", "default": 0.34 },
                     "sfxVolume": { "type": "number", "default": 0.65 }
                 }
@@ -146,8 +148,13 @@ fn tool_schemas() -> Value {
         },
         {
             "name": "generate_voiceover",
-            "description": "Generate dramatic Indonesian female voiceover via Gemini 2.5 Flash Native Audio (Aoede) + multi-mood BGM + synced foley SFX + waveform word cues JSON in pure Rust.",
-            "inputSchema": { "type": "object", "properties": {} }
+            "description": "Generate dramatic Indonesian voiceover via Gemini Native Audio TTS + multi-mood BGM + synced foley SFX + waveform word cues JSON in pure Rust.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "story": { "type": "string", "enum": ["lapindo", "tsunami-aceh"], "default": "lapindo" }
+                }
+            }
         }
     ])
 }
@@ -158,7 +165,10 @@ fn dispatch_tool(
     project_root: &Path,
     engine: &RenderEngine,
 ) -> Result<Value> {
-    let cues_path = project_root.join("data/lapindo-cues.json");
+    let story = StoryId::from_str_loose(
+        args.get("story").and_then(|v| v.as_str()).unwrap_or("lapindo"),
+    );
+    let cues_path = project_root.join(story.cues_rel_path());
     let public_dir = project_root.join("public");
 
     match name {
@@ -181,7 +191,8 @@ fn dispatch_tool(
             let info = json!({
                 "engine": "Rust (resvg + tiny-skia + rayon + FFmpeg)",
                 "projectRoot": project_root.display().to_string(),
-                "cuesExists": cues_path.is_file(),
+                "lapindoCuesExists": project_root.join("data/lapindo-cues.json").is_file(),
+                "acehCuesExists": project_root.join("data/aceh-cues.json").is_file(),
                 "ffmpeg": ffmpeg,
                 "outputs": outputs
             });
@@ -201,17 +212,23 @@ fn dispatch_tool(
             Ok(json!([{ "type": "text", "text": combined }]))
         }
         "list_compositions" => {
-            let cues = StoryCues::load(&cues_path)?;
-            let list = json!([{
-                "id": "LumpurLapindoStory",
-                "width": WIDTH,
-                "height": HEIGHT,
-                "fps": cues.fps,
-                "durationInFrames": cues.duration_in_frames,
-                "durationSec": cues.duration_sec,
-                "voice": cues.voice,
-                "scenes": cues.scenes
-            }]);
+            let mut list = Vec::new();
+            for sid in [StoryId::Lapindo, StoryId::TsunamiAceh] {
+                let p = project_root.join(sid.cues_rel_path());
+                if let Ok(cues) = StoryCues::load(&p) {
+                    list.push(json!({
+                        "id": sid.composition_id(),
+                        "story": if sid == StoryId::TsunamiAceh { "tsunami-aceh" } else { "lapindo" },
+                        "width": WIDTH,
+                        "height": HEIGHT,
+                        "fps": cues.fps,
+                        "durationInFrames": cues.duration_in_frames,
+                        "durationSec": cues.duration_sec,
+                        "voice": cues.voice,
+                        "scenes": cues.scenes
+                    }));
+                }
+            }
             Ok(json!([{ "type": "text", "text": serde_json::to_string_pretty(&list)? }]))
         }
         "render_still" => {
@@ -223,12 +240,12 @@ fn dispatch_tool(
                 .and_then(|v| v.as_str())
                 .unwrap_or("out/qa_still.png");
             let out_path = resolve_path(project_root, rel_out);
-            let png = engine.render_still_png(&cues, frame, scale, &out_path)?;
+            let png = engine.render_still_png(story, &cues, frame, scale, &out_path)?;
             let b64 = base64::engine::general_purpose::STANDARD.encode(&png);
             Ok(json!([
                 {
                     "type": "text",
-                    "text": format!("Rendered frame {frame} (scale {scale}) -> {} ({} bytes)", out_path.display(), png.len())
+                    "text": format!("Rendered {} frame {frame} (scale {scale}) -> {} ({} bytes)", story.composition_id(), out_path.display(), png.len())
                 },
                 {
                     "type": "image",
@@ -242,15 +259,15 @@ fn dispatch_tool(
             let rel_out = args
                 .get("output")
                 .and_then(|v| v.as_str())
-                .unwrap_or("out/lumpur-lapindo.mp4");
+                .unwrap_or_else(|| story.default_out_rel_path());
             let bgm_vol = args.get("bgmVolume").and_then(|v| v.as_f64()).unwrap_or(0.34) as f32;
             let sfx_vol = args.get("sfxVolume").and_then(|v| v.as_f64()).unwrap_or(0.65) as f32;
             let out_path = resolve_path(project_root, rel_out);
-            engine.render_video_mp4(&cues, &public_dir, &out_path, bgm_vol, sfx_vol)?;
+            engine.render_video_mp4(story, &cues, &public_dir, &out_path, bgm_vol, sfx_vol)?;
             let size = fs::metadata(&out_path)?.len();
             Ok(json!([{
                 "type": "text",
-                "text": format!("Rendered LumpurLapindoStory -> {} ({:.2} MB, {} frames @ {}fps)", out_path.display(), size as f64 / 1_048_576.0, cues.duration_in_frames, cues.fps)
+                "text": format!("Rendered {} -> {} ({:.2} MB, {} frames @ {}fps)", story.composition_id(), out_path.display(), size as f64 / 1_048_576.0, cues.duration_in_frames, cues.fps)
             }]))
         }
         "ffmpeg" => {
@@ -272,11 +289,16 @@ fn dispatch_tool(
             Ok(json!([{ "type": "text", "text": text }]))
         }
         "generate_voiceover" => {
-            let cues = generate_all_lapindo_audio(project_root, &public_dir, &cues_path)?;
+            let cues = match story {
+                StoryId::Lapindo => generate_all_lapindo_audio(project_root, &public_dir, &cues_path)?,
+                StoryId::TsunamiAceh => generate_all_aceh_audio(project_root, &public_dir, &cues_path)?,
+            };
             Ok(json!([{
                 "type": "text",
                 "text": format!(
-                    "Generated Gemini Aoede VO + multi-mood BGM + foley SFX ({:.2}s, {} frames, {} words) -> {}",
+                    "Generated {} VO ({}) + multi-mood BGM + foley SFX ({:.2}s, {} frames, {} words) -> {}",
+                    story.composition_id(),
+                    cues.voice,
                     cues.duration_sec,
                     cues.duration_in_frames,
                     cues.words.len(),

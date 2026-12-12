@@ -1,3 +1,4 @@
+mod aceh_audio;
 mod anim;
 mod audio;
 mod cats;
@@ -8,6 +9,7 @@ mod mcp;
 mod renderer;
 mod scenes;
 
+use crate::compositor::StoryId;
 use anyhow::Result;
 use clap::{Parser, Subcommand};
 use std::env;
@@ -16,13 +18,17 @@ use std::path::PathBuf;
 #[derive(Parser)]
 #[command(
     name = "cartoon-studio",
-    version = "1.0.0",
+    version = "1.1.0",
     about = "100% Rust 9:16 Cel-Shaded Cartoon Storytelling Engine & Local MCP Server"
 )]
 struct Cli {
     /// Project root containing data/ and public/ (defaults to current working directory or CARTOON_PROJECT_DIR)
     #[arg(long, global = true)]
     project_dir: Option<PathBuf>,
+
+    /// Story composition to target: "lapindo" or "tsunami-aceh"
+    #[arg(long, global = true, default_value = "lapindo")]
+    story: String,
 
     #[command(subcommand)]
     command: Commands,
@@ -43,14 +49,14 @@ enum Commands {
     },
     /// Render full 1080x1920 30fps MP4 with parallel Rayon rasterization + 3-layer audio
     RenderVideo {
-        #[arg(long, default_value = "out/lumpur-lapindo.mp4")]
-        out: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
         #[arg(long, default_value_t = 0.34)]
         bgm_volume: f32,
         #[arg(long, default_value_t = 0.65)]
         sfx_volume: f32,
     },
-    /// Generate Gemini 2.5 Flash Aoede voiceover + multi-mood BGM + synced foley SFX + word cues JSON
+    /// Generate Gemini Native Audio voiceover + multi-mood BGM + synced foley SFX + word cues JSON
     GenerateAudio,
     /// Re-align word & scene cues (plus BGM/SFX timing) directly from existing public/lapindo-vo.mp3
     RealignCues,
@@ -73,20 +79,95 @@ fn resolve_project_root(cli_dir: Option<PathBuf>) -> Result<PathBuf> {
 fn main() -> Result<()> {
     let cli = Cli::parse();
     let root = resolve_project_root(cli.project_dir)?;
-    let cues_path = root.join("data/lapindo-cues.json");
+    let story = StoryId::from_str_loose(&cli.story);
+    let cues_path = root.join(story.cues_rel_path());
     let public_dir = root.join("public");
 
     match cli.command {
         Commands::ListCompositions => {
+            for sid in [StoryId::Lapindo, StoryId::TsunamiAceh] {
+                let p = root.join(sid.cues_rel_path());
+                if let Ok(cues) = cues::StoryCues::load(&p) {
+                    println!(
+                        "{} | {}x{} @ {}fps | {} frames ({:.2}s) | voice: {}",
+                        sid.composition_id(),
+                        compositor::WIDTH,
+                        compositor::HEIGHT,
+                        cues.fps,
+                        cues.duration_in_frames,
+                        cues.duration_sec,
+                        cues.voice
+                    );
+                    for s in &cues.scenes {
+                        println!(
+                            "  Scene {}: {} ({}..{}, {:.2}s..{:.2}s)",
+                            s.index + 1,
+                            s.title,
+                            s.start_frame,
+                            s.end_frame,
+                            s.start_sec,
+                            s.end_sec
+                        );
+                    }
+                } else {
+                    println!("{} | cues not yet generated ({})", sid.composition_id(), p.display());
+                }
+            }
+        }
+        Commands::RenderStill { frame, scale, out } => {
             let cues = cues::StoryCues::load(&cues_path)?;
+            let out_path = if out.is_absolute() { out } else { root.join(out) };
+            let engine = renderer::RenderEngine::new(&root)?;
+            let png = engine.render_still_png(story, &cues, frame, scale, &out_path)?;
             println!(
-                "LumpurLapindoStory | {}x{} @ {}fps | {} frames ({:.2}s) | voice: {}",
-                compositor::WIDTH,
-                compositor::HEIGHT,
-                cues.fps,
+                "Rendered {} frame {frame} (scale {scale}) -> {} ({} bytes)",
+                story.composition_id(),
+                out_path.display(),
+                png.len()
+            );
+        }
+        Commands::RenderVideo {
+            out,
+            bgm_volume,
+            sfx_volume,
+        } => {
+            let cues = cues::StoryCues::load(&cues_path)?;
+            let out_rel = out.unwrap_or_else(|| PathBuf::from(story.default_out_rel_path()));
+            let out_path = if out_rel.is_absolute() {
+                out_rel
+            } else {
+                root.join(out_rel)
+            };
+            let engine = renderer::RenderEngine::new(&root)?;
+            println!(
+                "Rendering {} ({} frames, 1080x1920 @ {}fps) in pure Rust + Rayon...",
+                story.composition_id(),
                 cues.duration_in_frames,
+                cues.fps
+            );
+            engine.render_video_mp4(story, &cues, &public_dir, &out_path, bgm_volume, sfx_volume)?;
+            let bytes = std::fs::metadata(&out_path)?.len();
+            println!(
+                "DONE -> {} ({:.2} MB)",
+                out_path.display(),
+                bytes as f64 / 1_048_576.0
+            );
+        }
+        Commands::GenerateAudio => {
+            let cues = match story {
+                StoryId::Lapindo => audio::generate_all_lapindo_audio(&root, &public_dir, &cues_path)?,
+                StoryId::TsunamiAceh => {
+                    aceh_audio::generate_all_aceh_audio(&root, &public_dir, &cues_path)?
+                }
+            };
+            println!(
+                "Generated {} VO ({}) + BGM + SFX ({:.2}s, {} frames, {} words, {} islands)",
+                story.composition_id(),
+                cues.voice,
                 cues.duration_sec,
-                cues.voice
+                cues.duration_in_frames,
+                cues.words.len(),
+                cues.speech_islands_count
             );
             for s in &cues.scenes {
                 println!(
@@ -100,50 +181,16 @@ fn main() -> Result<()> {
                 );
             }
         }
-        Commands::RenderStill { frame, scale, out } => {
-            let cues = cues::StoryCues::load(&cues_path)?;
-            let out_path = if out.is_absolute() { out } else { root.join(out) };
-            let engine = renderer::RenderEngine::new(&root)?;
-            let png = engine.render_still_png(&cues, frame, scale, &out_path)?;
-            println!(
-                "Rendered frame {frame} (scale {scale}) -> {} ({} bytes)",
-                out_path.display(),
-                png.len()
-            );
-        }
-        Commands::RenderVideo {
-            out,
-            bgm_volume,
-            sfx_volume,
-        } => {
-            let cues = cues::StoryCues::load(&cues_path)?;
-            let out_path = if out.is_absolute() { out } else { root.join(out) };
-            let engine = renderer::RenderEngine::new(&root)?;
-            println!(
-                "Rendering LumpurLapindoStory ({} frames, 1080x1920 @ {}fps) in pure Rust + Rayon...",
-                cues.duration_in_frames, cues.fps
-            );
-            engine.render_video_mp4(&cues, &public_dir, &out_path, bgm_volume, sfx_volume)?;
-            let bytes = std::fs::metadata(&out_path)?.len();
-            println!(
-                "DONE -> {} ({:.2} MB)",
-                out_path.display(),
-                bytes as f64 / 1_048_576.0
-            );
-        }
-        Commands::GenerateAudio => {
-            let cues = audio::generate_all_lapindo_audio(&root, &public_dir, &cues_path)?;
-            println!(
-                "Generated Gemini Aoede VO + BGM + SFX ({:.2}s, {} frames, {} words)",
-                cues.duration_sec,
-                cues.duration_in_frames,
-                cues.words.len()
-            );
-        }
         Commands::RealignCues => {
-            let cues = audio::realign_existing_lapindo_audio(&public_dir, &cues_path)?;
+            let cues = match story {
+                StoryId::Lapindo => audio::realign_existing_lapindo_audio(&public_dir, &cues_path)?,
+                StoryId::TsunamiAceh => {
+                    aceh_audio::realign_existing_aceh_audio(&public_dir, &cues_path)?
+                }
+            };
             println!(
-                "Realigned cues from existing lapindo-vo.mp3 ({:.2}s, {} frames, {} words, {} speech islands)",
+                "Realigned {} cues ({:.2}s, {} frames, {} words, {} speech islands)",
+                story.composition_id(),
                 cues.duration_sec,
                 cues.duration_in_frames,
                 cues.words.len(),

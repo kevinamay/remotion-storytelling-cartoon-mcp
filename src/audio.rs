@@ -42,26 +42,31 @@ const STORY_SCENES: [(&str, &str, &str, &str); 4] = [
     ),
 ];
 
-/// Loads `GEMINI_API_KEY` from process env or `.env` file in project root.
+/// Loads `GEMINI_API_KEY` from process env, `.env` in project root, or sibling `remotion-video-studio/.env`.
 pub fn load_gemini_api_key(project_root: &Path) -> Result<String> {
     if let Ok(v) = env::var("GEMINI_API_KEY") {
         if !v.trim().is_empty() {
             return Ok(v.trim().to_string());
         }
     }
-    let env_path = project_root.join(".env");
-    if env_path.is_file() {
-        let content = fs::read_to_string(&env_path)?;
-        for line in content.lines() {
-            let trimmed = line.trim();
-            if trimmed.starts_with('#') || !trimmed.contains('=') {
-                continue;
-            }
-            if let Some((k, v)) = trimmed.split_once('=') {
-                if k.trim() == "GEMINI_API_KEY" {
-                    let cleaned = v.trim().trim_matches('"').trim_matches('\'').to_string();
-                    if !cleaned.is_empty() {
-                        return Ok(cleaned);
+    let candidates = [
+        project_root.join(".env"),
+        project_root.join("../remotion-video-studio/.env"),
+    ];
+    for env_path in &candidates {
+        if env_path.is_file() {
+            let content = fs::read_to_string(env_path)?;
+            for line in content.lines() {
+                let trimmed = line.trim();
+                if trimmed.starts_with('#') || !trimmed.contains('=') {
+                    continue;
+                }
+                if let Some((k, v)) = trimmed.split_once('=') {
+                    if k.trim() == "GEMINI_API_KEY" {
+                        let cleaned = v.trim().trim_matches('"').trim_matches('\'').to_string();
+                        if !cleaned.is_empty() {
+                            return Ok(cleaned);
+                        }
                     }
                 }
             }
@@ -69,7 +74,7 @@ pub fn load_gemini_api_key(project_root: &Path) -> Result<String> {
     }
     Err(anyhow!(
         "GEMINI_API_KEY not found in environment or {}",
-        env_path.display()
+        candidates[0].display()
     ))
 }
 
@@ -350,7 +355,7 @@ fn synth_bgm_and_sfx(
     Ok(())
 }
 
-fn trim_clean_edges(samples: &[i16], sr: usize) -> Vec<i16> {
+pub(crate) fn trim_clean_edges(samples: &[i16], sr: usize) -> Vec<i16> {
     let thresh: i32 = 200;
     let first = samples
         .iter()
@@ -374,7 +379,7 @@ fn trim_clean_edges(samples: &[i16], sr: usize) -> Vec<i16> {
     out
 }
 
-fn detect_speech_islands(samples: &[i16], sr: usize) -> Vec<(f64, f64)> {
+pub(crate) fn detect_speech_islands(samples: &[i16], sr: usize) -> Vec<(f64, f64)> {
     let win = (sr / 100).max(1); // 10ms high-precision RMS windows
     let step_sec = win as f64 / sr as f64;
     let mut active = Vec::with_capacity(samples.len() / win + 1);
@@ -748,7 +753,7 @@ fn build_aligned_cues(
     (scenes, words)
 }
 
-fn map_speech_time(islands: &[(f64, f64)], speech_offset: f64, fallback_start: f64, max_t: f64) -> f64 {
+pub(crate) fn map_speech_time(islands: &[(f64, f64)], speech_offset: f64, fallback_start: f64, max_t: f64) -> f64 {
     if islands.is_empty() {
         return (fallback_start + speech_offset).min(max_t);
     }

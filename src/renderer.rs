@@ -1,5 +1,5 @@
 use crate::anim::interpolate;
-use crate::compositor::{build_frame_layers, HEIGHT, WIDTH};
+use crate::compositor::{build_frame_layers, StoryId, HEIGHT, WIDTH};
 use crate::cues::StoryCues;
 use crate::ffmpeg_util::find_binary;
 use crate::scenes::CameraTransform;
@@ -12,23 +12,26 @@ use std::io::Write as IoWrite;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-const BG_FILES: [&str; 11] = [
-    "assets/bg_s1_porong_morning.png",       // 0: Shot 01 — Maret 2006 Porong Village Morning
-    "assets/bg_s3_geology_cutaway.png",      // 1: Shot 02 — Sumur Banjar Panji-1 Drilling Cutaway
-    "assets/bg_shot03_night_blowout.png",    // 2: Shot 03 — Night May 29, 2006 Mud Blowout (150 m)
-    "assets/bg_s3_aftermath_law.png",        // 3: Shot 04 — Broken Submerged Tol Surabaya-Gempol
-    "assets/bg_s2_mud_volcano.png",          // 4: Shot 05 — Boiling Mud Volcano Swallowing 3 Districts
-    "assets/bg_shot06_evacuation_village.png", // 5: Shot 06 — Flooded Village, 23 Schools & 60.000+ Evacuees
-    "assets/bg_shot07_geology_debate.png",   // 6: Shot 07 — Geology Research Desk (also Shot 12 macro core zoom!)
-    "assets/bg_shot08_court_sp3.png",        // 7: Shot 08 — Indonesian Courtroom SP3 Pidana (Aug 2009)
-    "assets/bg_shot09_bailout_posko.png",    // 8: Shot 09 — Roadside Posko & Bailout Debt (also Shot 11 dike seepage zoom!)
-    "assets/bg_shot10_dike_2026.png",        // 9: Shot 10 — 2026 Massive Active Earthen Dike (20 Tahun)
-    "assets/bg_s4_sunken_dusk.png",          // 10: Shot 13 — Golden-Hour Sunset Finale (Luka 2 Dekade)
+const BG_FILES: [&str; 14] = [
+    "assets/bg_s1_porong_morning.png",       // 0: Lapindo Shot 01
+    "assets/bg_s3_geology_cutaway.png",      // 1: Lapindo Shot 02
+    "assets/bg_shot03_night_blowout.png",    // 2: Lapindo Shot 03
+    "assets/bg_s3_aftermath_law.png",        // 3: Lapindo Shot 04
+    "assets/bg_s2_mud_volcano.png",          // 4: Lapindo Shot 05
+    "assets/bg_shot06_evacuation_village.png", // 5: Lapindo Shot 06
+    "assets/bg_shot07_geology_debate.png",   // 6: Lapindo Shot 07
+    "assets/bg_shot08_court_sp3.png",        // 7: Lapindo Shot 08
+    "assets/bg_shot09_bailout_posko.png",    // 8: Lapindo Shot 09
+    "assets/bg_shot10_dike_2026.png",        // 9: Lapindo Shot 10
+    "assets/bg_s4_sunken_dusk.png",          // 10: Lapindo Shot 13
+    "assets/bg_aceh_01_morning_quake.png",   // 11: Aceh Shot 01 & Shot 03 (Rumoh Aceh Morning / Black Wave)
+    "assets/bg_aceh_04_aftermath_mosque.png",// 12: Aceh Shot 04 (Masjid Raya Baiturrahman Aftermath)
+    "assets/bg_aceh_05_world_aid.png",       // 13: Aceh Shot 05 (Humanitarian Relief Camp)
 ];
 
 pub struct RenderEngine {
     usvg_opts: Options<'static>,
-    backgrounds: Vec<Pixmap>,
+    backgrounds: Vec<Option<Pixmap>>,
 }
 
 impl RenderEngine {
@@ -39,11 +42,15 @@ impl RenderEngine {
         let mut backgrounds = Vec::with_capacity(BG_FILES.len());
         for rel in BG_FILES {
             let full = project_root.join(rel);
-            let bytes = fs::read(&full)
-                .with_context(|| format!("Failed to read background illustration: {}", full.display()))?;
-            let pm = Pixmap::decode_png(&bytes)
-                .with_context(|| format!("Failed to decode PNG background: {}", full.display()))?;
-            backgrounds.push(pm);
+            if full.is_file() {
+                let bytes = fs::read(&full)
+                    .with_context(|| format!("Failed to read background illustration: {}", full.display()))?;
+                let pm = Pixmap::decode_png(&bytes)
+                    .with_context(|| format!("Failed to decode PNG background: {}", full.display()))?;
+                backgrounds.push(Some(pm));
+            } else {
+                backgrounds.push(None);
+            }
         }
 
         Ok(Self {
@@ -52,8 +59,14 @@ impl RenderEngine {
         })
     }
 
-    pub fn render_frame_pixmap(&self, cues: &StoryCues, frame: u32, scale: f32) -> Result<Pixmap> {
-        let layers = build_frame_layers(cues, frame);
+    pub fn render_frame_pixmap(
+        &self,
+        story: StoryId,
+        cues: &StoryCues,
+        frame: u32,
+        scale: f32,
+    ) -> Result<Pixmap> {
+        let layers = build_frame_layers(story, cues, frame);
         let out_w = ((WIDTH as f32) * scale).round().max(1.0) as u32;
         let out_h = ((HEIGHT as f32) * scale).round().max(1.0) as u32;
         let mut pixmap =
@@ -62,13 +75,15 @@ impl RenderEngine {
 
         // 1. Exact synchronized camera matrix for BOTH the hand-painted PNG background & world VFX/Cats!
         let cam_ts = camera_to_transform(layers.camera, scale);
-        if let Some(bg) = self.backgrounds.get(layers.bg_index) {
-            let paint = PixmapPaint {
-                opacity: 1.0,
-                blend_mode: resvg::tiny_skia::BlendMode::SourceOver,
-                quality: FilterQuality::Bilinear,
-            };
-            pixmap.draw_pixmap(0, 0, bg.as_ref(), &paint, cam_ts, None);
+        if layers.bg_index != usize::MAX {
+            if let Some(Some(bg)) = self.backgrounds.get(layers.bg_index) {
+                let paint = PixmapPaint {
+                    opacity: 1.0,
+                    blend_mode: resvg::tiny_skia::BlendMode::SourceOver,
+                    quality: FilterQuality::Bilinear,
+                };
+                pixmap.draw_pixmap(0, 0, bg.as_ref(), &paint, cam_ts, None);
+            }
         }
 
         // 2. Render camera-locked World SVG (Mochi Cat actors, grounded shadows, soft volumetric VFX)
@@ -86,12 +101,13 @@ impl RenderEngine {
 
     pub fn render_still_png(
         &self,
+        story: StoryId,
         cues: &StoryCues,
         frame: u32,
         scale: f32,
         out_path: &Path,
     ) -> Result<Vec<u8>> {
-        let pixmap = self.render_frame_pixmap(cues, frame, scale)?;
+        let pixmap = self.render_frame_pixmap(story, cues, frame, scale)?;
         let png_bytes = pixmap.encode_png()?;
         if let Some(parent) = out_path.parent() {
             fs::create_dir_all(parent)?;
@@ -103,6 +119,7 @@ impl RenderEngine {
     /// Renders all frames in parallel batches with Rayon and pipes raw RGBA frames + mixed 3-layer audio to FFmpeg.
     pub fn render_video_mp4(
         &self,
+        story: StoryId,
         cues: &StoryCues,
         public_dir: &Path,
         out_path: &Path,
@@ -185,7 +202,7 @@ impl RenderEngine {
             let rendered: Result<Vec<Vec<u8>>> = frames
                 .into_par_iter()
                 .map(|f| {
-                    let pixmap = self.render_frame_pixmap(cues, f, 1.0)?;
+                    let pixmap = self.render_frame_pixmap(story, cues, f, 1.0)?;
                     let png = pixmap.encode_png()?;
                     Ok(png)
                 })

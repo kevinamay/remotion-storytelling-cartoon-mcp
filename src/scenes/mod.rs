@@ -1,3 +1,7 @@
+pub mod aceh_act1_morning_quake;
+pub mod aceh_act2_black_wave;
+pub mod aceh_act3_aid_and_peace;
+pub mod aceh_act4_rise_and_remember;
 pub mod scene1_village_morning;
 pub mod scene2_mud_crater;
 pub mod scene3_geology_cross_section;
